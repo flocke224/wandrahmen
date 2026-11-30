@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wandrahmen-Planer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: ruhig, hochwertig, selbstverständlich – wie eine Systemanwendung von Apple
+   IDEA: die Wand als Produktbild auf weißer Bühne; darunter gruppierte Listen wie in den iOS-Einstellungen
+   PICTURE: große Wandansicht mit plastischen Leisten, Kettenmaßen und steigender Bemaßung ab der Ecke unten links
+   COLOUR and TYPE: #f5f5f7 / Weiß / #1d1d1f, Akzent #0071e3; nachts Schwarz / #1c1c1e / #0a84ff; SF Pro bzw. Inter
+   LAYOUT: durchscheinende Navigationsleiste, Titel, Bühne, Vorlagen-Chips, links Einstellungen, rechts schwebende Ergebniskarte */
+:root{color-scheme:light dark;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--mut:light-dark(#6e6e73,#98989d);
+--sep:light-dark(rgba(60,60,67,.14),rgba(84,84,88,.6));--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--fill2:light-dark(rgba(120,120,128,.2),rgba(120,120,128,.36));
+--acc:light-dark(#0071e3,#0a84ff);--red:light-dark(#d70015,#ff453a);--seg:light-dark(#fff,#636366);--shadow:light-dark(0 2px 14px rgba(0,0,0,.06),none);
+--nav:light-dark(rgba(245,245,247,.78),rgba(22,22,23,.78));--maxw:1200px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+.nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--sep)}
+.nav>div{max-width:var(--maxw);margin:0 auto;padding:8px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav b{font-weight:600;font-size:17px;margin-right:auto}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(4vw,16px) 64px}
+.hero{padding:34px 0 20px}.hero h1{font-size:clamp(34px,5vw,52px)}.hero p{margin:8px 0 0;color:var(--mut);font-size:clamp(17px,2vw,21px)}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--shadow)}
+.fig{position:relative;aspect-ratio:16/10}.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+button{font:500 15px var(--font);cursor:pointer;border:0;color:inherit}
+.chip{flex:none;min-height:40px;padding:0 18px;border-radius:980px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--sep)}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.btn{min-height:40px;padding:0 18px;border-radius:980px;background:var(--fill);color:var(--acc)}
+.btn.pri{background:var(--acc);color:#fff}.btn.red{color:var(--red);background:transparent;padding:0 6px}
+.btn:disabled{opacity:.4;cursor:default}
+.seg{display:inline-flex;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{min-height:34px;padding:0 14px;border-radius:7px;background:transparent;font-size:14px}
+.seg button.on{background:var(--seg);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);margin-top:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.sec{margin:0 0 26px}.sec h2{font-size:22px;margin:0 0 10px 4px}
+.group{background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:6px 16px;position:relative}
+.li:not(:first-child)::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--sep)}
+.li>span:first-child{flex:1}.li small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+input[type=number],input[type=text],select{font:17px var(--font);color:var(--ink);background:var(--fill);border:0;border-radius:9px;height:38px;padding:0 10px}
+.ctl input[type=number]{width:92px;text-align:right}.ctl em{font-style:normal;color:var(--mut);font-size:15px;width:26px}
+input[type=text]{width:100%}select{padding-right:8px}
+input[type=color]{-webkit-appearance:none;appearance:none;width:30px;height:30px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:inset 0 0 0 1px var(--sep)}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
+.sw{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:31px;background:var(--fill2);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
+.sw::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.16);transition:transform .2s}
+.sw:checked{background:#34c759}.sw:checked::before{transform:translateX(20px)}
+input[type=range]{width:150px;accent-color:var(--acc)}
+.file{position:relative;overflow:hidden;display:inline-flex;align-items:center;font:500 15px var(--font);cursor:pointer}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.hide{display:none!important}
+.ob{padding:10px 16px 14px;position:relative}.ob:not(:first-child)::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--sep)}
+.obh{display:flex;justify-content:space-between;align-items:center;min-height:36px}.obh b{font-weight:600}
+.obg{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+.obg label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mut)}.obg input{width:100%;text-align:right}
+.anc{display:grid;grid-template-columns:repeat(3,26px);grid-auto-rows:26px;background:var(--fill);border-radius:10px;padding:3px;position:relative}
+.anc::after{content:"";position:absolute;inset:8px;border:1.5px solid var(--fill2);border-radius:4px;pointer-events:none}
+.anc button{width:26px;height:26px;padding:0;border-radius:7px;background:transparent;display:grid;place-items:center;position:relative;z-index:1}
+.anc button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--fill2);transition:transform .15s}
+.anc button:hover::before{background:var(--mut)}.anc button.on::before{background:var(--acc);transform:scale(1.5)}
+.abs{font-size:13px;color:var(--mut);margin:8px 0 0}
+.obh input{font-weight:600;flex:1;max-width:320px;background:transparent;padding:0 8px;margin-left:-8px}.obh input:hover,.obh input:focus{background:var(--fill)}.obh input::placeholder{color:var(--ink);opacity:1}
+.obh .acts2{display:flex;gap:2px;flex:none}.obh{gap:8px}
+.obg.five{grid-template-columns:auto repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.obg.five{grid-template-columns:auto repeat(3,minmax(0,1fr))}.obg.five .anc{grid-row:span 2}}
+#tplDel{margin-left:auto}
+@media(max-width:520px){.obg,.obg.five{grid-template-columns:auto repeat(2,minmax(0,1fr))}.anc,.obg.five .anc{grid-row:span 3;align-self:center}}
+.res{padding:24px;position:sticky;top:70px}
+@media(max-width:900px){.res{position:static}}
+.res h2{font-size:22px}.big{font-size:clamp(44px,6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:16px 0 4px;white-space:nowrap}
+.cap{color:var(--mut);font-size:15px;margin:0}
+.kv{margin:18px 0 0;border-top:1px solid var(--sep)}
+.kv div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--sep);font-size:15px}
+.kv b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{color:var(--red);font-size:15px;margin:12px 0 0}
+.cut{margin-top:22px}.cut h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.cutrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--sep);font-size:15px}
+.cutrow span:nth-child(2){font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.cutrow small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.note{color:var(--mut);font-size:13px;margin:10px 4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+
+.edge{position:fixed;top:57px;bottom:0;width:22px;z-index:15;cursor:ew-resize;touch-action:none;display:grid;place-items:center;outline-offset:-4px}
+.edge::before{content:"";width:5px;height:56px;border-radius:5px;background:var(--fill2);transition:background .15s,height .15s}
+.edge:hover::before,.edge:focus-visible::before,body.drag .edge::before{background:var(--acc);height:84px}
+.wbadge{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:16;padding:6px 14px;border-radius:980px;background:var(--ink);color:var(--card);font:600 14px var(--font);font-variant-numeric:tabular-nums;opacity:0;pointer-events:none;transition:opacity .15s}
+body.drag .wbadge{opacity:1}body.drag{cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.wrap,.nav>div{transition:max-width .35s cubic-bezier(.25,.1,.25,1)}.edge{transition:left .35s cubic-bezier(.25,.1,.25,1),right .35s cubic-bezier(.25,.1,.25,1)}
+body.drag .wrap,body.drag .nav>div,body.drag .edge{transition:none}
+body.wshow .wbadge{opacity:1}
+.wseg button{display:inline-flex;align-items:center;gap:6px}.wseg svg{flex:none}
+@media(max-width:1180px){.wseg span{display:none}.wseg button{padding:0 10px}}
+@media(max-width:900px){.edge,.wbadge,.wseg{display:none}}
+@media(prefers-reduced-motion:reduce){.wrap,.nav>div,.edge{transition:none}}
+.totop{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;width:48px;height:48px;border-radius:50%;
+ display:grid;place-items:center;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+ border:1px solid var(--sep);box-shadow:0 6px 20px rgba(0,0,0,.14);color:var(--ink);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{color:var(--acc)}
+.figbar{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}
+.figbar .btn{min-height:34px;padding:0 12px;font-size:14px;background:var(--nav);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--sep);color:var(--ink)}
+.zoom{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.zoom[hidden]{display:none}
+.zoom header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--sep);background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.zoom header b{font-weight:600}.zoom header small{color:var(--mut);font-size:13px;display:block}
+.zbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:16px;background:var(--card)}
+.zbody svg{display:block;margin:0 auto;color:var(--ink)}
+.undo-i{display:none}
+.lang{min-height:34px;padding:0 11px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:5px;color:var(--ink)}
+.mbar{display:none}
+@media(max-width:900px){
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:18;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;
+  background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--sep);box-shadow:0 8px 28px rgba(0,0,0,.16);
+  transform:translateY(130%);transition:transform .25s}
+ .mbar.show{transform:none}.mbar b{display:block;font-size:19px;line-height:1.1;letter-spacing:-.01em}.mbar span{font-size:13px;color:var(--mut)}
+ body.mb .totop{bottom:96px}
+ .wrap{padding-bottom:110px}
+}
+@media(max-width:600px){
+ .nav>div{padding:8px 12px;gap:8px;flex-wrap:nowrap}.nav b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav .dt{display:none}
+ .lang{padding:0 9px}.lang svg{display:none}
+ .undo-t{display:none}.undo-i{display:block}#undo{width:40px;padding:0;display:grid;place-items:center}
+ .seg button{padding:0 10px;font-size:13px}
+ .hero{padding:20px 0 12px}.hero h1{font-size:30px}.hero p{font-size:16px}
+ .card.fig{border-radius:16px}.sec h2{font-size:20px}
+ .li{padding:6px 12px}.li:not(:first-child)::before{left:12px}.li>span:first-child{font-size:16px}
+ .ctl input[type=number]{width:84px}
+ .li.wrap{flex-wrap:wrap}.li.wrap>input,.li.wrap>select{flex:1 1 100%}
+ .anc{grid-template-columns:repeat(3,34px);grid-auto-rows:34px}.anc button{width:34px;height:34px}
+ .res{padding:18px}
+ .figbar{top:6px;right:6px}
+}
+@media(prefers-reduced-motion:reduce){.sw,.sw::before,.totop,.mbar{transition:none}}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem('wandrahmen')||'{}').theme;if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}
+try{const u=JSON.parse(localStorage.getItem('wandrahmen-ui')||'{}'),l=u.lang==='en'||u.lang==='de'?u.lang:((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');document.documentElement.lang=l;if(l==='en')document.title='Wall Frame Planner'}catch(e){}</script>
+</head>
+<body>
+<nav class="nav"><div>
+  <b>Wandrahmen<span class="dt">-Planer</span></b>
+  <div class="seg wseg" id="wSeg" role="group" aria-label="Seitenbreite"><button type="button" data-w="1024" title="iPad · 1024 px" aria-label="iPad · 1024 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="15" r=".9" fill="currentColor"/></svg><span>iPad</span></button><button type="button" data-w="1440" title="Laptop · 1440 px" aria-label="Laptop · 1440 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="8.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 15.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Laptop</span></button><button type="button" data-w="1920" title="Monitor · 1920 px" aria-label="Monitor · 1920 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 17h4M10 13v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Monitor</span></button><button type="button" data-w="9999" title="Volle Fensterbreite" aria-label="Volle Fensterbreite"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voll</span></button></div>
+  <button type="button" class="btn lang" id="langBtn"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 10h15M10 2.5c2.2 2.2 3.2 4.7 3.2 7.5s-1 5.3-3.2 7.5M10 2.5C7.8 4.7 6.8 7.2 6.8 10s1 5.3 3.2 7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="langT">EN</span></button>
+  <button type="button" class="btn" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><span class="undo-t">Rückgängig</span><svg class="undo-i" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4M4 9h7.5a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="seg" id="themeSeg" role="group" aria-label="Darstellung"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Tag</button><button type="button" data-v="dark">Nacht</button></div>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero"><h1>Rahmen planen, bevor gesägt wird.</h1><p>Leisten anordnen, Maße prüfen und Material berechnen – für deine Wand.</p></header>
+  <div class="card fig" id="fig"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wandansicht mit den geplanten Rahmen und Bemaßung"></svg><div class="figbar"><button type="button" class="btn" id="zoomBtn">Vergrößern</button></div></div>
+  <div class="chips" id="presets"></div>
+
+  <div class="grid">
+    <form id="f" autocomplete="off">
+      <section class="sec"><h2>Wand</h2><div class="group">
+        <label class="li"><span>Breite</span><span class="ctl"><input type="number" id="wW" min="50" max="2000" step="1"><em>cm</em></span></label>
+        <label class="li"><span>Höhe</span><span class="ctl"><input type="number" id="wH" min="50" max="600" step="1"><em>cm</em></span></label>
+        <label class="li"><span>Wandfarbe</span><span class="ctl"><input type="color" id="wallC"></span></label>
+        <label class="li"><span>Leistenfarbe</span><span class="ctl"><input type="color" id="moldC"></span></label>
+      </div></section>
+
+      <section class="sec"><h2>Rahmen</h2><div class="group">
+        <div class="li"><span>Aufteilung</span><span class="seg" id="laySeg"><button type="button" data-v="1">Eine Reihe</button><button type="button" data-v="2">Zwei Reihen</button></span><input type="hidden" id="layout"></div>
+        <label class="li"><span id="colsT">Rahmen nebeneinander</span><span class="ctl"><input type="number" id="cols" min="1" max="10" step="1"><em></em></span></label>
+        <label class="li r2"><span>Rahmen unten</span><span class="ctl"><input type="number" id="colsLow" min="1" max="10" step="1"><em></em></span></label>
+        <label class="li" id="cfL"><span>Mittelfeld breiter<small>Faktor für das mittlere Feld</small></span><span class="ctl"><input type="number" id="cf" min="1" max="4" step="0.1"><em>×</em></span></label>
+        <label class="li"><span>Leistenbreite</span><span class="ctl"><input type="number" id="prof" min="1" max="15" step="0.5"><em>cm</em></span></label>
+        <label class="li"><span>Abstand seitlich</span><span class="ctl"><input type="number" id="side" min="0" step="1"><em>cm</em></span></label>
+        <label class="li"><span>Abstand oben</span><span class="ctl"><input type="number" id="top" min="0" step="1"><em>cm</em></span></label>
+        <label class="li"><span>Abstand unten</span><span class="ctl"><input type="number" id="bot" min="0" step="1"><em>cm</em></span></label>
+        <label class="li"><span>Abstand zwischen Rahmen</span><span class="ctl"><input type="number" id="gap" min="0" step="1"><em>cm</em></span></label>
+        <label class="li r2"><span>Brüstungsleiste<small>Höhe der Leistenmitte ab Boden</small></span><span class="ctl"><input type="number" id="railH" min="20" step="1"><em>cm</em></span></label>
+        <label class="li r2"><span>Abstand zur Brüstungsleiste</span><span class="ctl"><input type="number" id="railGap" min="0" step="1"><em>cm</em></span></label>
+      </div></section>
+
+      <section class="sec"><h2>Türen, Fenster, Möbel</h2><div class="group">
+        <div class="li"><select id="obType" aria-label="Element"></select><button type="button" class="btn red hide" id="tplDel" title="Ausgewählte Vorlage löschen">Vorlage löschen</button><button type="button" class="btn pri" id="obAdd">Hinzufügen</button></div>
+        <div id="obs"></div>
+      </div><p class="note">Mit den neun Punkten wählst du, worauf sich die Position bezieht: eine Ecke, eine Kante oder die Wandmitte. Bei „zur Mitte“ heißt plus nach rechts bzw. nach oben. Beim Umschalten bleibt das Möbel an seinem Platz. Den Namen kannst du direkt antippen und ändern, mit „Merken“ landet ein Möbel samt Maßen unter „Meine Möbel“. Die Tiefe erscheint im PDF, in der Wandansicht von vorn ist sie nicht sichtbar.</p></section>
+
+      <section class="sec"><h2>Bemaßung und Ansicht</h2><div class="group">
+        <label class="li"><span>Kettenmaße</span><input type="checkbox" class="sw" id="dims"></label>
+        <label class="li"><span>Bezugsmaße ab Ecke unten links<small>Steigende Bemaßung, Nullpunkt in der Ecke</small></span><input type="checkbox" class="sw" id="ord"></label>
+        <label class="li"><span>Person 1,75 m zum Vergleich</span><input type="checkbox" class="sw" id="person"></label>
+        <label class="li"><span>Sockelleiste</span><input type="checkbox" class="sw" id="sockel"></label>
+        <label class="li" id="sockelHL"><span>Sockelhöhe</span><span class="ctl"><input type="number" id="sockelH" min="2" step="0.5"><em>cm</em></span></label>
+        <label class="li"><span>Deckenleiste</span><input type="checkbox" class="sw" id="decke"></label>
+        <label class="li" id="deckeHL"><span>Höhe Deckenleiste</span><span class="ctl"><input type="number" id="deckeH" min="2" step="0.5"><em>cm</em></span></label>
+        <div class="li"><span>Foto der Wand<small>Gerade von vorn, auf die Wand zugeschnitten</small></span><span class="ctl"><button type="button" class="btn red hide" id="noPhoto">Entfernen</button><span class="btn file">Wählen<input type="file" id="photo" accept="image/*"></span></span></div>
+        <label class="li" id="ovL"><span>Wandfarbe über Foto</span><input type="range" id="ov" min="0" max="1" step="0.05"></label>
+      </div></section>
+
+      <section class="sec"><h2>Material und Kosten</h2><div class="group">
+        <label class="li"><span>Leistenlänge im Handel</span><span class="ctl"><input type="number" id="strip" min="50" step="10"><em>cm</em></span></label>
+        <label class="li"><span>Verschnitt</span><span class="ctl"><input type="number" id="waste" min="0" max="50" step="1"><em>%</em></span></label>
+        <label class="li"><span>Preis Rahmenleiste</span><span class="ctl"><input type="number" id="priceF" min="0" step="0.1"><em>€</em></span></label>
+        <label class="li"><span>Preis Brüstung, Sockel, Decke<small>je Leiste</small></span><span class="ctl"><input type="number" id="priceO" min="0" step="0.1"><em>€</em></span></label>
+      </div></section>
+
+      <section class="sec"><h2>Varianten</h2><div class="group">
+        <div class="li wrap"><input type="text" id="vName" placeholder="Name, z. B. Wohnzimmer Kassetten" aria-label="Name der Variante"><button type="button" class="btn pri" id="vSave">Sichern</button></div>
+        <div class="li wrap"><select id="vList" aria-label="Gespeicherte Varianten" style="flex:1"></select><button type="button" class="btn" id="vLoad">Laden</button><button type="button" class="btn red" id="vDel">Löschen</button></div>
+      </div><p class="note">Varianten und Einstellungen bleiben nur in diesem Browser gespeichert.</p></section>
+    </form>
+
+    <aside class="card res" aria-live="polite">
+      <h2>Materialbedarf</h2>
+      <div id="out"></div>
+      <div class="cut"><h3>Zuschnittliste</h3><div id="cuts"></div><p class="note" style="margin-left:0">Gesägt wird auf Außenmaß, Ecken auf 45° Gehrung.</p></div>
+      <div class="acts"><button type="button" class="btn pri hide" id="pdf">PDF erstellen</button><button type="button" class="btn" id="copy">Liste kopieren</button><button type="button" class="btn hide" id="png">Bild sichern</button></div>
+      <div class="acts" style="margin-top:8px"><button type="button" class="btn hide" id="cfgSave">Konfiguration sichern</button><span class="btn file">Konfiguration öffnen<input type="file" id="cfgOpen" accept=".json,application/json"></span></div>
+      <p id="msg" class="note" style="margin-left:0;min-height:1.3em"></p>
+      <p class="note" style="margin-left:0">Die Konfiguration ist eine .json-Datei. Öffne sie hier wieder, um weiterzuarbeiten – oder gib sie Claude zum Anpassen.</p>
+    </aside>
+  </div>
+</main>
+<div class="edge" id="edgeL" role="separator" aria-orientation="vertical" aria-label="Seitenbreite: ziehen oder Pfeiltasten" tabindex="0" title="Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück"></div>
+<div class="edge" id="edgeR" role="separator" aria-orientation="vertical" aria-label="Seitenbreite: ziehen oder Pfeiltasten" tabindex="0" title="Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück"></div>
+<div class="wbadge" id="wbadge" aria-hidden="true"></div>
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Wandansicht vergrößert"><header><div><b>Wandansicht</b><small>Zum Zoomen mit zwei Fingern aufziehen, zum Verschieben wischen</small></div><button type="button" class="btn pri" id="zoomClose">Fertig</button></header><div class="zbody" id="zbody"></div></div>
+<div class="mbar" id="mbar" aria-live="polite"><div><b id="mbV"></b><span id="mbS"></span></div><button type="button" class="btn pri" id="mbBtn">Ergebnis</button></div>
+<button type="button" class="totop" id="toTop" aria-label="Nach oben scrollen" title="Nach oben"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 12.5 10 7l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script>
+{
+const UK='wandrahmen-ui';let UI={pw:1200};try{UI={...UI,...JSON.parse(localStorage.getItem(UK)||'{}')}}catch(e){}
+let LANG=UI.lang==='en'||UI.lang==='de'?UI.lang:((navigator.language||'de').toLowerCase().startsWith('de')?'de':'en');
+const tr=(de,en)=>LANG==='en'?en:de, LOC=()=>LANG==='en'?'en-GB':'de-DE';
+const D={wW:400,wH:260,wallC:'#5e6f7f',moldC:'#f4f2ee',layout:'2',cols:3,colsLow:3,cf:1,prof:4,side:25,top:30,bot:15,gap:20,railH:95,railGap:15,
+ sockel:true,sockelH:8,decke:false,deckeH:6,dims:true,ord:true,person:false,ov:0.35,strip:200,waste:10,priceF:0,priceO:0,theme:'auto',
+ obs:[{t:'sofa',x:90,y:0,w:220,h:85,hr:'l',vr:'b'}]};
+const PRESETS=[
+ [['Kassetten oben + unten','Panels top + bottom'],{layout:'2',cols:3,colsLow:3,cf:1,side:25,top:30,bot:15,gap:20,railH:95,railGap:15}],
+ [['Drei Felder','Three panels'],{layout:'1',cols:3,cf:1,side:30,top:30,bot:30,gap:20}],
+ [['Großes Mittelfeld','Large centre panel'],{layout:'1',cols:3,cf:2.2,side:25,top:30,bot:30,gap:15}],
+ [['Hohe schmale Felder','Tall narrow panels'],{layout:'1',cols:5,cf:1,side:20,top:25,bot:25,gap:15}],
+ [['Ein Feld','Single panel'],{layout:'1',cols:1,cf:1,side:40,top:35,bot:35,gap:0}]];
+const OT={tuer:[['Tür','Door'],88,201,0],fenster:[['Fenster','Window'],120,135,90],dose:[['Steckdose/Schalter','Socket/switch'],8,8,30],sofa:[['Sofa','Sofa'],220,85,0],bett:[['Bett mit Kopfteil','Bed with headboard'],180,110,0],
+ sideboard:[['Sideboard','Sideboard'],160,75,0],tv:[['Fernseher','TV'],125,72,100],bild:[['Bild/Spiegel','Picture/mirror'],60,80,140],lampe:[['Wandleuchte','Wall light'],15,20,170],eigen:[['Eigenes Möbel','Custom furniture'],100,80,0]};
+const otN=k=>OT[k]?tr(...OT[k][0]):tr('Element','Item');
+const FURN=['sofa','bett','sideboard','eigen'];
+const obName=o=>(o.name&&String(o.name).trim())||otN(o.t);
+const $=id=>document.getElementById(id), svg=$('svg'), fig=$('fig'), root=document.documentElement;
+let S=structuredClone(D), photo=null, hist=[];
+try{const s=JSON.parse(localStorage.getItem('wandrahmen')||'null');if(s)S={...structuredClone(D),...s}}catch(e){}
+const num=['wW','wH','cols','colsLow','cf','prof','side','top','bot','gap','railH','railGap','sockelH','deckeH','ov','strip','waste','priceF','priceO'];
+const fmt=(v,d=1)=>(+v).toLocaleString(LOC(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const lab=v=>fmt(v,Math.abs(v-Math.round(v))<.05?0:1);
+const eur=v=>v.toLocaleString(LOC(),{style:'currency',currency:'EUR'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{try{localStorage.setItem('wandrahmen',JSON.stringify(S))}catch(e){}};
+const FONT='-apple-system,BlinkMacSystemFont,SF Pro Text,Inter,Helvetica Neue,Arial,sans-serif';
+
+function toForm(){for(const k in S){const el=$(k);if(!el||k==='theme')continue;if(el.type==='checkbox')el.checked=!!S[k];else el.value=S[k]}}
+function fromForm(){for(const k in D){const el=$(k);if(!el||k==='obs'||k==='theme')continue;if(el.type==='checkbox')S[k]=el.checked;
+ else if(num.includes(k)){const v=parseFloat(el.value);S[k]=isNaN(v)?D[k]:v}else S[k]=el.value}
+ S.cols=Math.max(1,Math.min(10,Math.round(S.cols)));S.colsLow=Math.max(1,Math.min(10,Math.round(S.colsLow)));S.strip=Math.max(50,S.strip)}
+
+function rowFrames(n,y0,y1,name){
+ const wts=Array.from({length:n},(_,i)=>(n%2===1&&n>=3&&i===(n-1)/2)?S.cf:1);
+ const unit=(S.wW-2*S.side-(n-1)*S.gap)/wts.reduce((a,b)=>a+b,0);let x=S.side;
+ return wts.map(w=>{const f={x,y:y0,w:w*unit,h:y1-y0,row:name};x+=w*unit+S.gap;return f});
+}
+function layout(){
+ const p=S.prof,H=S.wH, top=S.top+(S.decke?S.deckeH:0), bottom=H-S.bot-(S.sockel?S.sockelH:0), railY=H-S.railH;
+ const frames=S.layout==='2'?rowFrames(S.cols,top,railY-p*.6-S.railGap,'oben').concat(rowFrames(S.colsLow,railY+p*.6+S.railGap,bottom,'unten'))
+  :rowFrames(S.cols,top,bottom,'');
+ frames.forEach((f,i)=>f.no=i+1);
+ return {frames,railY};
+}
+/* Möbelposition: Werte beziehen sich auf eine wählbare Wandkante oder die Wandmitte */
+const HR={l:['von links','from left'],c:['zur Mitte','to centre'],r:['von rechts','from right']}, VR={b:['vom Boden','from floor'],c:['zur Mitte','to centre'],t:['von der Decke','from ceiling']};
+const HN={l:['links','left'],c:['Mitte','centre'],r:['rechts','right']}, VN={b:['unten','bottom'],c:['Mitte','centre'],t:['oben','top']};
+const T2=(m,k)=>tr(...m[k]);
+const rowW=r=>r==='oben'?tr('oben','top'):tr('unten','bottom');
+const rowLbl=r=>r?tr('Reihe '+r,(r==='oben'?'Top':'Bottom')+' row'):tr('Rahmen','Frame');
+function absPos(o){const W=S.wW,H=S.wH,hr=o.hr||'l',vr=o.vr||'b';
+ return {x:hr==='r'?W-o.x-o.w:hr==='c'?(W-o.w)/2+o.x:o.x, y:vr==='t'?H-o.y-o.h:vr==='c'?(H-o.h)/2+o.y:o.y}}
+function setRef(o,hr,vr){const a=absPos(o),W=S.wW,H=S.wH;
+ o.x=Math.round((hr==='r'?W-a.x-o.w:hr==='c'?a.x-(W-o.w)/2:a.x)*10)/10;o.y=Math.round((vr==='t'?H-a.y-o.h:vr==='c'?a.y-(H-o.h)/2:a.y)*10)/10;o.hr=hr;o.vr=vr}
+const absTxt=o=>{const a=absPos(o);return tr(`Entspricht ${fmt(a.x)} cm von links, ${fmt(a.y)} cm vom Boden`,`Equals ${fmt(a.x)} cm from left, ${fmt(a.y)} cm from floor`)};
+const obRect=o=>{const a=absPos(o);return {x:a.x,y:S.wH-a.y-o.h,w:o.w,h:o.h}};
+const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+
+function drawOb(o,X,Y,L){
+ const r=obRect(o),x=X(r.x),y=Y(r.y),w=L(r.w),h=L(r.h),lbl=obName(o);let s='';
+ const text=c=>w>70&&h>22?`<text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" fill="${c}" style="font:500 13px ${FONT}">${esc(lbl)}</text>`:'';
+ if(o.t==='tuer')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d8d2c8" stroke="#8a8378" stroke-width="${Math.max(1,L(4))}"/><rect x="${x+L(10)}" y="${y+L(12)}" width="${w-L(20)}" height="${h*.36}" fill="none" stroke="#b7afa3"/><rect x="${x+L(10)}" y="${y+h*.5}" width="${w-L(20)}" height="${h*.42}" fill="none" stroke="#b7afa3"/><circle cx="${x+w-L(10)}" cy="${y+h*.52}" r="${Math.max(1.5,L(2.5))}" fill="#6b655c"/>`+text('#4a453e');
+ else if(o.t==='fenster')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bcd3e6" stroke="#f2f2f2" stroke-width="${Math.max(1.5,L(6))}"/><line x1="${x+w/2}" x2="${x+w/2}" y1="${y}" y2="${y+h}" stroke="#f2f2f2" stroke-width="${Math.max(1,L(5))}"/><rect x="${x-L(4)}" y="${y+h}" width="${w+L(8)}" height="${Math.max(2,L(4))}" fill="#e9e6e0"/>`;
+ else if(o.t==='dose')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${L(1)}" fill="#f6f6f4" stroke="#9a9a96"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${Math.max(1,L(2.4))}" fill="none" stroke="#9a9a96"/>`;
+ else if(o.t==='tv')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${L(1.5)}" fill="#111317"/><rect x="${x+L(1.5)}" y="${y+L(1.5)}" width="${w-L(3)}" height="${h-L(3)}" fill="#1d222b"/>`+text('#8b93a3');
+ else if(o.t==='bild')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d9dee3" stroke="#2b2b2b" stroke-width="${Math.max(1,L(2.5))}"/>`;
+ else if(o.t==='lampe')s=`<rect x="${x+w*.35}" y="${y+h*.55}" width="${w*.3}" height="${h*.45}" fill="#2b2b2b"/><path d="M${x} ${y+h*.6} L${x+w*.2} ${y} L${x+w*.8} ${y} L${x+w} ${y+h*.6}Z" fill="#efe6d2" stroke="#2b2b2b"/>`;
+ else s=`<path d="M${x} ${y+h} V${y+L(10)} Q${x} ${y} ${x+L(10)} ${y} H${x+w-L(10)} Q${x+w} ${y} ${x+w} ${y+L(10)} V${y+h}Z" fill="rgba(18,22,32,.62)"/>`+text('#fff');
+ return s;
+}
+
+/* Bemaßungsgeometrie */
+const uniq=a=>[...new Set(a.map(v=>Math.round(v*10)/10))].sort((a,b)=>a-b);
+let K={chW:72,odW:74,chH:40,odH:64,fs:13,minH:300,maxH:700}, RCW=800;
+const tw=t=>t.length*K.fs*.57+4;
+function spread(c,need,lo,hi){const p=c.slice();for(let i=1;i<p.length;i++)p[i]=Math.max(p[i],p[i-1]+need(i-1,i));
+ if(p.length&&p[p.length-1]>hi){p[p.length-1]=hi;for(let i=p.length-2;i>=0;i--)p[i]=Math.min(p[i],p[i+1]-need(i,i+1))}
+ if(p.length&&p[0]<lo){p[0]=lo;for(let i=1;i<p.length;i++)p[i]=Math.max(p[i],p[i-1]+need(i-1,i))}return p}
+function geo(frames,railY){
+ const W=S.wW,H=S.wH, rowsX=r=>uniq([0,W,...frames.filter(f=>f.row===r).flatMap(f=>[f.x,f.x+f.w])]);
+ const rows=[...new Set(frames.map(f=>f.row))], low=rows[rows.length-1], up=rows[0];
+ const bottomX=rowsX(low), topX=rows.length>1&&rowsX(up).join()!==bottomX.join()?rowsX(up):null;
+ const vy=uniq([0,H,...frames.flatMap(f=>[f.y,f.y+f.h]),...(S.decke?[S.deckeH]:[]),...(S.sockel?[H-S.sockelH]:[]),...(S.layout==='2'?[railY]:[])]);
+ const allX=uniq([0,W,...frames.flatMap(f=>[f.x,f.x+f.w])]);
+ return {bottomX,topX,vy,allX};
+}
+function pads(g){const ch=S.dims,od=S.ord;return {l:14+(ch?K.chW:0)+(od?K.odW:0),b:14+(ch?K.chH:0)+(od?K.odH:0),t:(K.pt||16)+(ch&&g.topX?K.chH:0),r:16}}
+
+function dims(g,X,Y){
+ const W=S.wW,H=S.wH, col='currentColor';
+ const tick=(x,y)=>`<line x1="${x-4}" y1="${y+4}" x2="${x+4}" y2="${y-4}" stroke="${col}" stroke-width="1.3"/>`;
+ const T=(x,y,t,a='middle',rot='')=>`<text x="${x}" y="${y}" text-anchor="${a}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`;
+ const ln=(x1,y1,x2,y2,o=.6)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-opacity="${o}" stroke-width="1"/>`;
+ const cw=RCW;let s=`<g fill="${col}" style="font:${K.fs}px ${FONT};font-variant-numeric:tabular-nums">`;
+ const chX=X(0)-20, chY=Y(H)+20, odX=X(0)-20-(S.dims?K.chW:0), odY=Y(H)+20+(S.dims?K.chH:0), lh=K.fs+2;
+ /* Hilfslinien */
+ const outL=S.ord?odX:chX, outB=S.ord?odY:chY;
+ g.vy.forEach(v=>s+=ln(X(0)-4,Y(v),outL-4,Y(v),.25));
+ (S.ord?g.allX:g.bottomX).forEach(v=>s+=ln(X(v),Y(H)+4,X(v),outB+4,.25));
+ if(S.dims){
+  /* Kette links */
+  s+=ln(chX,Y(0),chX,Y(H));const segs=g.vy.slice(1).map((v,i)=>({a:g.vy[i],b:v}));
+  g.vy.forEach(v=>s+=tick(chX,Y(v)));
+  const c=segs.map(q=>(Y(q.a)+Y(q.b))/2), p=spread(c,()=>lh,Y(0)-10,Y(H)+10);
+  segs.forEach((q,i)=>{if(Math.abs(p[i]-c[i])>2)s+=ln(chX,c[i],chX-7,p[i],.5);s+=T(chX-8,p[i]+K.fs*.35,lab(q.b-q.a),'end')});
+  /* Ketten unten und ggf. oben */
+  const hChain=(pts,yy,up)=>{let o=ln(X(0),yy,X(W),yy);pts.forEach(v=>o+=tick(X(v),yy));
+   const sg=pts.slice(1).map((v,i)=>({a:pts[i],b:v,t:lab(v-pts[i])})), cc=sg.map(q=>(X(q.a)+X(q.b))/2);
+   const pp=spread(cc,(i,j)=>(tw(sg[i].t)+tw(sg[j].t))/2+4,X(0)-20,Math.min(X(W)+20,cw-6-tw(sg[sg.length-1].t)/2));
+   sg.forEach((q,i)=>{const ty=up?yy-7:yy-7;if(Math.abs(pp[i]-cc[i])>2)o+=ln(cc[i],yy,pp[i],yy-4,.5);o+=T(pp[i],ty,q.t)});return o};
+  s+=hChain(g.bottomX,chY);
+  if(g.topX){const ty=Y(0)-20;g.topX.forEach(v=>s+=ln(X(v),Y(0)-4,X(v),ty-4,.25));s+=hChain(g.topX,ty,true)}
+ }
+ if(S.ord){
+  /* steigende Bemaßung links: Nullpunkt Ecke unten links */
+  s+=ln(odX,Y(H),odX,Y(0))+`<circle cx="${odX}" cy="${Y(H)}" r="3.6" fill="none" stroke="${col}" stroke-width="1.3"/>`;
+  const vs=g.vy.slice().reverse(), c=vs.map(v=>Y(v)), sorted=c.map((y,i)=>({y,i})).sort((a,b)=>a.y-b.y);
+  const p=spread(sorted.map(o=>o.y),()=>lh,Y(0)-10,Y(H)+10);
+  sorted.forEach((o,k)=>{const v=vs[o.i];if(v!==H)s+=`<path d="M${odX} ${o.y} l-3 -2 v4z"/>`;
+   if(Math.abs(p[k]-o.y)>2)s+=ln(odX,o.y,odX-7,p[k],.5);s+=T(odX-8,p[k]+K.fs*.35,lab(H-v),'end')});
+  /* steigende Bemaßung unten */
+  s+=ln(X(0),odY,X(W),odY)+`<circle cx="${X(0)}" cy="${odY}" r="3.6" fill="none" stroke="${col}" stroke-width="1.3"/>`;
+  const xs=g.allX, cx=xs.map(v=>X(v)), px=spread(cx,()=>lh,X(0)-10,Math.min(X(W)+10,cw-10));
+  xs.forEach((v,i)=>{if(v>0)s+=`<path d="M${cx[i]} ${odY} l-2 3 h4z"/>`;if(Math.abs(px[i]-cx[i])>2)s+=ln(cx[i],odY,px[i],odY+7,.5);
+   s+=T(px[i]+K.fs*.35,odY+9,lab(v),'end','-90')});
+ }
+ return s+'</g>';
+}
+
+function draw(){
+ const cw=fig.clientWidth, nar=cw<640;K=nar?{chW:50,odW:50,chH:32,odH:50,fs:11,minH:200,maxH:560,pt:48}:{chW:72,odW:74,chH:40,odH:64,fs:13,minH:300,maxH:700};
+ RCW=cw;const r=render(cw,null);
+ fig.style.aspectRatio=`${cw} / ${r.want}`;svg.setAttribute('viewBox',`0 0 ${cw} ${r.want}`);svg.innerHTML=r.o;
+}
+function render(cw,chFix){
+ const {frames,railY}=layout(), g=geo(frames,railY), W=S.wW, H=S.wH, p=S.prof;
+ const P=pads(g), want=Math.round(Math.max(K.minH,Math.min(K.maxH,(cw-P.l-P.r)/W*H+P.t+P.b)));
+ const ch=chFix??want;
+ const sc=Math.max(0.01,Math.min((cw-P.l-P.r)/W,(ch-P.t-P.b)/H));
+ const ox=P.l+((cw-P.l-P.r)-W*sc)/2, oy=P.t+((ch-P.t-P.b)-H*sc)/2;
+ const X=v=>ox+v*sc, Y=v=>oy+v*sc, L=v=>v*sc, m=esc(S.moldC);
+ let o=`<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="${Math.max(.6,L(.25))}" dy="${Math.max(.8,L(.4))}" stdDeviation="${Math.max(.6,L(.35))}" flood-color="#000" flood-opacity=".38"/></filter>
+ <clipPath id="wc"><rect x="${X(0)}" y="${Y(0)}" width="${L(W)}" height="${L(H)}"/></clipPath></defs>`;
+ o+=`<rect x="${X(0)}" y="${Y(0)}" width="${L(W)}" height="${L(H)}" fill="${esc(S.wallC)}"/>`;
+ if(photo)o+=`<image href="${photo}" x="${X(0)}" y="${Y(0)}" width="${L(W)}" height="${L(H)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#wc)"/><rect x="${X(0)}" y="${Y(0)}" width="${L(W)}" height="${L(H)}" fill="${esc(S.wallC)}" opacity="${S.ov}"/>`;
+ let mo='';
+ for(const f of frames){if(f.w<=p*2||f.h<=p*2)continue;
+  const r=(i,s,c)=>`<rect x="${X(f.x+i)}" y="${Y(f.y+i)}" width="${L(f.w-2*i)}" height="${L(f.h-2*i)}" fill="none" stroke="${c}" stroke-width="${s}"/>`;
+  mo+=r(p/2,L(p),m)+r(p/2,Math.max(.6,L(p*.22)),'rgba(0,0,0,.13)')+r(p*.18,Math.max(.6,L(p*.08)),'rgba(255,255,255,.5)')}
+ if(S.layout==='2')mo+=`<rect x="${X(0)}" y="${Y(railY-p*.6)}" width="${L(W)}" height="${L(p*1.2)}" fill="${m}"/><line x1="${X(0)}" x2="${X(W)}" y1="${Y(railY)}" y2="${Y(railY)}" stroke="rgba(0,0,0,.13)" stroke-width="${Math.max(.6,L(p*.25))}"/>`;
+ if(S.sockel)mo+=`<rect x="${X(0)}" y="${Y(H-S.sockelH)}" width="${L(W)}" height="${L(S.sockelH)}" fill="${m}"/><line x1="${X(0)}" x2="${X(W)}" y1="${Y(H-S.sockelH)+1}" y2="${Y(H-S.sockelH)+1}" stroke="rgba(255,255,255,.6)"/>`;
+ if(S.decke)mo+=`<rect x="${X(0)}" y="${Y(0)}" width="${L(W)}" height="${L(S.deckeH)}" fill="${m}"/><line x1="${X(0)}" x2="${X(W)}" y1="${Y(S.deckeH)-1}" y2="${Y(S.deckeH)-1}" stroke="rgba(0,0,0,.18)"/>`;
+ o+=`<g filter="url(#sh)" clip-path="url(#wc)">${mo}</g>`;
+ o+=`<g clip-path="url(#wc)">${S.obs.filter(q=>q.t==='tuer'||q.t==='fenster').map(q=>drawOb(q,X,Y,L)).join('')}</g>`;
+ o+=`<g clip-path="url(#wc)" filter="url(#sh)">${S.obs.filter(q=>q.t!=='tuer'&&q.t!=='fenster').map(q=>drawOb(q,X,Y,L)).join('')}</g>`;
+ if(S.person){const px=X(W-45),hh=L(175),bt=Y(H);o+=`<g fill="rgba(18,22,32,.5)"><circle cx="${px}" cy="${bt-hh+L(11)}" r="${L(11)}"/><path d="M${px-L(22)} ${bt-hh+L(52)} Q${px-L(22)} ${bt-hh+L(26)} ${px} ${bt-hh+L(26)} Q${px+L(22)} ${bt-hh+L(26)} ${px+L(22)} ${bt-hh+L(52)} L${px+L(17)} ${bt-L(88)} L${px+L(13)} ${bt} H${px+L(2)} L${px} ${bt-L(70)} L${px-L(2)} ${bt} H${px-L(13)} L${px-L(17)} ${bt-L(88)}Z"/></g>`}
+ o+=`<rect x="${X(0)}" y="${Y(0)}" width="${L(W)}" height="${L(H)}" fill="none" stroke="currentColor" stroke-opacity=".35"/>`;
+ if((S.dims||S.ord)&&frames.length)o+=dims(g,X,Y);
+ return {o,want};
+}
+
+function results(){
+ const {frames}=layout(), p=S.prof, W=S.wW;
+ const ok=frames.filter(f=>f.w>p*2+2&&f.h>p*2+2), bad=frames.length-ok.length;
+ const frameLen=ok.reduce((a,f)=>a+2*(f.w+f.h),0)/100, longest=Math.max(0,...ok.map(f=>Math.max(f.w,f.h)));
+ const pcs=Math.ceil(frameLen*100*(1+S.waste/100)/S.strip);
+ const doors=S.obs.filter(o=>o.t==='tuer'), wins=S.obs.filter(o=>o.t==='fenster');
+ const cut=(list,pred)=>list.filter(pred).reduce((a,o)=>a+Math.min(o.w,W),0);
+ const extra=[];
+ if(S.layout==='2')extra.push([tr('Brüstungsleiste','Dado rail'),Math.max(0,W-cut(doors,()=>true)-cut(wins,o=>{const y=absPos(o).y;return y<S.railH&&y+o.h>S.railH}))/100]);
+ if(S.sockel)extra.push([tr('Sockelleiste','Skirting board'),Math.max(0,W-cut(doors,o=>absPos(o).y<S.sockelH))/100]);
+ if(S.decke)extra.push([tr('Deckenleiste','Cornice'),W/100]);
+ const pcsO=extra.reduce((a,[,v])=>a+Math.ceil(v*100*(1+S.waste/100)/S.strip),0), cost=pcs*S.priceF+pcsO*S.priceO;
+ const st=fmt(S.strip/100,S.strip%100?1:0);
+ let h=`<p class="big">${fmt(frameLen,1)} m</p><p class="cap">${tr(`Rahmenleiste für ${ok.length} Rahmen`,`Frame moulding for ${ok.length} frame${ok.length===1?'':'s'}`)}</p><div class="kv">`;
+ h+=`<div><span>${tr(`Leisten à ${st} m, inkl. ${fmt(S.waste,0)} % Verschnitt`,`Strips of ${st} m, incl. ${fmt(S.waste,0)} % waste`)}</span><b>${pcs} ${tr('Stück','pcs')}</b></div><div><span>${tr('Gehrungsschnitte','Mitre cuts')}</span><b>${ok.length*8}</b></div>`;
+ extra.forEach(([n,v])=>{h+=`<div><span>${n}</span><b>${fmt(v,1)} m</b></div>`});
+ if(extra.length)h+=`<div><span>${tr(`Leisten dafür à ${st} m`,`Strips needed, ${st} m each`)}</span><b>${pcsO} ${tr('Stück','pcs')}</b></div>`;
+ if(S.priceF||S.priceO)h+=`<div><span>${tr('Kosten Leisten','Moulding cost')}</span><b>${eur(cost)}</b></div>`;
+ h+='</div>';
+ const warns=[];
+ if(longest>S.strip)warns.push(tr(`Die längste Rahmenseite misst ${fmt(longest,1)} cm – mehr als eine Leiste. Dort ist ein Stoß nötig.`,`The longest frame side is ${fmt(longest,1)} cm – longer than one strip. A joint is needed there.`));
+ if(bad)warns.push(tr(`${bad} Rahmen sind zu klein für die Leistenbreite.`,`${bad} frame${bad===1?' is':'s are'} too small for the moulding width.`));
+ S.obs.forEach(o=>{const r=obRect(o),n=obName(o);
+  if(o.t==='tuer'||o.t==='fenster'){const hs=ok.filter(f=>hit(f,r)).map(f=>f.no);if(hs.length)warns.push(tr(`${n} überschneidet Rahmen ${hs.join(', ')}.`,`${n} overlaps frame${hs.length>1?'s':''} ${hs.join(', ')}.`))}
+  if(o.t==='dose'){const hs=ok.filter(f=>hit(f,r)&&!(r.x>=f.x+p&&r.x+r.w<=f.x+f.w-p&&r.y>=f.y+p&&r.y+r.h<=f.y+f.h-p)).map(f=>f.no);if(hs.length)warns.push(tr(`${n} liegt auf der Leiste von Rahmen ${hs.join(', ')}.`,`${n} sits on the moulding of frame${hs.length>1?'s':''} ${hs.join(', ')}.`))}
+  if(r.x<0||r.x+r.w>W||r.y<0)warns.push(tr(`${n} ragt über die Wand hinaus.`,`${n} extends beyond the wall.`))});
+ h+=warns.map(w=>`<p class="warn">${esc(w)}</p>`).join('');
+ $('out').innerHTML=h;$('mbV').textContent=`${fmt(frameLen,1)} m ${tr('Rahmenleiste','frame moulding')}`;$('mbS').textContent=`${tr(`${pcs} Leisten à ${st} m`,`${pcs} strips of ${st} m`)}${(S.priceF||S.priceO)?' · '+eur(cost):''}${warns.length?' · '+warns.length+' '+(warns.length>1?tr('Hinweise','notes'):tr('Hinweis','note')):''}`;
+ const groups=new Map();
+ ok.forEach(f=>{const k=`${f.row}|${f.w.toFixed(1)}|${f.h.toFixed(1)}`;const g=groups.get(k)||{...f,n:0,nos:[]};g.n++;g.nos.push(f.no);groups.set(k,g)});
+ const rows=[...groups.values()];
+ $('cuts').innerHTML=rows.length?rows.map(g=>`<div class="cutrow"><span>${g.n}× ${rowLbl(g.row)}</span><span>${fmt(g.w)} × ${fmt(g.h)} cm</span><small>${tr('Nr.','No.')} ${g.nos.join(', ')} · ${tr('innen','inner')} ${fmt(g.w-2*p)} × ${fmt(g.h-2*p)} cm</small></div>`).join(''):`<p class="cap">${tr('Keine passenden Rahmen – Maße prüfen.','No valid frames – check the dimensions.')}</p>`;
+ return {rows,frameLen,pcs,extra,pcsO,cost,st,warns,ok};
+}
+
+function renderObs(){
+ $('obs').innerHTML=S.obs.map((o,i)=>`<div class="ob" data-i="${i}"><div class="obh"><input type="text" data-k="name" value="${esc(o.name||'')}" placeholder="${esc(otN(o.t))}" aria-label="${tr('Bezeichnung','Name')}" maxlength="60"><span class="acts2"><button type="button" class="btn red" data-tpl="${i}" style="color:var(--acc)" title="${tr('Als eigene Vorlage merken','Save as custom template')}">${tr('Merken','Save')}</button><button type="button" class="btn red" data-del="${i}">${tr('Entfernen','Remove')}</button></span></div>
+ <div class="obg${FURN.includes(o.t)?' five':''}"><div class="anc" role="group" aria-label="${tr('Bezugspunkt','Reference point')}">${['t','c','b'].flatMap(v=>['l','c','r'].map(h=>{const t=`${tr('Bezug','Reference')}: ${T2(VN,v)} ${T2(HN,h)}`;return `<button type="button" data-a="${h}${v}" class="${(o.hr||'l')===h&&(o.vr||'b')===v?'on':''}" aria-label="${t}" title="${t}"></button>`})).join('')}</div>
+ ${[['x',T2(HR,o.hr||'l')],['y',T2(VR,o.vr||'b')],['w',FURN.includes(o.t)?tr('Breite/Länge','Width/length'):tr('Breite','Width')],['h',tr('Höhe','Height')],...(FURN.includes(o.t)?[['d',tr('Tiefe','Depth')]]:[])].map(([k,l])=>`<label>${l}<input type="number" data-k="${k}" value="${o[k]==null?'':+o[k]}" ${k==='d'?'placeholder="–" min="0"':''} step="1"></label>`).join('')}</div>
+ <p class="abs">${absTxt(o)}</p></div>`).join('');
+}
+function sync(){
+ const two=S.layout==='2';document.querySelectorAll('.r2').forEach(e=>e.classList.toggle('hide',!two));
+ $('colsT').textContent=two?tr('Rahmen oben','Frames, top row'):tr('Rahmen nebeneinander','Frames side by side');
+ $('cfL').classList.toggle('hide',!((S.cols>=3&&S.cols%2===1)||(two&&S.colsLow>=3&&S.colsLow%2===1)));
+ $('sockelHL').classList.toggle('hide',!S.sockel);$('deckeHL').classList.toggle('hide',!S.decke);
+ $('ovL').classList.toggle('hide',!photo);$('noPhoto').classList.toggle('hide',!photo);
+ document.querySelectorAll('#laySeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.layout));
+ document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.theme||'auto')));
+ document.querySelectorAll('#presets button').forEach((b,i)=>{const o=PRESETS[i][1];b.classList.toggle('on',Object.keys(o).every(k=>String(S[k])===String(o[k])))});
+ $('undo').disabled=hist.length<2;
+}
+function commit(){const j=JSON.stringify({...S,theme:undefined});if(hist[hist.length-1]!==j){hist.push(j);if(hist.length>80)hist.shift()}}
+function refresh(rec=true){if(rec)commit();save();sync();draw();results();document.querySelectorAll('#obs .ob').forEach(b=>{const o=S.obs[+b.dataset.i];if(o)b.querySelector('.abs').textContent=absTxt(o)})}
+function update(){fromForm();refresh()}
+
+const TK='wandrahmen-moebel';
+const getT=()=>{try{const a=JSON.parse(localStorage.getItem(TK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
+const setT=a=>{try{localStorage.setItem(TK,JSON.stringify(a));return true}catch(e){return false}};
+function fillTypes(sel){const t=getT();$('obType').innerHTML=`<optgroup label="Standard">${Object.entries(OT).map(([k,v])=>`<option value="${k}">${tr(...v[0])}</option>`).join('')}</optgroup>`+
+ (t.length?`<optgroup label="${tr('Meine Möbel','My furniture')}">${t.map((q,i)=>`<option value="tpl:${i}">${esc(q.name)} (${fmt(q.w,0)} × ${fmt(q.h,0)}${q.d?' × '+fmt(q.d,0):''})</option>`).join('')}</optgroup>`:'');
+ if(sel)$('obType').value=sel;$('tplDel').classList.toggle('hide',!$('obType').value.startsWith('tpl:'))}
+fillTypes();
+$('obType').addEventListener('change',()=>$('tplDel').classList.toggle('hide',!$('obType').value.startsWith('tpl:')));
+$('tplDel').addEventListener('click',()=>{const v=$('obType').value;if(!v.startsWith('tpl:'))return;const t=getT(),q=t.splice(+v.slice(4),1)[0];setT(t);fillTypes();if(q)flash(tr('Vorlage „'+q.name+'“ gelöscht.','Template “'+q.name+'” deleted.'))});
+$('obAdd').addEventListener('click',()=>{const v=$('obType').value;
+ if(v.startsWith('tpl:')){const q=getT()[+v.slice(4)];if(!q)return;S.obs.push({t:OT[q.t]?q.t:'eigen',name:q.name,x:0,y:+q.y||0,w:+q.w||100,h:+q.h||80,...(q.d?{d:+q.d}:{}),hr:'c',vr:'b'})}
+ else{const [,w,h,y]=OT[v];S.obs.push({t:v,x:0,y,w,h,hr:'c',vr:'b'})}renderObs();refresh();
+ const last=$('obs').lastElementChild;last?.scrollIntoView({block:'nearest'});if(v==='eigen')last?.querySelector('[data-k=name]')?.focus()});
+$('obs').addEventListener('input',e=>{const el=e.target,box=el.closest('.ob');if(!box||!el.dataset.k)return;const o=S.obs[+box.dataset.i],k=el.dataset.k;
+ if(k==='name'){o.name=el.value.slice(0,60);refresh();return}
+ const v=parseFloat(el.value);if(k==='d'&&el.value===''){delete o.d;refresh();return}if(isNaN(v))return;o[k]=k==='w'||k==='h'?Math.max(1,v):k==='d'?Math.max(0,v):v;refresh()});
+$('obs').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a){const o=S.obs[+a.closest('.ob').dataset.i];setRef(o,a.dataset.a[0],a.dataset.a[1]);renderObs();refresh();$('obs').querySelector(`.ob[data-i="${S.obs.indexOf(o)}"] [data-a="${a.dataset.a}"]`)?.focus();return}
+ const tb=e.target.closest('[data-tpl]');if(tb){const o=S.obs[+tb.dataset.tpl],t=getT(),nm=obName(o);const q={name:nm,t:o.t,w:o.w,h:o.h,y:absPos(o).y,...(o.d?{d:o.d}:{})};
+  const ix=t.findIndex(x=>x.name===nm);if(ix>=0)t[ix]=q;else t.push(q);flash(setT(t)?tr('„'+nm+'“ unter „Meine Möbel“ gemerkt.','“'+nm+'” saved to “My furniture”.'):tr('Merken ist in diesem Browser nicht möglich.','Saving is not possible in this browser.'));fillTypes();return}
+ const b=e.target.closest('[data-del]');if(!b)return;S.obs.splice(+b.dataset.del,1);renderObs();refresh()});
+const renderPresets=()=>{$('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${tr(...p[0])}</button>`).join('')};renderPresets();
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(S,PRESETS[+b.dataset.i][1]);toForm();refresh()});
+$('laySeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('layout').value=b.dataset.v;update()});
+$('f').addEventListener('input',e=>{if(e.target.closest('#obs')||['vName','vList','obType'].includes(e.target.id))return;update()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('photo').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{photo=r.result;refresh(false)};r.readAsDataURL(file)});
+$('noPhoto').addEventListener('click',()=>{photo=null;$('photo').value='';refresh(false)});
+function undo(){if(hist.length<2)return;hist.pop();const th=S.theme;S={...structuredClone(D),...JSON.parse(hist[hist.length-1]),theme:th};toForm();renderObs();refresh(false)}
+$('undo').addEventListener('click',undo);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
+function applyTheme(){if(!S.theme||S.theme==='auto')delete root.dataset.theme;else root.dataset.theme=S.theme;draw()}
+$('themeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.v;applyTheme();save();sync()});
+
+const VK='wandrahmen-varianten';
+const getV=()=>{try{return JSON.parse(localStorage.getItem(VK)||'{}')}catch(e){return {}}};
+const setV=v=>{try{localStorage.setItem(VK,JSON.stringify(v));return true}catch(e){return false}};
+const flash=t=>{$('msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('msg').textContent='',2800)};
+function listV(sel){const v=getV(),k=Object.keys(v).sort((a,b)=>a.localeCompare(b,LANG));$('vList').innerHTML=k.length?k.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join(''):`<option value="">${tr('Noch keine Varianten','No variants yet')}</option>`}
+$('vSave').addEventListener('click',()=>{const n=$('vName').value.trim()||(tr('Variante ','Variant ')+new Date().toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'}));const v=getV();v[n]={...S,theme:undefined};flash(setV(v)?tr('Variante gesichert.','Variant saved.'):tr('Sichern ist in diesem Browser nicht möglich.','Saving is not possible in this browser.'));listV(n)});
+$('vLoad').addEventListener('click',()=>{const n=$('vList').value,v=getV()[n];if(!v)return;S={...structuredClone(D),...v,theme:S.theme};$('vName').value=n;toForm();renderObs();refresh();flash(tr('„'+n+'“ geladen.','“'+n+'” loaded.'))});
+$('vDel').addEventListener('click',()=>{const n=$('vList').value,v=getV();if(!v[n])return;delete v[n];setV(v);listV();flash(tr('„'+n+'“ gelöscht.','“'+n+'” deleted.'))});
+
+$('copy').addEventListener('click',async()=>{const {rows,frameLen,pcs,extra,pcsO,cost,st}=results(),p=S.prof;
+ const t=[tr(`Zuschnittliste Wandrahmen (Wand ${fmt(S.wW,0)} × ${fmt(S.wH,0)} cm, Leiste ${fmt(p)} cm breit)`,`Cut list wall frames (wall ${fmt(S.wW,0)} × ${fmt(S.wH,0)} cm, moulding ${fmt(p)} cm wide)`)]
+  .concat(rows.map(g=>`${g.n}× ${g.row?rowLbl(g.row)+' ':''}(${tr('Nr.','No.')} ${g.nos.join(', ')}): ${fmt(g.w)} × ${fmt(g.h)} cm → ${tr(`je 2× ${fmt(g.w)} cm + 2× ${fmt(g.h)} cm, 45° Gehrung`,`2× ${fmt(g.w)} cm + 2× ${fmt(g.h)} cm each, 45° mitre`)}`))
+  .concat([tr(`Rahmenleiste gesamt: ${fmt(frameLen)} m = ${pcs} Stück à ${st} m`,`Frame moulding total: ${fmt(frameLen)} m = ${pcs} pcs of ${st} m`)],extra.map(([n,v])=>`${n}: ${fmt(v)} m`),extra.length?[tr(`Dafür: ${pcsO} Stück à ${st} m`,`Required: ${pcsO} pcs of ${st} m`)]:[],(S.priceF||S.priceO)?[`${tr('Kosten Leisten','Moulding cost')}: ${eur(cost)}`]:[]).join('\n');
+ try{await navigator.clipboard.writeText(t);flash(tr('Kopiert.','Copied.'))}catch(e){flash(tr('Kopieren nicht möglich – bitte die Liste markieren.','Copying not possible – please select the list manually.'))}});
+
+let framed=true;try{framed=window.self!==window.top}catch(e){}
+let DL=null;
+const showSave=()=>['pdf','png','cfgSave'].forEach(id=>$(id).classList.toggle('hide',!(DL||!framed)));
+showSave();
+if(typeof window.claude?.use==='function')window.claude.use('downloads').then(d=>{DL=d;showSave()}).catch(()=>{});
+async function saveFile(name,data){
+ if(DL){try{await DL.save({filename:name,data});flash(tr('Gespeichert: ','Saved: ')+name)}catch(e){const c=e&&e.code;
+  flash(c==='declined'?tr('Speichern abgebrochen.','Saving cancelled.'):c==='rate_limited'?tr('Bitte kurz warten und erneut versuchen.','Please wait a moment and try again.'):tr('Speichern war hier nicht möglich.','Saving was not possible here.'));
+  if(['unavailable','not_granted','capability_disabled','capability_removed','host_unavailable'].includes(c)){DL=null;showSave()}}return}
+ if(!framed){const b=data instanceof Blob?data:new Blob([data]),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);flash(tr('Gespeichert: ','Saved: ')+name);return}
+ flash(tr('Speichern ist in dieser Ansicht nicht möglich.','Saving is not possible in this view.'))}
+const fname=()=>{const n=($('vName').value.trim()||tr('planung','plan')).toLowerCase().replace(/[äöüß]/g,c=>({'ä':'ae','ö':'oe','ü':'ue','ß':'ss'}[c])).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||tr('planung','plan');return tr('wandrahmen-','wall-frames-')+n+'-'+new Date().toISOString().slice(0,10)};
+
+/* Konfiguration sichern und öffnen */
+function clean(st){const o={};for(const k in D){if(!(k in st)||k==='theme')continue;const v=st[k];
+ if(k==='obs'){o.obs=Array.isArray(v)?v.filter(q=>q&&OT[q.t]).slice(0,40).map(q=>({t:q.t,x:+q.x||0,y:+q.y||0,w:Math.max(1,+q.w||1),h:Math.max(1,+q.h||1),hr:['l','c','r'].includes(q.hr)?q.hr:'l',vr:['b','c','t'].includes(q.vr)?q.vr:'b',...(typeof q.name==='string'&&q.name.trim()?{name:q.name.slice(0,60)}:{}),...(+q.d>0?{d:+q.d}:{})})):[];continue}
+ if(typeof D[k]==='number'){const n=+v;if(isFinite(n))o[k]=n}else if(typeof D[k]==='boolean')o[k]=!!v;
+ else if(k==='wallC'||k==='moldC'){if(/^#[0-9a-f]{6}$/i.test(v))o[k]=v}else if(k==='layout')o[k]=String(v)==='2'?'2':'1'}
+ return o}
+$('cfgSave').addEventListener('click',()=>{const cfg={app:'wandrahmen-planer',version:1,savedAt:new Date().toISOString(),name:$('vName').value.trim(),settings:{...S,theme:undefined},photo:photo||null};
+ saveFile(fname()+'.json',JSON.stringify(cfg,null,2))});
+$('cfgOpen').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const c=JSON.parse(r.result),st=c&&typeof c==='object'&&(c.settings||c);if(!st||typeof st!=='object'||!('wW' in st))throw 0;
+  S={...structuredClone(D),...clean(st),theme:S.theme};photo=typeof c.photo==='string'&&c.photo.startsWith('data:image/')?c.photo:null;
+  $('vName').value=c.name?String(c.name).slice(0,80):'';toForm();renderObs();refresh();flash(tr('Konfiguration geladen.','Configuration loaded.'))}catch(err){flash(tr('Die Datei ist keine gültige Konfiguration.','This file is not a valid configuration.'))}
+  e.target.value=''};r.readAsText(f)});
+
+/* Bilder für Druck und Export */
+function printSvg(flags,cw){const sv={dims:S.dims,ord:S.ord,person:S.person},k0=K,r0=RCW;let r;
+ Object.assign(S,flags);K={chW:86,odW:92,chH:48,odH:78,fs:16,minH:0,maxH:4000};RCW=cw;
+ try{r=render(cw,null)}finally{Object.assign(S,sv);K=k0;RCW=r0}
+ return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${r.want}" viewBox="0 0 ${cw} ${r.want}" style="color:#1d1d1f"><rect width="${cw}" height="${r.want}" fill="#fff"/>${r.o}</svg>`,w:cw,h:r.want}}
+function svgPng(p,scale=2){return new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([p.svg],{type:'image/svg+xml'})),img=new Image();
+ img.onload=()=>{const cv=document.createElement('canvas');cv.width=Math.round(p.w*scale);cv.height=Math.round(p.h*scale);const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.scale(scale,scale);x.drawImage(img,0,0);URL.revokeObjectURL(url);res({url:cv.toDataURL('image/png'),cv,w:p.w,h:p.h})};
+ img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))};img.src=url})}
+$('png').addEventListener('click',async()=>{try{const r=await svgPng(printSvg({dims:S.dims,ord:S.ord,person:S.person},1400));
+ r.cv.toBlob(b=>b?saveFile(fname()+'.png',b):flash(tr('Bild konnte nicht erstellt werden.','Image could not be created.')))}catch(e){flash(tr('Bild konnte nicht erstellt werden.','Image could not be created.'))}});
+
+/* PDF */
+let pdfLib=null;
+function loadPdf(){if(window.jspdf)return Promise.resolve(window.jspdf);return pdfLib||(pdfLib=new Promise((res,rej)=>{const sc=document.createElement('script');
+ sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=()=>window.jspdf?res(window.jspdf):rej(new Error('lib'));
+ sc.onerror=()=>{pdfLib=null;rej(new Error('net'))};document.head.appendChild(sc)}))}
+async function buildPdf(){
+ const lib=await loadPdf(), R=results(), p=S.prof, W=S.wW, H=S.wH, st=R.st, date=new Date().toLocaleDateString(LOC(),{day:'2-digit',month:'long',year:'numeric'});
+ const imgA=await svgPng(printSvg({dims:false,ord:false,person:false},1400)), imgB=await svgPng(printSvg({dims:true,ord:true,person:false},1100),2.5);
+ const doc=new lib.jsPDF({unit:'mm',format:'a4',compress:true}), M=15, CW=180, BOT=280, INK=[29,29,31], MUT=[110,110,115], SEP=[222,222,227], FILL=[245,245,247];
+ let y=0;
+ const T=(t,x,yy,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10);doc.setTextColor(...(o.c||INK));doc.text(String(t),x,yy,o.a?{align:o.a}:undefined)};
+ const need=h=>{if(y+h>BOT){doc.addPage();y=M+3}};
+ const h2=t=>{need(16);T(t,M,y+5,{b:1,s:13});y+=10};
+ const img=(im,maxH)=>{let w=CW,h=CW*im.h/im.w;if(h>maxH){h=maxH;w=maxH*im.w/im.h}need(h+2);doc.addImage(im.url,'PNG',M+(CW-w)/2,y,w,h,undefined,'FAST');y+=h};
+ const table=(cols,rows,boldLast)=>{const head=()=>{doc.setFillColor(...FILL);doc.rect(M,y,CW,7,'F');let x=M;cols.forEach(c=>{T(c.h,c.a?x+c.w-1.5:x+1.5,y+4.8,{b:1,s:8.5,a:c.a?'right':undefined});x+=c.w});y+=7};
+  need(16);head();rows.forEach((r,ri)=>{doc.setFont('helvetica','normal');doc.setFontSize(9.5);const L=r.map((c,j)=>doc.splitTextToSize(String(c),cols[j].w-3));
+   const h=Math.max(...L.map(l=>l.length))*4.3+3;if(y+h>BOT){doc.addPage();y=M+3;head()}
+   let x=M;L.forEach((l,j)=>{const c=cols[j];l.forEach((ln,k)=>T(ln,c.a?x+c.w-1.5:x+1.5,y+5+k*4.3,{s:9.5,b:boldLast&&ri===rows.length-1,a:c.a?'right':undefined}));x+=c.w});
+   doc.setDrawColor(...SEP);doc.setLineWidth(.2);doc.line(M,y+h,M+CW,y+h);y+=h});y+=5};
+ const nm=$('vName').value.trim(), cnt=R.ok.length, money=S.priceF||S.priceO;
+ /* Seite 1 */
+ T(tr('Wandrahmen-Planung','Wall Frame Plan'),M,24,{b:1,s:24});
+ T(`${nm?nm+'  ·  ':''}${tr('Wand','Wall')} ${lab(W)} × ${lab(H)} cm  ·  ${date}`,M,32,{s:11,c:MUT});y=38;
+ img(imgA,118);T(tr('So sieht die Wand fertig aus','How the finished wall will look'),M,y+5,{s:9,c:MUT});y+=12;
+ const kp=[[`${fmt(R.frameLen)} m`,tr('Rahmenleiste','Frame moulding')],[`${R.pcs} ${tr('Stück','pcs')}`,tr(`Leisten à ${st} m`,`Strips of ${st} m`)],[String(cnt*8),tr('Gehrungsschnitte','Mitre cuts')],[money?eur(R.cost):'–',money?tr('Kosten Leisten','Moulding cost'):tr('Keine Preise eingetragen','No prices entered')]];
+ need(24);kp.forEach((k,i)=>{const bw=(CW-9)/4,x=M+i*(bw+3);doc.setFillColor(...FILL);doc.roundedRect(x,y,bw,20,3,3,'F');T(k[0],x+4,y+9,{b:1,s:14});T(k[1],x+4,y+15.5,{s:8.5,c:MUT})});y+=28;
+ h2(tr('Material und Kosten','Materials and cost'));
+ const mrows=[[tr(`Rahmenleiste (${fmt(p)} cm breit)`,`Frame moulding (${fmt(p)} cm wide)`),`${fmt(R.frameLen)} m`,`${R.pcs}`,S.priceF?eur(S.priceF):'–',S.priceF?eur(R.pcs*S.priceF):'–']];
+ R.extra.forEach(([n,v])=>{const k=Math.ceil(v*100*(1+S.waste/100)/S.strip);mrows.push([n,`${fmt(v)} m`,`${k}`,S.priceO?eur(S.priceO):'–',S.priceO?eur(k*S.priceO):'–'])});
+ if(money)mrows.push([tr('Summe','Total'),'','','',eur(R.cost)]);
+ table([{h:tr('Position','Item'),w:66},{h:tr('Länge','Length'),w:28,a:1},{h:tr(`Leisten à ${st} m`,`Strips of ${st} m`),w:32,a:1},{h:tr('Preis/Stück','Price/pc'),w:26,a:1},{h:tr('Summe','Total'),w:28,a:1}],mrows,money);
+ T(tr(`Leistenanzahl inklusive ${fmt(S.waste,0)} % Verschnitt.`,`Strip count includes ${fmt(S.waste,0)} % waste.`),M,y,{s:8.5,c:MUT});y+=7;
+ if(R.warns.length){h2(tr('Zu beachten','Please note'));R.warns.forEach(w=>{const l=doc.splitTextToSize('•  '+w,CW);need(l.length*4.6+2);l.forEach((ln,k)=>T(ln,M,y+k*4.6,{s:9.5,c:[180,20,30]}));y+=l.length*4.6+1.5});y+=3}
+ /* Seite 2 */
+ doc.addPage();y=M+3;T(tr('Maßzeichnung','Dimensioned drawing'),M,y+6,{b:1,s:18});y+=12;
+ img(imgB,150);T(tr('Kettenmaße und Bezugsmaße ab Ecke unten links (Nullpunkt). Alle Maße in cm.','Chain dimensions and baseline dimensions from the bottom-left corner (zero point). All dimensions in cm.'),M,y+5,{s:9,c:MUT});y+=13;
+ h2(tr('Zuschnittliste','Cut list'));
+ table([{h:tr('Rahmen Nr.','Frame no.'),w:24},{h:tr('Reihe','Row'),w:20},{h:tr('Außenmaß B × H','Outer W × H'),w:36,a:1},{h:tr('Zuschnitt je Rahmen (45°)','Cuts per frame (45°)'),w:52},{h:tr('Innenmaß','Inner size'),w:32,a:1},{h:tr('Stück','Qty'),w:16,a:1}],
+  R.rows.map(g=>[g.nos.join(', '),g.row?rowW(g.row):'–',`${fmt(g.w)} × ${fmt(g.h)}`,`2× ${fmt(g.w)} + 2× ${fmt(g.h)}`,`${fmt(g.w-2*p)} × ${fmt(g.h-2*p)}`,`${g.n}×`]));
+ T(tr('Auf Außenmaß sägen (Leistenaußenkante), Ecken mit 45°-Gehrung. Maße in cm.','Cut to outer size (outer edge of the moulding), corners mitred at 45°. Dimensions in cm.'),M,y,{s:8.5,c:MUT});y+=8;
+ h2(tr('Positionen für die Montage','Positions for installation'));
+ table([{h:tr('Rahmen Nr.','Frame no.'),w:26},{h:tr('Abstand von links','From left'),w:38,a:1},{h:tr('Unterkante ab Boden','Bottom from floor'),w:40,a:1},{h:tr('Oberkante ab Boden','Top from floor'),w:40,a:1},{h:tr('Außenmaß','Outer size'),w:36,a:1}],
+  R.ok.map(f=>[String(f.no),fmt(f.x),fmt(H-f.y-f.h),fmt(H-f.y),`${fmt(f.w)} × ${fmt(f.h)}`]));
+ if(S.obs.length){h2(tr('Türen, Fenster und Möbel','Doors, windows and furniture'));table([{h:tr('Element','Item'),w:34},{h:tr('Bezug','Reference'),w:42},{h:tr('von links','from left'),w:21,a:1},{h:tr('ab Boden','from floor'),w:21,a:1},{h:tr('Breite','Width'),w:21,a:1},{h:tr('Höhe','Height'),w:20,a:1},{h:tr('Tiefe','Depth'),w:21,a:1}],
+  S.obs.map(o=>{const a=absPos(o),hr=o.hr||'l',vr=o.vr||'b';return [obName(o),`${T2(HR,hr)} ${fmt(o.x)} cm, ${T2(VR,vr)} ${fmt(o.y)} cm`,fmt(a.x),fmt(a.y),fmt(o.w),fmt(o.h),o.d?fmt(o.d):'–']}))}
+ h2(tr('Einstellungen','Settings'));
+ const two=S.layout==='2', set=[[tr('Wand','Wall'),`${lab(W)} × ${lab(H)} cm`],[tr('Aufteilung','Layout'),two?tr(`Zwei Reihen: ${S.cols} oben, ${S.colsLow} unten`,`Two rows: ${S.cols} top, ${S.colsLow} bottom`):tr(`Eine Reihe, ${S.cols} Rahmen`,`One row, ${S.cols} frame${S.cols===1?'':'s'}`)],[tr('Leistenbreite','Moulding width'),`${fmt(p)} cm`],
+  [tr('Abstände','Margins'),tr(`seitlich ${lab(S.side)}, oben ${lab(S.top)}, unten ${lab(S.bot)}, zwischen ${lab(S.gap)} cm`,`side ${lab(S.side)}, top ${lab(S.top)}, bottom ${lab(S.bot)}, between ${lab(S.gap)} cm`)]];
+ if(S.cf!==1&&((S.cols%2&&S.cols>=3)||(two&&S.colsLow%2&&S.colsLow>=3)))set.push([tr('Mittelfeld','Centre panel'),tr(`${fmt(S.cf)}-fach breit`,`${fmt(S.cf)}× wider`)]);
+ if(two)set.push([tr('Brüstungsleiste','Dado rail'),tr(`Mitte ${lab(S.railH)} cm ab Boden, Abstand zu den Rahmen ${lab(S.railGap)} cm`,`Centre ${lab(S.railH)} cm above floor, gap to frames ${lab(S.railGap)} cm`)]);
+ set.push([tr('Sockelleiste','Skirting board'),S.sockel?tr(`${fmt(S.sockelH)} cm hoch`,`${fmt(S.sockelH)} cm high`):tr('keine','none')],[tr('Deckenleiste','Cornice'),S.decke?tr(`${fmt(S.deckeH)} cm hoch`,`${fmt(S.deckeH)} cm high`):tr('keine','none')],
+  [tr('Farben','Colours'),tr(`Wand ${S.wallC.toUpperCase()}, Leisten ${S.moldC.toUpperCase()}`,`Wall ${S.wallC.toUpperCase()}, mouldings ${S.moldC.toUpperCase()}`)],['Material',tr(`Leisten à ${st} m, ${fmt(S.waste,0)} % Verschnitt`,`Strips of ${st} m, ${fmt(S.waste,0)} % waste`)]);
+ table([{h:tr('Einstellung','Setting'),w:50},{h:tr('Wert','Value'),w:130}],set);
+ h2(tr('Hinweise','Tips'));
+ (LANG==='en'?['Check all dimensions on the wall before cutting – walls and ceilings are rarely perfectly straight.',
+  'Mark the frames with a spirit level or line laser; the positions are listed in the table “Positions for installation”.',
+  'Only glue polystyrene mouldings with solvent-free adhesive – solvents dissolve polystyrene. Fill joints and mitres with acrylic caulk, then paint.']:
+ ['Alle Maße vor dem Zuschnitt an der Wand prüfen – Wände und Decken sind selten exakt gerade.',
+  'Rahmen mit Wasserwaage oder Linienlaser anzeichnen; die Positionen stehen in der Tabelle „Positionen für die Montage“.',
+  'Styroporleisten nur mit lösemittelfreiem Kleber verkleben – Lösemittel lösen Styropor an. Fugen und Gehrungen mit Acryl schließen, danach streichen.'])
+  .forEach(t=>{const l=doc.splitTextToSize('•  '+t,CW);need(l.length*4.6+2);l.forEach((ln,k)=>T(ln,M,y+k*4.6,{s:9.5}));y+=l.length*4.6+2});
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);T(`${tr('Wandrahmen-Planer','Wall Frame Planner')}  ·  ${date}`,M,290,{s:8,c:MUT});T(tr(`Seite ${i} von ${n}`,`Page ${i} of ${n}`),195,290,{s:8,c:MUT,a:'right'})}
+ return doc.output('blob');
+}
+$('pdf').addEventListener('click',async()=>{const b=$('pdf');b.disabled=true;flash(tr('PDF wird erstellt …','Creating PDF …'));
+ try{const blob=await buildPdf();await saveFile(fname()+'.pdf',blob)}
+ catch(e){flash(e&&e.message==='net'?tr('Für das PDF wird kurz eine Internetverbindung gebraucht.','An internet connection is briefly needed for the PDF.'):tr('PDF konnte nicht erstellt werden.','PDF could not be created.'))}
+ finally{b.disabled=false}});
+
+/* Seitenbreite per Ziehen an den Rändern */
+const vw=()=>document.documentElement.clientWidth, MINW=760;
+const curW=()=>Math.min(vw(),Math.max(MINW,+UI.pw||1200));
+function placeEdges(){const w=curW(),g=Math.max(2,(vw()-w)/2-24);$('edgeL').style.left=g+'px';$('edgeR').style.right=g+'px';
+ const full=w>=vw();$('wbadge').textContent=full?tr('Volle Breite','Full width'):Math.round(w)+' px';
+ ['edgeL','edgeR'].forEach(id=>{const e=$(id);e.setAttribute('aria-valuenow',Math.round(w));e.setAttribute('aria-valuemin',MINW);e.setAttribute('aria-valuemax',vw())})}
+function applyW(){root.style.setProperty('--maxw',curW()+'px');placeEdges();
+ document.querySelectorAll('#wSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.w===Math.round(+UI.pw)||(b.dataset.w==='9999'&&+UI.pw>=9999)))}
+let wsT=0;
+$('wSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;UI.pw=+b.dataset.w;storeW();applyW();
+ document.body.classList.add('wshow');clearTimeout(wsT);wsT=setTimeout(()=>document.body.classList.remove('wshow'),1300)});
+const storeW=()=>{try{localStorage.setItem(UK,JSON.stringify(UI))}catch(e){}};
+let dragF=0;
+function startDrag(e){e.preventDefault();const el=e.currentTarget;el.setPointerCapture(e.pointerId);document.body.classList.add('drag');
+ const move=ev=>{const x=ev.clientX;cancelAnimationFrame(dragF);dragF=requestAnimationFrame(()=>{const half=Math.abs(x-vw()/2)+24;UI.pw=Math.round(Math.min(vw(),Math.max(MINW,half*2)));applyW()})};
+ const up=()=>{el.removeEventListener('pointermove',move);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);
+  document.body.classList.remove('drag');if(UI.pw>=vw()-8)UI.pw=9999;storeW();applyW();draw()};
+ el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
+['edgeL','edgeR'].forEach(id=>{const e=$(id);e.addEventListener('pointerdown',startDrag);
+ e.addEventListener('dblclick',()=>{UI.pw=1200;storeW();applyW()});
+ e.addEventListener('keydown',ev=>{const d={ArrowLeft:id==='edgeL'?40:-40,ArrowRight:id==='edgeL'?-40:40}[ev.key];if(d===undefined)return;ev.preventDefault();UI.pw=curW()+d;storeW();applyW()})});
+window.addEventListener('resize',placeEdges);
+applyW();
+const tt=$('toTop'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+const onScroll=()=>tt.classList.toggle('show',window.scrollY>500);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+tt.addEventListener('click',()=>{window.scrollTo({top:0,behavior:rm.matches?'auto':'smooth'});document.querySelector('.nav b').focus?.()});
+/* Vergrößerte Ansicht */
+let zoomLast=null;
+function zoomRender(){const cw=1300,k0=K,r0=RCW;let r;K={chW:72,odW:74,chH:40,odH:64,fs:13,minH:0,maxH:4000};RCW=cw;try{r=render(cw,null)}finally{K=k0;RCW=r0}
+ const o=r.o.replaceAll('id="sh"','id="zsh"').replaceAll('url(#sh)','url(#zsh)').replaceAll('id="wc"','id="zwc"').replaceAll('url(#wc)','url(#zwc)');
+ $('zbody').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${r.want}" viewBox="0 0 ${cw} ${r.want}">${o}</svg>`}
+function zoomOpen(){zoomLast=document.activeElement;zoomRender();$('zoom').hidden=false;document.body.style.overflow='hidden';const z=$('zbody');z.scrollLeft=Math.max(0,(z.scrollWidth-z.clientWidth)/2);$('zoomClose').focus()}
+function zoomClose(){$('zoom').hidden=true;document.body.style.overflow='';zoomLast?.focus?.()}
+$('zoomBtn').addEventListener('click',zoomOpen);$('zoomClose').addEventListener('click',zoomClose);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)zoomClose()});
+/* Ergebnisleiste unten auf dem Handy */
+const resCard=document.querySelector('.res');let resVis=true,figVis=true;
+const mbUpd=()=>{const show=!resVis&&!figVis;$('mbar').classList.toggle('show',show);document.body.classList.toggle('mb',show)};
+new IntersectionObserver(es=>{es.forEach(en=>{if(en.target===resCard)resVis=en.isIntersecting;else figVis=en.isIntersecting});mbUpd()},{threshold:0.05}).observe(resCard);
+new IntersectionObserver(es=>{figVis=es[0].isIntersecting;mbUpd()},{threshold:0.05}).observe(fig);
+$('mbBtn').addEventListener('click',()=>resCard.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
+let roT=0;const ro=new ResizeObserver(()=>{clearTimeout(roT);roT=setTimeout(draw,140)});ro.observe(fig);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+/* Sprache: statische Texte über Wörterbuch, dynamische über tr() */
+const DICT={'Wandrahmen':'Wall Frame','-Planer':' Planner','Seitenbreite':'Page width','Volle Fensterbreite':'Full window width','Voll':'Full',
+ 'Rückgängig (Strg+Z)':'Undo (Ctrl+Z)','Rückgängig':'Undo','Darstellung':'Appearance','Tag':'Light','Nacht':'Dark',
+ 'Rahmen planen, bevor gesägt wird.':'Plan your frames before you cut.','Leisten anordnen, Maße prüfen und Material berechnen – für deine Wand.':'Arrange mouldings, check dimensions and calculate materials – for your wall.',
+ 'Wandansicht mit den geplanten Rahmen und Bemaßung':'Wall view with the planned frames and dimensions','Vergrößern':'Enlarge',
+ 'Wand':'Wall','Breite':'Width','Höhe':'Height','Wandfarbe':'Wall colour','Leistenfarbe':'Moulding colour',
+ 'Rahmen':'Frames','Aufteilung':'Layout','Eine Reihe':'One row','Zwei Reihen':'Two rows','Rahmen unten':'Frames, bottom row',
+ 'Mittelfeld breiter':'Wider centre panel','Faktor für das mittlere Feld':'Factor for the middle panel','Leistenbreite':'Moulding width',
+ 'Abstand seitlich':'Side margin','Abstand oben':'Top margin','Abstand unten':'Bottom margin','Abstand zwischen Rahmen':'Gap between frames',
+ 'Brüstungsleiste':'Dado rail','Höhe der Leistenmitte ab Boden':'Height of the rail centre above the floor','Abstand zur Brüstungsleiste':'Gap to the dado rail',
+ 'Türen, Fenster, Möbel':'Doors, windows, furniture','Ausgewählte Vorlage löschen':'Delete selected template','Vorlage löschen':'Delete template','Hinzufügen':'Add',
+ 'Mit den neun Punkten wählst du, worauf sich die Position bezieht: eine Ecke, eine Kante oder die Wandmitte. Bei „zur Mitte“ heißt plus nach rechts bzw. nach oben. Beim Umschalten bleibt das Möbel an seinem Platz. Den Namen kannst du direkt antippen und ändern, mit „Merken“ landet ein Möbel samt Maßen unter „Meine Möbel“. Die Tiefe erscheint im PDF, in der Wandansicht von vorn ist sie nicht sichtbar.':
+  'Use the nine dots to choose what the position refers to: a corner, an edge or the centre of the wall. With “to centre”, plus means to the right or upwards. When you switch, the item stays where it is. Tap the name to change it; “Save” stores an item with its dimensions under “My furniture”. The depth appears in the PDF but is not visible in the front view of the wall.',
+ 'Bemaßung und Ansicht':'Dimensions and view','Kettenmaße':'Chain dimensions','Bezugsmaße ab Ecke unten links':'Baseline dimensions from bottom-left corner',
+ 'Steigende Bemaßung, Nullpunkt in der Ecke':'Running dimensions, zero point in the corner','Person 1,75 m zum Vergleich':'1.75 m person for scale',
+ 'Sockelleiste':'Skirting board','Sockelhöhe':'Skirting height','Deckenleiste':'Cornice','Höhe Deckenleiste':'Cornice height',
+ 'Foto der Wand':'Photo of the wall','Gerade von vorn, auf die Wand zugeschnitten':'Straight on, cropped to the wall','Entfernen':'Remove','Wählen':'Choose',
+ 'Wandfarbe über Foto':'Wall colour over photo','Material und Kosten':'Materials and cost','Leistenlänge im Handel':'Strip length in stores','Verschnitt':'Waste',
+ 'Preis Rahmenleiste':'Price frame moulding','Preis Brüstung, Sockel, Decke':'Price rail, skirting, cornice','je Leiste':'per strip',
+ 'Varianten':'Variants','Name, z. B. Wohnzimmer Kassetten':'Name, e.g. living room panels','Name der Variante':'Variant name','Sichern':'Save',
+ 'Gespeicherte Varianten':'Saved variants','Laden':'Load','Löschen':'Delete','Varianten und Einstellungen bleiben nur in diesem Browser gespeichert.':'Variants and settings are only stored in this browser.',
+ 'Materialbedarf':'Materials needed','Zuschnittliste':'Cut list','Gesägt wird auf Außenmaß, Ecken auf 45° Gehrung.':'Cut to outer size, corners mitred at 45°.',
+ 'PDF erstellen':'Create PDF','Liste kopieren':'Copy list','Bild sichern':'Save image','Konfiguration sichern':'Save configuration','Konfiguration öffnen':'Open configuration',
+ 'Die Konfiguration ist eine .json-Datei. Öffne sie hier wieder, um weiterzuarbeiten – oder gib sie Claude zum Anpassen.':'The configuration is a .json file. Open it here again to keep working – or give it to Claude to adjust.',
+ 'Seitenbreite: ziehen oder Pfeiltasten':'Page width: drag or use arrow keys','Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück':'Drag to change the page width – double-click to reset',
+ 'Wandansicht vergrößert':'Enlarged wall view','Wandansicht':'Wall view','Zum Zoomen mit zwei Fingern aufziehen, zum Verschieben wischen':'Pinch with two fingers to zoom, swipe to pan',
+ 'Fertig':'Done','Ergebnis':'Result','Nach oben scrollen':'Scroll to top','Nach oben':'Back to top'};
+const SKIPT='#out,#cuts,#obs,#presets,#obType,#vList,#mbV,#mbS,#msg,#zbody,#colsT,#wbadge,#langBtn,script,style,svg', SKIPA='#obs,#presets,#zbody,#langBtn';
+const ORIG=new WeakMap(), ORIGA=new WeakMap();
+function i18n(){
+ root.lang=LANG;document.title=tr('Wandrahmen-Planer','Wall Frame Planner');
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(SKIPT))return NodeFilter.FILTER_REJECT;return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+ for(let n;(n=w.nextNode());){if(!ORIG.has(n))ORIG.set(n,n.nodeValue);const o=ORIG.get(n),k=o.trim(),en=DICT[k];if(en!==undefined)n.nodeValue=LANG==='en'?o.replace(k,en):o}
+ document.querySelectorAll('[title],[aria-label],[placeholder]').forEach(el=>{if(el.closest(SKIPA))return;let m=ORIGA.get(el);if(!m){m={};ORIGA.set(el,m)}
+  for(const a of ['title','aria-label','placeholder']){if(!el.hasAttribute(a))continue;if(!(a in m))m[a]=el.getAttribute(a);const en=DICT[m[a]];if(en!==undefined)el.setAttribute(a,LANG==='en'?en:m[a])}});
+ $('obType').setAttribute('aria-label',tr('Element','Item'));
+ const lb=$('langBtn'),t=LANG==='en'?'Auf Deutsch umstellen':'Switch to English';$('langT').textContent=LANG==='en'?'DE':'EN';lb.setAttribute('aria-label',t);lb.title=t;lb.lang=LANG==='en'?'de':'en';
+}
+$('langBtn').addEventListener('click',()=>{LANG=LANG==='en'?'de':'en';UI.lang=LANG;storeW();i18n();renderPresets();fillTypes($('obType').value);renderObs();listV($('vList').value);
+ $('msg').textContent='';refresh(false);placeEdges();if(!$('zoom').hidden)zoomRender()});
+i18n();applyTheme();toForm();renderObs();listV();refresh();
+}
+</script>
+</body>
+</html>
