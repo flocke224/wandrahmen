@@ -23,15 +23,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);-
 h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 .nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--sep)}
 .nav>div{max-width:var(--maxw);margin:0 auto;padding:8px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.nav b{font-weight:600;font-size:17px;margin-right:auto}
+.nav b{font-weight:600;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:9px;min-width:0;letter-spacing:-.01em}
+.logo{color:var(--acc);flex:none}.bt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .btn{min-height:34px;border-radius:9px;background:var(--fill);color:var(--ink);font-size:14px}
+.ib{width:34px;padding:0!important;display:inline-grid!important;place-items:center}.nav .btn:disabled{opacity:.32}
+#themeSeg button{padding:0 10px;display:grid;place-items:center}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 max(4vw,16px) 64px}
 .hero{padding:34px 0 20px}.hero h1{font-size:clamp(34px,5vw,52px)}.hero p{margin:8px 0 0;color:var(--mut);font-size:clamp(17px,2vw,21px)}
 .card{background:var(--card);border-radius:22px;box-shadow:var(--shadow)}
 .fig{position:relative;aspect-ratio:16/10}.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 button{font:500 15px var(--font);cursor:pointer;border:0;color:inherit}
-.chip{flex:none;min-height:40px;padding:0 18px;border-radius:980px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--sep)}
-.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip{flex:none;min-height:40px;padding:0 16px 0 11px;display:inline-flex;align-items:center;gap:9px;border-radius:980px;background:var(--card);box-shadow:var(--shadow);border:1px solid var(--sep)}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}.chip svg{flex:none;opacity:.85}
 .btn{min-height:40px;padding:0 18px;border-radius:980px;background:var(--fill);color:var(--acc)}
 .btn.pri{background:var(--acc);color:#fff}.btn.red{color:var(--red);background:transparent;padding:0 6px}
 .btn:disabled{opacity:.4;cursor:default}
@@ -48,8 +52,14 @@ button{font:500 15px var(--font);cursor:pointer;border:0;color:inherit}
 .li>span:first-child{flex:1}.li small{display:block;color:var(--mut);font-size:13px;line-height:1.3}
 .ctl{display:flex;align-items:center;gap:6px;flex:none}
 input[type=number],input[type=text],select{font:17px var(--font);color:var(--ink);background:var(--fill);border:0;border-radius:9px;height:38px;padding:0 10px}
-.ctl input[type=number]{width:92px;text-align:right}.ctl em{font-style:normal;color:var(--mut);font-size:15px;width:26px}
-input[type=text]{width:100%}select{padding-right:8px}
+.ctl:has(input[type=number]){background:var(--fill);border-radius:9px;height:38px;width:124px;padding:0 11px 0 0;gap:3px;justify-content:flex-end;transition:box-shadow .15s}
+.ctl:has(input[type=number]):focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
+.ctl input[type=number]{flex:1;width:0;background:transparent;text-align:right;padding:0 0 0 11px;outline:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.ctl input[type=number]::-webkit-inner-spin-button,.ctl input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ctl em{font-style:normal;color:var(--mut);font-size:15px}.ctl em:empty{display:none}
+input[type=text]{width:100%}
+select{-webkit-appearance:none;appearance:none;padding-right:32px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238e8e93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+#obType{flex:1;max-width:340px}
 input[type=color]{-webkit-appearance:none;appearance:none;width:30px;height:30px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:inset 0 0 0 1px var(--sep)}
 input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}input[type=color]::-moz-color-swatch{border:0;border-radius:50%}
 .sw{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:31px;background:var(--fill2);position:relative;cursor:pointer;transition:background .2s;flex:none;margin:0}
@@ -76,7 +86,7 @@ input[type=range]{width:150px;accent-color:var(--acc)}
 @media(max-width:520px){.obg,.obg.five{grid-template-columns:auto repeat(2,minmax(0,1fr))}.anc,.obg.five .anc{grid-row:span 3;align-self:center}}
 .res{padding:24px;position:sticky;top:70px}
 @media(max-width:900px){.res{position:static}}
-.res h2{font-size:22px}.big{font-size:clamp(44px,6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:16px 0 4px;white-space:nowrap}
+.res h2{font-size:22px}.big small{font-size:.46em;font-weight:600;letter-spacing:-.01em;margin-left:.14em;color:var(--mut)}.big{font-size:clamp(44px,6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:16px 0 4px;white-space:nowrap}
 .cap{color:var(--mut);font-size:15px;margin:0}
 .kv{margin:18px 0 0;border-top:1px solid var(--sep)}
 .kv div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--sep);font-size:15px}
@@ -87,6 +97,9 @@ input[type=range]{width:150px;accent-color:var(--acc)}
 .cutrow span:nth-child(2){font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.cutrow small{grid-column:1/-1;color:var(--mut);font-size:13px}
 .note{color:var(--mut);font-size:13px;margin:10px 4px 0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.wide{width:100%;min-height:48px;font-size:16px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid2 .btn{width:100%;justify-content:center;text-align:center;font-size:14px;padding:6px 10px;line-height:1.2;display:inline-flex;align-items:center}
 
 .edge{position:fixed;top:57px;bottom:0;width:22px;z-index:15;cursor:ew-resize;touch-action:none;display:grid;place-items:center;outline-offset:-4px}
 .edge::before{content:"";width:5px;height:56px;border-radius:5px;background:var(--fill2);transition:background .15s,height .15s}
@@ -105,14 +118,13 @@ body.wshow .wbadge{opacity:1}
  border:1px solid var(--sep);box-shadow:0 6px 20px rgba(0,0,0,.14);color:var(--ink);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
 .totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{color:var(--acc)}
 .figbar{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}
-.figbar .btn{min-height:34px;padding:0 12px;font-size:14px;background:var(--nav);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--sep);color:var(--ink)}
+.figbar .btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;font-size:14px;background:var(--nav);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--sep);color:var(--ink)}
 .zoom{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
 .zoom[hidden]{display:none}
 .zoom header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid var(--sep);background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 .zoom header b{font-weight:600}.zoom header small{color:var(--mut);font-size:13px;display:block}
 .zbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;padding:16px;background:var(--card)}
 .zbody svg{display:block;margin:0 auto;color:var(--ink)}
-.undo-i{display:none}
 .lang{min-height:34px;padding:0 11px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:5px;color:var(--ink)}
 .mbar{display:none}
 @media(max-width:900px){
@@ -124,14 +136,13 @@ body.wshow .wbadge{opacity:1}
  .wrap{padding-bottom:110px}
 }
 @media(max-width:600px){
- .nav>div{padding:8px 12px;gap:8px;flex-wrap:nowrap}.nav b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nav .dt{display:none}
+ .nav>div{padding:8px 12px;gap:8px;flex-wrap:nowrap}.nav b{font-size:16px;gap:7px}.nav .dt{display:none}
  .lang{padding:0 9px}.lang svg{display:none}
- .undo-t{display:none}.undo-i{display:block}#undo{width:40px;padding:0;display:grid;place-items:center}
  .seg button{padding:0 10px;font-size:13px}
  .hero{padding:20px 0 12px}.hero h1{font-size:30px}.hero p{font-size:16px}
  .card.fig{border-radius:16px}.sec h2{font-size:20px}
  .li{padding:6px 12px}.li:not(:first-child)::before{left:12px}.li>span:first-child{font-size:16px}
- .ctl input[type=number]{width:84px}
+ .ctl:has(input[type=number]){width:110px}
  .li.wrap{flex-wrap:wrap}.li.wrap>input,.li.wrap>select{flex:1 1 100%}
  .anc{grid-template-columns:repeat(3,34px);grid-auto-rows:34px}.anc button{width:34px;height:34px}
  .res{padding:18px}
@@ -144,16 +155,16 @@ try{const u=JSON.parse(localStorage.getItem('wandrahmen-ui')||'{}'),l=u.lang==='
 </head>
 <body>
 <nav class="nav"><div>
-  <b>Wandrahmen<span class="dt">-Planer</span></b>
+  <b tabindex="-1"><svg class="logo" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="6" y="6" width="10" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="bt">Wandrahmen<span class="dt">-Planer</span></span></b>
   <div class="seg wseg" id="wSeg" role="group" aria-label="Seitenbreite"><button type="button" data-w="1024" title="iPad · 1024 px" aria-label="iPad · 1024 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="15" r=".9" fill="currentColor"/></svg><span>iPad</span></button><button type="button" data-w="1440" title="Laptop · 1440 px" aria-label="Laptop · 1440 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="8.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 15.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Laptop</span></button><button type="button" data-w="1920" title="Monitor · 1920 px" aria-label="Monitor · 1920 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 17h4M10 13v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Monitor</span></button><button type="button" data-w="9999" title="Volle Fensterbreite" aria-label="Volle Fensterbreite"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voll</span></button></div>
   <button type="button" class="btn lang" id="langBtn"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 10h15M10 2.5c2.2 2.2 3.2 4.7 3.2 7.5s-1 5.3-3.2 7.5M10 2.5C7.8 4.7 6.8 7.2 6.8 10s1 5.3 3.2 7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="langT">EN</span></button>
-  <button type="button" class="btn" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><span class="undo-t">Rückgängig</span><svg class="undo-i" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4M4 9h7.5a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="seg" id="themeSeg" role="group" aria-label="Darstellung"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Tag</button><button type="button" data-v="dark">Nacht</button></div>
+  <button type="button" class="btn ib" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4M4 9h7.5a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="seg" id="themeSeg" role="group" aria-label="Darstellung"><button type="button" data-v="auto" title="Automatisch" aria-label="Automatisch"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><button type="button" data-v="light" title="Tag" aria-label="Tag"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" data-v="dark" title="Nacht" aria-label="Nacht"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 12.3A6.6 6.6 0 0 1 7.7 4.2a6.6 6.6 0 1 0 8.1 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
 </div></nav>
 
 <main class="wrap">
   <header class="hero"><h1>Rahmen planen, bevor gesägt wird.</h1><p>Leisten anordnen, Maße prüfen und Material berechnen – für deine Wand.</p></header>
-  <div class="card fig" id="fig"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wandansicht mit den geplanten Rahmen und Bemaßung"></svg><div class="figbar"><button type="button" class="btn" id="zoomBtn">Vergrößern</button></div></div>
+  <div class="card fig" id="fig"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wandansicht mit den geplanten Rahmen und Bemaßung"></svg><div class="figbar"><button type="button" class="btn" id="zoomBtn"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Vergrößern</button></div></div>
   <div class="chips" id="presets"></div>
 
   <div class="grid">
@@ -213,8 +224,8 @@ try{const u=JSON.parse(localStorage.getItem('wandrahmen-ui')||'{}'),l=u.lang==='
       <h2>Materialbedarf</h2>
       <div id="out"></div>
       <div class="cut"><h3>Zuschnittliste</h3><div id="cuts"></div><p class="note" style="margin-left:0">Gesägt wird auf Außenmaß, Ecken auf 45° Gehrung.</p></div>
-      <div class="acts"><button type="button" class="btn pri hide" id="pdf">PDF erstellen</button><button type="button" class="btn" id="copy">Liste kopieren</button><button type="button" class="btn hide" id="png">Bild sichern</button></div>
-      <div class="acts" style="margin-top:8px"><button type="button" class="btn hide" id="cfgSave">Konfiguration sichern</button><span class="btn file">Konfiguration öffnen<input type="file" id="cfgOpen" accept=".json,application/json"></span></div>
+      <div class="acts"><button type="button" class="btn pri wide hide" id="pdf">PDF erstellen</button></div>
+      <div class="grid2"><button type="button" class="btn" id="copy">Liste kopieren</button><button type="button" class="btn hide" id="png">Bild sichern</button><button type="button" class="btn hide" id="cfgSave">Konfiguration sichern</button><span class="btn file">Konfiguration öffnen<input type="file" id="cfgOpen" accept=".json,application/json"></span></div>
       <p id="msg" class="note" style="margin-left:0;min-height:1.3em"></p>
       <p class="note" style="margin-left:0">Die Konfiguration ist eine .json-Datei. Öffne sie hier wieder, um weiterzuarbeiten – oder gib sie Claude zum Anpassen.</p>
     </aside>
@@ -286,24 +297,32 @@ function setRef(o,hr,vr){const a=absPos(o),W=S.wW,H=S.wH;
  o.x=Math.round((hr==='r'?W-a.x-o.w:hr==='c'?a.x-(W-o.w)/2:a.x)*10)/10;o.y=Math.round((vr==='t'?H-a.y-o.h:vr==='c'?a.y-(H-o.h)/2:a.y)*10)/10;o.hr=hr;o.vr=vr}
 const absTxt=o=>{const a=absPos(o);return tr(`Entspricht ${fmt(a.x)} cm von links, ${fmt(a.y)} cm vom Boden`,`Equals ${fmt(a.x)} cm from left, ${fmt(a.y)} cm from floor`)};
 const obRect=o=>{const a=absPos(o);return {x:a.x,y:S.wH-a.y-o.h,w:o.w,h:o.h}};
+const lum=c=>{const m=/^#?([0-9a-f]{6})$/i.exec(c||'');if(!m)return .3;const n=parseInt(m[1],16),f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)};
 const hit=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 
 function drawOb(o,X,Y,L){
  const r=obRect(o),x=X(r.x),y=Y(r.y),w=L(r.w),h=L(r.h),lbl=obName(o);let s='';
- const text=c=>w>70&&h>22?`<text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" fill="${c}" style="font:500 13px ${FONT}">${esc(lbl)}</text>`:'';
+ const text=(c,cy=y+h/2)=>w>70&&h>22?`<text x="${x+w/2}" y="${cy+5}" text-anchor="middle" fill="${c}" style="font:500 13px ${FONT}">${esc(lbl)}</text>`:'';
  if(o.t==='tuer')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d8d2c8" stroke="#8a8378" stroke-width="${Math.max(1,L(4))}"/><rect x="${x+L(10)}" y="${y+L(12)}" width="${w-L(20)}" height="${h*.36}" fill="none" stroke="#b7afa3"/><rect x="${x+L(10)}" y="${y+h*.5}" width="${w-L(20)}" height="${h*.42}" fill="none" stroke="#b7afa3"/><circle cx="${x+w-L(10)}" cy="${y+h*.52}" r="${Math.max(1.5,L(2.5))}" fill="#6b655c"/>`+text('#4a453e');
  else if(o.t==='fenster')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bcd3e6" stroke="#f2f2f2" stroke-width="${Math.max(1.5,L(6))}"/><line x1="${x+w/2}" x2="${x+w/2}" y1="${y}" y2="${y+h}" stroke="#f2f2f2" stroke-width="${Math.max(1,L(5))}"/><rect x="${x-L(4)}" y="${y+h}" width="${w+L(8)}" height="${Math.max(2,L(4))}" fill="#e9e6e0"/>`;
  else if(o.t==='dose')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${L(1)}" fill="#f6f6f4" stroke="#9a9a96"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${Math.max(1,L(2.4))}" fill="none" stroke="#9a9a96"/>`;
  else if(o.t==='tv')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${L(1.5)}" fill="#111317"/><rect x="${x+L(1.5)}" y="${y+L(1.5)}" width="${w-L(3)}" height="${h-L(3)}" fill="#1d222b"/>`+text('#8b93a3');
  else if(o.t==='bild')s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#d9dee3" stroke="#2b2b2b" stroke-width="${Math.max(1,L(2.5))}"/>`;
  else if(o.t==='lampe')s=`<rect x="${x+w*.35}" y="${y+h*.55}" width="${w*.3}" height="${h*.45}" fill="#2b2b2b"/><path d="M${x} ${y+h*.6} L${x+w*.2} ${y} L${x+w*.8} ${y} L${x+w} ${y+h*.6}Z" fill="#efe6d2" stroke="#2b2b2b"/>`;
- else s=`<path d="M${x} ${y+h} V${y+L(10)} Q${x} ${y} ${x+L(10)} ${y} H${x+w-L(10)} Q${x+w} ${y} ${x+w} ${y+L(10)} V${y+h}Z" fill="rgba(18,22,32,.62)"/>`+text('#fff');
+ else{const dk=lum(S.wallC)<.07,F=dk?'rgba(255,255,255,.14)':'rgba(18,22,32,.26)',E=dk?'rgba(255,255,255,.6)':'rgba(18,22,32,.58)',sw=Math.max(1,L(.8));
+  const R=(a,b,c,d,r=0)=>`<rect x="${a}" y="${b}" width="${Math.max(0,c)}" height="${Math.max(0,d)}" rx="${Math.min(r,c/2,d/2)}" fill="${F}" stroke="${E}" stroke-width="${sw}"/>`;
+  if(o.t==='sofa'){const arm=Math.min(w*.12,L(22)),leg=Math.min(h*.1,L(8)),b=h-leg;
+   s=R(x+arm*.5,y,w-arm,b*.6,L(9))+R(x+arm,y+b*.52,w-2*arm,b*.48,L(4))+R(x,y+b*.3,arm,b*.7,L(7))+R(x+w-arm,y+b*.3,arm,b*.7,L(7))+R(x+arm*.45,y+b,L(3),leg)+R(x+w-arm*.45-L(3),y+b,L(3),leg)}
+  else if(o.t==='bett'){const leg=Math.min(h*.08,L(8)),b=h-leg;s=R(x+w*.03,y,w*.94,b,L(12))+R(x+w*.1,y+b*.4,w*.34,b*.17,L(7))+R(x+w*.56,y+b*.4,w*.34,b*.17,L(7))+R(x,y+b*.55,w,b*.45,L(5))+R(x+L(4),y+b,L(3),leg)+R(x+w-L(7),y+b,L(3),leg)}
+  else if(o.t==='sideboard'){const leg=Math.min(h*.18,L(14)),b=h-leg;s=R(x,y,w,b,L(2))+[1,2,3].map(i=>`<line x1="${x+w*i/4}" x2="${x+w*i/4}" y1="${y+L(5)}" y2="${y+b-L(5)}" stroke="${E}" stroke-width="${sw}"/>`).join('')+R(x+L(7),y+b,L(2.5),leg)+R(x+w-L(9.5),y+b,L(2.5),leg)}
+  else s=R(x,y,w,h,L(7));
+  s+=text(dk||lum(S.wallC)<.5?'#fff':'#1d1d1f',o.t==='sofa'?y+(h-Math.min(h*.1,L(8)))*.28:o.t==='bett'?y+h*.2:y+h/2)}
  return s;
 }
 
 /* Bemaßungsgeometrie */
 const uniq=a=>[...new Set(a.map(v=>Math.round(v*10)/10))].sort((a,b)=>a-b);
-let K={chW:72,odW:74,chH:40,odH:64,fs:13,minH:300,maxH:700}, RCW=800;
+let K={chW:80,odW:76,chH:46,odH:66,fs:13,minH:300,maxH:720,off:36}, RCW=800;
 const tw=t=>t.length*K.fs*.57+4;
 function spread(c,need,lo,hi){const p=c.slice();for(let i=1;i<p.length;i++)p[i]=Math.max(p[i],p[i-1]+need(i-1,i));
  if(p.length&&p[p.length-1]>hi){p[p.length-1]=hi;for(let i=p.length-2;i>=0;i--)p[i]=Math.min(p[i],p[i+1]-need(i,i+1))}
@@ -316,7 +335,7 @@ function geo(frames,railY){
  const allX=uniq([0,W,...frames.flatMap(f=>[f.x,f.x+f.w])]);
  return {bottomX,topX,vy,allX};
 }
-function pads(g){const ch=S.dims,od=S.ord;return {l:14+(ch?K.chW:0)+(od?K.odW:0),b:14+(ch?K.chH:0)+(od?K.odH:0),t:(K.pt||16)+(ch&&g.topX?K.chH:0),r:16}}
+function pads(g){const ch=S.dims,od=S.ord,e=(ch||od)?K.off-20:0;return {l:14+e+(ch?K.chW:0)+(od?K.odW:0),b:14+e+(ch?K.chH:0)+(od?K.odH:0),t:(K.pt||16)+(ch&&g.topX?K.chH+K.off-20:0),r:16}}
 
 function dims(g,X,Y){
  const W=S.wW,H=S.wH, col='currentColor';
@@ -324,7 +343,7 @@ function dims(g,X,Y){
  const T=(x,y,t,a='middle',rot='')=>`<text x="${x}" y="${y}" text-anchor="${a}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}>${t}</text>`;
  const ln=(x1,y1,x2,y2,o=.6)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-opacity="${o}" stroke-width="1"/>`;
  const cw=RCW;let s=`<g fill="${col}" style="font:${K.fs}px ${FONT};font-variant-numeric:tabular-nums">`;
- const chX=X(0)-20, chY=Y(H)+20, odX=X(0)-20-(S.dims?K.chW:0), odY=Y(H)+20+(S.dims?K.chH:0), lh=K.fs+2;
+ const chX=X(0)-K.off, chY=Y(H)+K.off, odX=X(0)-K.off-(S.dims?K.chW:0), odY=Y(H)+K.off+(S.dims?K.chH:0), lh=K.fs+2;
  /* Hilfslinien */
  const outL=S.ord?odX:chX, outB=S.ord?odY:chY;
  g.vy.forEach(v=>s+=ln(X(0)-4,Y(v),outL-4,Y(v),.25));
@@ -341,7 +360,7 @@ function dims(g,X,Y){
    const pp=spread(cc,(i,j)=>(tw(sg[i].t)+tw(sg[j].t))/2+4,X(0)-20,Math.min(X(W)+20,cw-6-tw(sg[sg.length-1].t)/2));
    sg.forEach((q,i)=>{const ty=up?yy-7:yy-7;if(Math.abs(pp[i]-cc[i])>2)o+=ln(cc[i],yy,pp[i],yy-4,.5);o+=T(pp[i],ty,q.t)});return o};
   s+=hChain(g.bottomX,chY);
-  if(g.topX){const ty=Y(0)-20;g.topX.forEach(v=>s+=ln(X(v),Y(0)-4,X(v),ty-4,.25));s+=hChain(g.topX,ty,true)}
+  if(g.topX){const ty=Y(0)-K.off;g.topX.forEach(v=>s+=ln(X(v),Y(0)-4,X(v),ty-4,.25));s+=hChain(g.topX,ty,true)}
  }
  if(S.ord){
   /* steigende Bemaßung links: Nullpunkt Ecke unten links */
@@ -360,7 +379,7 @@ function dims(g,X,Y){
 }
 
 function draw(){
- const cw=fig.clientWidth, nar=cw<640;K=nar?{chW:50,odW:50,chH:32,odH:50,fs:11,minH:200,maxH:560,pt:48}:{chW:72,odW:74,chH:40,odH:64,fs:13,minH:300,maxH:700};
+ const cw=fig.clientWidth, nar=cw<640;K=nar?{chW:54,odW:52,chH:34,odH:52,fs:11,minH:200,maxH:580,pt:48,off:24}:{chW:80,odW:76,chH:46,odH:66,fs:13,minH:300,maxH:720,off:36};
  RCW=cw;const r=render(cw,null);
  fig.style.aspectRatio=`${cw} / ${r.want}`;svg.setAttribute('viewBox',`0 0 ${cw} ${r.want}`);svg.innerHTML=r.o;
 }
@@ -386,6 +405,14 @@ function render(cw,chFix){
  o+=`<g clip-path="url(#wc)">${S.obs.filter(q=>q.t==='tuer'||q.t==='fenster').map(q=>drawOb(q,X,Y,L)).join('')}</g>`;
  o+=`<g clip-path="url(#wc)" filter="url(#sh)">${S.obs.filter(q=>q.t!=='tuer'&&q.t!=='fenster').map(q=>drawOb(q,X,Y,L)).join('')}</g>`;
  if(S.person){const px=X(W-45),hh=L(175),bt=Y(H);o+=`<g fill="rgba(18,22,32,.5)"><circle cx="${px}" cy="${bt-hh+L(11)}" r="${L(11)}"/><path d="M${px-L(22)} ${bt-hh+L(52)} Q${px-L(22)} ${bt-hh+L(26)} ${px} ${bt-hh+L(26)} Q${px+L(22)} ${bt-hh+L(26)} ${px+L(22)} ${bt-hh+L(52)} L${px+L(17)} ${bt-L(88)} L${px+L(13)} ${bt} H${px+L(2)} L${px} ${bt-L(70)} L${px-L(2)} ${bt} H${px-L(13)} L${px-L(17)} ${bt-L(88)}Z"/></g>`}
+ if(S.nums){const r=Math.round(K.fs*.95)+3,ink='#1d1d1f';
+  o+=`<g style="font:700 ${Math.round(K.fs*.92)}px ${FONT}">`+frames.filter(f=>f.w>p*2+2&&f.h>p*2+2).map(f=>{
+   const ix=X(f.x+p),iy=Y(f.y+p),iw=L(f.w-2*p),ih=L(f.h-2*p),off=r+Math.min(18,Math.max(7,Math.min(iw,ih)*.12));
+   const [cx,cy]=iw>2*off+4&&ih>2*off+4?[ix+off,iy+off]:[ix+iw/2,iy+ih/2];
+   const tx=X(f.x+p/2),ty=Y(f.y+p/2),d=Math.hypot(tx-cx,ty-cy)||1,sx=cx+(tx-cx)/d*r,sy=cy+(ty-cy)/d*r;
+   return `<line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-opacity=".9"/><line x1="${sx}" y1="${sy}" x2="${tx}" y2="${ty}" stroke="${ink}" stroke-width="1.3"/>`+
+    `<circle cx="${tx}" cy="${ty}" r="2.8" fill="${ink}" stroke="#fff" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${ink}" stroke-width="1.5"/>`+
+    `<text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" fill="${ink}">${f.no}</text>`}).join('')+'</g>'}
  o+=`<rect x="${X(0)}" y="${Y(0)}" width="${L(W)}" height="${L(H)}" fill="none" stroke="currentColor" stroke-opacity=".35"/>`;
  if((S.dims||S.ord)&&frames.length)o+=dims(g,X,Y);
  return {o,want};
@@ -404,7 +431,7 @@ function results(){
  if(S.decke)extra.push([tr('Deckenleiste','Cornice'),W/100]);
  const pcsO=extra.reduce((a,[,v])=>a+Math.ceil(v*100*(1+S.waste/100)/S.strip),0), cost=pcs*S.priceF+pcsO*S.priceO;
  const st=fmt(S.strip/100,S.strip%100?1:0);
- let h=`<p class="big">${fmt(frameLen,1)} m</p><p class="cap">${tr(`Rahmenleiste für ${ok.length} Rahmen`,`Frame moulding for ${ok.length} frame${ok.length===1?'':'s'}`)}</p><div class="kv">`;
+ let h=`<p class="big">${fmt(frameLen,1)}<small>m</small></p><p class="cap">${tr(`Rahmenleiste für ${ok.length} Rahmen`,`Frame moulding for ${ok.length} frame${ok.length===1?'':'s'}`)}</p><div class="kv">`;
  h+=`<div><span>${tr(`Leisten à ${st} m, inkl. ${fmt(S.waste,0)} % Verschnitt`,`Strips of ${st} m, incl. ${fmt(S.waste,0)} % waste`)}</span><b>${pcs} ${tr('Stück','pcs')}</b></div><div><span>${tr('Gehrungsschnitte','Mitre cuts')}</span><b>${ok.length*8}</b></div>`;
  extra.forEach(([n,v])=>{h+=`<div><span>${n}</span><b>${fmt(v,1)} m</b></div>`});
  if(extra.length)h+=`<div><span>${tr(`Leisten dafür à ${st} m`,`Strips needed, ${st} m each`)}</span><b>${pcsO} ${tr('Stück','pcs')}</b></div>`;
@@ -467,7 +494,12 @@ $('obs').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a)
  const tb=e.target.closest('[data-tpl]');if(tb){const o=S.obs[+tb.dataset.tpl],t=getT(),nm=obName(o);const q={name:nm,t:o.t,w:o.w,h:o.h,y:absPos(o).y,...(o.d?{d:o.d}:{})};
   const ix=t.findIndex(x=>x.name===nm);if(ix>=0)t[ix]=q;else t.push(q);flash(setT(t)?tr('„'+nm+'“ unter „Meine Möbel“ gemerkt.','“'+nm+'” saved to “My furniture”.'):tr('Merken ist in diesem Browser nicht möglich.','Saving is not possible in this browser.'));fillTypes();return}
  const b=e.target.closest('[data-del]');if(!b)return;S.obs.splice(+b.dataset.del,1);renderObs();refresh()});
-const renderPresets=()=>{$('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${tr(...p[0])}</button>`).join('')};renderPresets();
+function presetIcon(o){const W=400,H=260,q={...D,...o},w=30,h=19.5,k=w/W,f=v=>(v*k).toFixed(2);let r='';
+ const row=(n,y0,y1)=>{const wts=Array.from({length:n},(_,i)=>(n%2===1&&n>=3&&i===(n-1)/2)?q.cf:1),u=(W-2*q.side-(n-1)*q.gap)/wts.reduce((a,b)=>a+b,0);let x=q.side;
+  wts.forEach(t=>{r+=`<rect x="${f(x)}" y="${f(y0)}" width="${f(t*u)}" height="${f(y1-y0)}" rx=".5"/>`;x+=t*u+q.gap})};
+ const ry=H-q.railH;if(q.layout==='2'){row(q.cols,q.top,ry-4-q.railGap);row(q.colsLow,ry+4+q.railGap,H-q.bot-8);r+=`<path d="M0 ${f(ry)}H${w}"/>`}else row(q.cols,q.top,H-q.bot-8);
+ return `<svg width="${w}" height="${h}" viewBox="-1 -1 ${w+2} ${h+2}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.15"><rect width="${w}" height="${h}" rx="2.5" stroke-opacity=".4"/>${r}</svg>`}
+const renderPresets=()=>{$('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${presetIcon(p[1])}${tr(...p[0])}</button>`).join('')};renderPresets();
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(S,PRESETS[+b.dataset.i][1]);toForm();refresh()});
 $('laySeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('layout').value=b.dataset.v;update()});
 $('f').addEventListener('input',e=>{if(e.target.closest('#obs')||['vName','vList','obType'].includes(e.target.id))return;update()});
@@ -523,8 +555,8 @@ $('cfgOpen').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retur
   e.target.value=''};r.readAsText(f)});
 
 /* Bilder für Druck und Export */
-function printSvg(flags,cw){const sv={dims:S.dims,ord:S.ord,person:S.person},k0=K,r0=RCW;let r;
- Object.assign(S,flags);K={chW:86,odW:92,chH:48,odH:78,fs:16,minH:0,maxH:4000};RCW=cw;
+function printSvg(flags,cw){const sv={dims:S.dims,ord:S.ord,person:S.person,nums:S.nums},k0=K,r0=RCW;let r;
+ Object.assign(S,flags);K={chW:96,odW:94,chH:56,odH:80,fs:16,minH:0,maxH:4000,off:42};RCW=cw;
  try{r=render(cw,null)}finally{Object.assign(S,sv);K=k0;RCW=r0}
  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${r.want}" viewBox="0 0 ${cw} ${r.want}" style="color:#1d1d1f"><rect width="${cw}" height="${r.want}" fill="#fff"/>${r.o}</svg>`,w:cw,h:r.want}}
 function svgPng(p,scale=2){return new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([p.svg],{type:'image/svg+xml'})),img=new Image();
@@ -541,7 +573,7 @@ function loadPdf(){if(window.jspdf)return Promise.resolve(window.jspdf);return p
  sc.onerror=()=>{pdfLib=null;rej(new Error('net'))};document.head.appendChild(sc)}))}
 async function buildPdf(){
  const lib=await loadPdf(), R=results(), p=S.prof, W=S.wW, H=S.wH, st=R.st, date=new Date().toLocaleDateString(LOC(),{day:'2-digit',month:'long',year:'numeric'});
- const imgA=await svgPng(printSvg({dims:false,ord:false,person:false},1400)), imgB=await svgPng(printSvg({dims:true,ord:true,person:false},1100),2.5);
+ const imgA=await svgPng(printSvg({dims:false,ord:false,person:false},1400)), imgB=await svgPng(printSvg({dims:true,ord:true,person:false,nums:true},1100),2.5);
  const doc=new lib.jsPDF({unit:'mm',format:'a4',compress:true}), M=15, CW=180, BOT=280, INK=[29,29,31], MUT=[110,110,115], SEP=[222,222,227], FILL=[245,245,247];
  let y=0;
  const T=(t,x,yy,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||10);doc.setTextColor(...(o.c||INK));doc.text(String(t),x,yy,o.a?{align:o.a}:undefined)};
@@ -569,7 +601,8 @@ async function buildPdf(){
  if(R.warns.length){h2(tr('Zu beachten','Please note'));R.warns.forEach(w=>{const l=doc.splitTextToSize('•  '+w,CW);need(l.length*4.6+2);l.forEach((ln,k)=>T(ln,M,y+k*4.6,{s:9.5,c:[180,20,30]}));y+=l.length*4.6+1.5});y+=3}
  /* Seite 2 */
  doc.addPage();y=M+3;T(tr('Maßzeichnung','Dimensioned drawing'),M,y+6,{b:1,s:18});y+=12;
- img(imgB,150);T(tr('Kettenmaße und Bezugsmaße ab Ecke unten links (Nullpunkt). Alle Maße in cm.','Chain dimensions and baseline dimensions from the bottom-left corner (zero point). All dimensions in cm.'),M,y+5,{s:9,c:MUT});y+=13;
+ img(imgB,150);T(tr('Kettenmaße und Bezugsmaße ab Ecke unten links (Nullpunkt). Alle Maße in cm.','Chain dimensions and baseline dimensions from the bottom-left corner (zero point). All dimensions in cm.'),M,y+5,{s:9,c:MUT});
+ T(tr('Die Nummern im Kreis sind die Rahmennummern aus Zuschnittliste und Montagepositionen.','The circled numbers are the frame numbers used in the cut list and installation positions.'),M,y+10,{s:9,c:MUT});y+=17;
  h2(tr('Zuschnittliste','Cut list'));
  table([{h:tr('Rahmen Nr.','Frame no.'),w:24},{h:tr('Reihe','Row'),w:20},{h:tr('Außenmaß B × H','Outer W × H'),w:36,a:1},{h:tr('Zuschnitt je Rahmen (45°)','Cuts per frame (45°)'),w:52},{h:tr('Innenmaß','Inner size'),w:32,a:1},{h:tr('Stück','Qty'),w:16,a:1}],
   R.rows.map(g=>[g.nos.join(', '),g.row?rowW(g.row):'–',`${fmt(g.w)} × ${fmt(g.h)}`,`2× ${fmt(g.w)} + 2× ${fmt(g.h)}`,`${fmt(g.w-2*p)} × ${fmt(g.h-2*p)}`,`${g.n}×`]));
@@ -631,7 +664,7 @@ const onScroll=()=>tt.classList.toggle('show',window.scrollY>500);window.addEven
 tt.addEventListener('click',()=>{window.scrollTo({top:0,behavior:rm.matches?'auto':'smooth'});document.querySelector('.nav b').focus?.()});
 /* Vergrößerte Ansicht */
 let zoomLast=null;
-function zoomRender(){const cw=1300,k0=K,r0=RCW;let r;K={chW:72,odW:74,chH:40,odH:64,fs:13,minH:0,maxH:4000};RCW=cw;try{r=render(cw,null)}finally{K=k0;RCW=r0}
+function zoomRender(){const cw=1300,k0=K,r0=RCW;let r;K={chW:80,odW:76,chH:46,odH:66,fs:13,minH:0,maxH:4000,off:36};RCW=cw;try{r=render(cw,null)}finally{K=k0;RCW=r0}
  const o=r.o.replaceAll('id="sh"','id="zsh"').replaceAll('url(#sh)','url(#zsh)').replaceAll('id="wc"','id="zwc"').replaceAll('url(#wc)','url(#zwc)');
  $('zbody').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${r.want}" viewBox="0 0 ${cw} ${r.want}">${o}</svg>`}
 function zoomOpen(){zoomLast=document.activeElement;zoomRender();$('zoom').hidden=false;document.body.style.overflow='hidden';const z=$('zbody');z.scrollLeft=Math.max(0,(z.scrollWidth-z.clientWidth)/2);$('zoomClose').focus()}
@@ -648,7 +681,7 @@ let roT=0;const ro=new ResizeObserver(()=>{clearTimeout(roT);roT=setTimeout(draw
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 /* Sprache: statische Texte über Wörterbuch, dynamische über tr() */
 const DICT={'Wandrahmen':'Wall Frame','-Planer':' Planner','Seitenbreite':'Page width','Volle Fensterbreite':'Full window width','Voll':'Full',
- 'Rückgängig (Strg+Z)':'Undo (Ctrl+Z)','Rückgängig':'Undo','Darstellung':'Appearance','Tag':'Light','Nacht':'Dark',
+ 'Rückgängig (Strg+Z)':'Undo (Ctrl+Z)','Rückgängig':'Undo','Darstellung':'Appearance','Automatisch':'Automatic','Tag':'Light','Nacht':'Dark',
  'Rahmen planen, bevor gesägt wird.':'Plan your frames before you cut.','Leisten anordnen, Maße prüfen und Material berechnen – für deine Wand.':'Arrange mouldings, check dimensions and calculate materials – for your wall.',
  'Wandansicht mit den geplanten Rahmen und Bemaßung':'Wall view with the planned frames and dimensions','Vergrößern':'Enlarge',
  'Wand':'Wall','Breite':'Width','Höhe':'Height','Wandfarbe':'Wall colour','Leistenfarbe':'Moulding colour',
