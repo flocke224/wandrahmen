@@ -127,13 +127,6 @@ Alle Maße sind in Zentimetern angegeben.
 
 ---
 
-## Veröffentlichen mit GitHub Pages
-
-1. `index.html` in dieses Repository hochladen
-2. **Settings → Pages → Deploy from a branch → main / (root) → Save**
-3. Nach ein bis zwei Minuten ist der Planer unter `https://BENUTZERNAME.github.io/wandrahmen/` erreichbar
-
----
 
 ## Hinweis
 
