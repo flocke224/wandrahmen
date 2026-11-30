@@ -245,7 +245,9 @@ let LANG=UI.lang==='en'||UI.lang==='de'?UI.lang:((navigator.language||'de').toLo
 const tr=(de,en)=>LANG==='en'?en:de, LOC=()=>LANG==='en'?'en-GB':'de-DE';
 const D={wW:400,wH:260,wallC:'#5e6f7f',moldC:'#f4f2ee',layout:'2',cols:3,colsLow:3,cf:1,prof:4,side:25,top:30,bot:15,gap:20,railH:95,railGap:15,
  sockel:true,sockelH:8,decke:false,deckeH:6,dims:true,ord:true,person:false,ov:0.35,strip:200,waste:10,priceF:0,priceO:0,theme:'auto',
- obs:[{t:'sofa',x:90,y:0,w:220,h:85,hr:'l',vr:'b'}]};
+ obs:[]};
+/* Handy: Maße ab Werk ausgeblendet, damit die Wand groß genug bleibt */
+if(matchMedia('(max-width: 600px)').matches){D.dims=false;D.ord=false}
 const PRESETS=[
  [['Kassetten oben + unten','Panels top + bottom'],{layout:'2',cols:3,colsLow:3,cf:1,side:25,top:30,bot:15,gap:20,railH:95,railGap:15}],
  [['Drei Felder','Three panels'],{layout:'1',cols:3,cf:1,side:30,top:30,bot:30,gap:20}],
@@ -380,8 +382,9 @@ function dims(g,X,Y){
 
 function draw(){
  const cw=fig.clientWidth, nar=cw<640;K=nar?{chW:54,odW:52,chH:34,odH:52,fs:11,minH:200,maxH:580,pt:48,off:24}:{chW:80,odW:76,chH:46,odH:66,fs:13,minH:300,maxH:720,off:36};
- RCW=cw;const r=render(cw,null);
- fig.style.aspectRatio=`${cw} / ${r.want}`;svg.setAttribute('viewBox',`0 0 ${cw} ${r.want}`);svg.innerHTML=r.o;
+ /* feste Höhe der Bühne: hängt nur von der Fensterbreite ab, nicht von den Wandmaßen – so springt nichts darunter */
+ RCW=cw;const ch=Math.round(Math.max(K.minH,Math.min(K.maxH,cw*(nar?(S.dims||S.ord?.9:.78):.6)))),r=render(cw,ch);
+ fig.style.aspectRatio=`${cw} / ${ch}`;svg.setAttribute('viewBox',`0 0 ${cw} ${ch}`);svg.innerHTML=r.o;
 }
 function render(cw,chFix){
  const {frames,railY}=layout(), g=geo(frames,railY), W=S.wW, H=S.wH, p=S.prof;
@@ -457,7 +460,7 @@ function renderObs(){
  $('obs').innerHTML=S.obs.map((o,i)=>`<div class="ob" data-i="${i}"><div class="obh"><input type="text" data-k="name" value="${esc(o.name||'')}" placeholder="${esc(otN(o.t))}" aria-label="${tr('Bezeichnung','Name')}" maxlength="60"><span class="acts2"><button type="button" class="btn red" data-tpl="${i}" style="color:var(--acc)" title="${tr('Als eigene Vorlage merken','Save as custom template')}">${tr('Merken','Save')}</button><button type="button" class="btn red" data-del="${i}">${tr('Entfernen','Remove')}</button></span></div>
  <div class="obg${FURN.includes(o.t)?' five':''}"><div class="anc" role="group" aria-label="${tr('Bezugspunkt','Reference point')}">${['t','c','b'].flatMap(v=>['l','c','r'].map(h=>{const t=`${tr('Bezug','Reference')}: ${T2(VN,v)} ${T2(HN,h)}`;return `<button type="button" data-a="${h}${v}" class="${(o.hr||'l')===h&&(o.vr||'b')===v?'on':''}" aria-label="${t}" title="${t}"></button>`})).join('')}</div>
  ${[['x',T2(HR,o.hr||'l')],['y',T2(VR,o.vr||'b')],['w',FURN.includes(o.t)?tr('Breite/Länge','Width/length'):tr('Breite','Width')],['h',tr('Höhe','Height')],...(FURN.includes(o.t)?[['d',tr('Tiefe','Depth')]]:[])].map(([k,l])=>`<label>${l}<input type="number" data-k="${k}" value="${o[k]==null?'':+o[k]}" ${k==='d'?'placeholder="–" min="0"':''} step="1"></label>`).join('')}</div>
- <p class="abs">${absTxt(o)}</p></div>`).join('');
+ <p class="abs">${absTxt(o)}</p></div>`).join('')||`<p class="abs" style="margin:0;padding:2px 16px 14px">${tr('Noch nichts hinzugefügt. Wähle oben ein Element und tippe auf „Hinzufügen“.','Nothing added yet. Choose an item above and tap “Add”.')}</p>`;
 }
 function sync(){
  const two=S.layout==='2';document.querySelectorAll('.r2').forEach(e=>e.classList.toggle('hide',!two));
