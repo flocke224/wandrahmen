@@ -5,6 +5,7 @@
 ### Neu
 - **Deutsch und Englisch:** Ein Knopf in der Navigation stellt die ganze Seite um – Texte, Ergebnisse, Hinweise, Zuschnittliste, Dateinamen, Zahlenformat und PDF. Die Wahl wird gespeichert; beim ersten Aufruf gilt die Sprache des Browsers.
 - **Positionsnummern im PDF:** In der Maßzeichnung auf Seite 2 trägt jeder Rahmen eine Nummer im Kreis mit Hinweislinie zur Gehrungsecke, wie in einer Stückliste. Die Nummern entsprechen der Spalte „Rahmen Nr.“ in Zuschnittliste und Montagepositionen.
+- **Mitlaufende Vorschau:** Sobald die große Wandansicht aus dem Bild scrollt, erscheint eine kleine Vorschau – am Rechner über der Ergebniskarte, auf dem Handy oben am Bildschirm. Jede Änderung ist sofort zu sehen. Ein Tipp darauf springt zur großen Ansicht, das × blendet sie aus.
 - **Vorlagen mit Vorschau:** Jeder Vorlagen-Knopf zeigt eine kleine Skizze der Aufteilung.
 - **Möbel als Umrisse:** Sofa, Bett und Sideboard erscheinen als halbtransparente Silhouetten mit Lehnen, Kopfteil, Türen und Füßen. Die Rahmen dahinter bleiben sichtbar, Umriss und Beschriftung passen sich an helle und dunkle Wandfarben an.
 

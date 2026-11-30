@@ -3,7 +3,7 @@
 **Stuck- und Styroporrahmen planen, bevor gesägt wird.**
 Der Planer zeigt deine Wand mit allen Rahmen, Türen und Möbeln maßstabsgetreu, bemaßt alles bis auf den Millimeter und rechnet aus, wie viele Leisten du kaufen und wie du sie zuschneiden musst.
 
-**[▶ Planer öffnen](https://flocke224.github.io/wandrahmen/)** · kostenlos, ohne Anmeldung, auf Deutsch und Englisch
+**[▶ Planer öffnen](https://BENUTZERNAME.github.io/wandrahmen/)** · kostenlos, ohne Anmeldung, auf Deutsch und Englisch
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/planer-dunkel.png">
@@ -44,6 +44,7 @@ Der Planer zeigt deine Wand mit allen Rahmen, Türen und Möbeln maßstabsgetreu
 - Person mit 1,75 m als Größenvergleich
 - Vergrößerte Ansicht mit Zoomen per Fingergeste
 - Die Wandansicht behält ihre Höhe – beim Ändern der Maße springt nichts auf der Seite
+- Beim Scrollen läuft eine kleine Vorschau der Wand mit – so siehst du jede Änderung sofort, auch weit unten in den Einstellungen
 
 ### Material und Kosten
 - Leistenmeter, Stückzahl inklusive Verschnitt und Anzahl der Gehrungsschnitte

@@ -84,8 +84,18 @@ input[type=range]{width:150px;accent-color:var(--acc)}
 @media(max-width:760px){.obg.five{grid-template-columns:auto repeat(3,minmax(0,1fr))}.obg.five .anc{grid-row:span 2}}
 #tplDel{margin-left:auto}
 @media(max-width:520px){.obg,.obg.five{grid-template-columns:auto repeat(2,minmax(0,1fr))}.anc,.obg.five .anc{grid-row:span 3;align-self:center}}
-.res{padding:24px;position:sticky;top:70px}
-@media(max-width:900px){.res{position:static}}
+.res{padding:24px}
+.side{position:sticky;top:70px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 86px)}
+.side .res{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.mini{position:relative;flex:none;background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;animation:miniIn .22s ease-out}
+.mini[hidden]{display:none}
+@keyframes miniIn{from{opacity:0;transform:translateY(-6px)}}
+.mini-go{display:block;width:100%;padding:0;background:transparent;border-radius:0}
+.mini svg{display:block;width:100%;color:var(--ink)}
+.mini-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--nav);border:1px solid var(--sep);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink)}
+@media(max-width:900px){.side{position:static;display:block;max-height:none}.side .res{overflow:visible}
+ .mini{position:fixed;left:12px;right:12px;z-index:17;border:1px solid var(--sep);box-shadow:0 8px 28px rgba(0,0,0,.16)}}
+@media(prefers-reduced-motion:reduce){.mini{animation:none}}
 .res h2{font-size:22px}.big small{font-size:.46em;font-weight:600;letter-spacing:-.01em;margin-left:.14em;color:var(--mut)}.big{font-size:clamp(44px,6vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:16px 0 4px;white-space:nowrap}
 .cap{color:var(--mut);font-size:15px;margin:0}
 .kv{margin:18px 0 0;border-top:1px solid var(--sep)}
@@ -220,6 +230,8 @@ try{const u=JSON.parse(localStorage.getItem('wandrahmen-ui')||'{}'),l=u.lang==='
       </div><p class="note">Varianten und Einstellungen bleiben nur in diesem Browser gespeichert.</p></section>
     </form>
 
+    <div class="side">
+    <div class="mini" id="mini" hidden><button type="button" class="mini-go" id="miniGo" title="Zur großen Wandansicht" aria-label="Zur großen Wandansicht"><svg id="msvg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></button><button type="button" class="mini-x" id="miniX" title="Vorschau ausblenden" aria-label="Vorschau ausblenden"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
     <aside class="card res" aria-live="polite">
       <h2>Materialbedarf</h2>
       <div id="out"></div>
@@ -229,6 +241,7 @@ try{const u=JSON.parse(localStorage.getItem('wandrahmen-ui')||'{}'),l=u.lang==='
       <p id="msg" class="note" style="margin-left:0;min-height:1.3em"></p>
       <p class="note" style="margin-left:0">Die Konfiguration ist eine .json-Datei. Öffne sie hier wieder, um weiterzuarbeiten – oder gib sie Claude zum Anpassen.</p>
     </aside>
+    </div>
   </div>
 </main>
 <div class="edge" id="edgeL" role="separator" aria-orientation="vertical" aria-label="Seitenbreite: ziehen oder Pfeiltasten" tabindex="0" title="Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück"></div>
@@ -384,7 +397,7 @@ function draw(){
  const cw=fig.clientWidth, nar=cw<640;K=nar?{chW:54,odW:52,chH:34,odH:52,fs:11,minH:200,maxH:580,pt:48,off:24}:{chW:80,odW:76,chH:46,odH:66,fs:13,minH:300,maxH:720,off:36};
  /* feste Höhe der Bühne: hängt nur von der Fensterbreite ab, nicht von den Wandmaßen – so springt nichts darunter */
  RCW=cw;const ch=Math.round(Math.max(K.minH,Math.min(K.maxH,cw*(nar?(S.dims||S.ord?.9:.78):.6)))),r=render(cw,ch);
- fig.style.aspectRatio=`${cw} / ${ch}`;svg.setAttribute('viewBox',`0 0 ${cw} ${ch}`);svg.innerHTML=r.o;
+ fig.style.aspectRatio=`${cw} / ${ch}`;svg.setAttribute('viewBox',`0 0 ${cw} ${ch}`);svg.innerHTML=r.o;drawMini();
 }
 function render(cw,chFix){
  const {frames,railY}=layout(), g=geo(frames,railY), W=S.wW, H=S.wH, p=S.prof;
@@ -674,6 +687,20 @@ function zoomOpen(){zoomLast=document.activeElement;zoomRender();$('zoom').hidde
 function zoomClose(){$('zoom').hidden=true;document.body.style.overflow='';zoomLast?.focus?.()}
 $('zoomBtn').addEventListener('click',zoomOpen);$('zoomClose').addEventListener('click',zoomClose);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)zoomClose()});
+/* Mitlaufende Vorschau: erscheint, sobald die große Wandansicht aus dem Bild scrollt */
+var mini=$('mini'),msvg=$('msvg');let miniOn=false,miniOff=false,figR=1;
+function drawMini(){if(!mini||mini.hidden)return;const w=mini.clientWidth;if(!w)return;const mob=innerWidth<=900,h=Math.round(Math.min(mob?170:270,w*(mob?.42:.52)));
+ const sv={dims:S.dims,ord:S.ord},k0=K,r0=RCW;let r;S.dims=false;S.ord=false;K={chW:0,odW:0,chH:0,odH:0,fs:mob?11:12,minH:0,maxH:4000,pt:12,off:20};RCW=w;
+ try{r=render(w,h)}finally{Object.assign(S,sv);K=k0;RCW=r0}
+ msvg.setAttribute('viewBox',`0 0 ${w} ${h}`);msvg.setAttribute('height',h);
+ msvg.innerHTML=r.o.replaceAll('id="sh"','id="msh"').replaceAll('url(#sh)','url(#msh)').replaceAll('id="wc"','id="mwc"').replaceAll('url(#wc)','url(#mwc)')}
+function miniPlace(){const mob=innerWidth<=900;mini.style.top=mob?(document.querySelector('.nav').offsetHeight+8)+'px':'';
+ root.style.scrollPaddingTop=miniOn&&mob?(document.querySelector('.nav').offsetHeight+mini.offsetHeight+20)+'px':''}
+function miniUpd(){if(figR>.5)miniOff=false;const show=figR<.3&&!miniOff;if(show===miniOn)return;miniOn=show;mini.hidden=!show;if(show)drawMini();miniPlace()}
+new IntersectionObserver(es=>{figR=es[0].intersectionRatio;miniUpd()},{threshold:[0,.1,.2,.3,.4,.5,.6]}).observe(fig);
+$('miniGo').addEventListener('click',()=>window.scrollTo({top:fig.getBoundingClientRect().top+scrollY-70,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+$('miniX').addEventListener('click',()=>{miniOff=true;miniOn=true;miniUpd()});
+window.addEventListener('resize',()=>{if(miniOn){drawMini();miniPlace()}});
 /* Ergebnisleiste unten auf dem Handy */
 const resCard=document.querySelector('.res');let resVis=true,figVis=true;
 const mbUpd=()=>{const show=!resVis&&!figVis;$('mbar').classList.toggle('show',show);document.body.classList.toggle('mb',show)};
@@ -708,7 +735,7 @@ const DICT={'Wandrahmen':'Wall Frame','-Planer':' Planner','Seitenbreite':'Page 
  'Die Konfiguration ist eine .json-Datei. Öffne sie hier wieder, um weiterzuarbeiten – oder gib sie Claude zum Anpassen.':'The configuration is a .json file. Open it here again to keep working – or give it to Claude to adjust.',
  'Seitenbreite: ziehen oder Pfeiltasten':'Page width: drag or use arrow keys','Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück':'Drag to change the page width – double-click to reset',
  'Wandansicht vergrößert':'Enlarged wall view','Wandansicht':'Wall view','Zum Zoomen mit zwei Fingern aufziehen, zum Verschieben wischen':'Pinch with two fingers to zoom, swipe to pan',
- 'Fertig':'Done','Ergebnis':'Result','Nach oben scrollen':'Scroll to top','Nach oben':'Back to top'};
+ 'Fertig':'Done','Zur großen Wandansicht':'Go to the large wall view','Vorschau ausblenden':'Hide preview','Ergebnis':'Result','Nach oben scrollen':'Scroll to top','Nach oben':'Back to top'};
 const SKIPT='#out,#cuts,#obs,#presets,#obType,#vList,#mbV,#mbS,#msg,#zbody,#colsT,#wbadge,#langBtn,script,style,svg', SKIPA='#obs,#presets,#zbody,#langBtn';
 const ORIG=new WeakMap(), ORIGA=new WeakMap();
 function i18n(){
