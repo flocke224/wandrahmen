@@ -4,8 +4,7 @@ Plane Stuck- und Styroporrahmen für deine Wand, bevor du sägst: Rahmen anordne
 
 **[▶ Planer öffnen](https://flocke224.github.io/wandrahmen/)**
 
-<!-- Screenshot: Bild als docs/screenshot.png hochladen, dann die nächste Zeile aktivieren -->
-<!-- ![Wandrahmen-Planer](docs/screenshot.png) -->
+<img width="1379" height="1119" alt="Bildschirmfoto 2026-11-30 um 22 58 50" src="https://github.com/user-attachments/assets/93ad0b28-3c5d-44c9-b4a6-02e2f3d8cee4" />
 
 Der Planer ist eine einzige HTML-Datei. Du musst nichts installieren und brauchst kein Konto, er läuft komplett im Browser – am Rechner, Tablet und Handy.
 
