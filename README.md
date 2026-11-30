@@ -1,9 +1,9 @@
 # Wandrahmen-Planer
 
 **Stuck- und Styroporrahmen planen, bevor gesägt wird.**
-Der Planer zeigt deine Wand mit allen Rahmen, Türen und Möbeln maßstabsgetreu, bemaßt alles bis auf den Millimeter und rechnet aus, wie viele Leisten du kaufen und wie du sie zuschneiden musst.
+Der Planer zeigt deine Wände mit allen Rahmen, Türen und Möbeln maßstabsgetreu, bemaßt alles und rechnet aus, welche Leisten du kaufen und wie du sie zersägen musst – bis hin zur Sägeliste und zum Anzeichenplan.
 
-**[▶ Planer öffnen](https://flocke224.github.io/wandrahmen/)** · kostenlos, ohne Anmeldung, auf Deutsch und Englisch
+**[▶ Planer öffnen](https://flocke224.github.io/wandrahmen/)** · kostenlos, ohne Anmeldung, auf Deutsch und Englisch, als App installierbar
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/planer-dunkel.png">
@@ -14,10 +14,10 @@ Der Planer zeigt deine Wand mit allen Rahmen, Türen und Möbeln maßstabsgetreu
 
 ## So funktioniert's
 
-1. **Wand eingeben** – Breite, Höhe und Farbe. Optional ein Foto der echten Wand als Hintergrund.
-2. **Rahmen anordnen** – eine Vorlage wählen oder Reihen, Anzahl und Abstände selbst festlegen.
-3. **Türen, Fenster und Möbel ergänzen** – so siehst du sofort, ob etwas im Weg ist.
-4. **Ergebnis mitnehmen** – Materialbedarf, Kosten und Zuschnittliste ablesen oder als PDF für den Baumarkt und die Werkstatt speichern.
+1. **Wände anlegen** – Breite, Höhe und Farbe, auf Wunsch mehrere Wände eines Raums. Optional ein Foto der echten Wand als Hintergrund, auch schräg fotografiert.
+2. **Rahmen anordnen** – Vorlage wählen oder Reihen, Abstände und einzelne Felder selbst festlegen.
+3. **Türen, Fenster und Möbel ergänzen** – direkt in der Zeichnung an die richtige Stelle ziehen.
+4. **Ergebnis mitnehmen** – Einkaufsliste, Schnittplan und Anzeichenplan im Planer ablesen, als PDF ausdrucken oder per Link teilen.
 
 <img src="docs/einstellungen.png" alt="Einstellungen für Wand und Rahmen links, Materialbedarf und Zuschnittliste rechts">
 
@@ -27,49 +27,61 @@ Der Planer zeigt deine Wand mit allen Rahmen, Türen und Möbeln maßstabsgetreu
 
 ### Rahmen
 - Eine Reihe oder zwei Reihen mit Brüstungsleiste – der klassische Altbau-Look mit Kassetten oben und unten
-- Anzahl der Rahmen, Leistenbreite und alle Abstände frei einstellbar, optional ein breiteres Mittelfeld
-- Sockel- und Deckenleiste zuschaltbar
+- Anzahl der Rahmen, Leistenbreite und alle Abstände frei einstellbar, Rahmengruppe seitlich verschiebbar
+- **Einzelne Felder** breiter oder schmaler machen oder ausblenden
+- Rahmen **automatisch um Türen und Fenster aufteilen**
+- **Doppelrahmen** mit schmalerem Innenrahmen und **Eckrosetten** statt Gehrung
+- Sockel- und Deckenleiste, Brüstungsleiste mit eigener Breite
 - Fünf Vorlagen mit kleiner Vorschau zum schnellen Start
 
+### Mehrere Wände
+- Beliebig viele Wände eines Projekts als Tabs, jede mit eigenen Rahmen und Möbeln
+- Gemeinsame Einkaufsliste und ein gemeinsamer Schnittplan – Reste einer Wand werden für die nächste genutzt
+- Option „Wände bilden einen Raum“: durchgehende Leisten bekommen an den Ecken eine 45°-Gehrung
+
 ### Türen, Fenster und Möbel
-- Tür, Fenster, Steckdose, Sofa, Bett, Sideboard, Fernseher, Bild, Wandleuchte und eigene Möbel mit Breite, Höhe und Tiefe
-- Möbel erscheinen als halbtransparente Umrisse – die Rahmen dahinter bleiben sichtbar
+- Tür, Fenster, Steckdose, Sofa, Bett, Sideboard, Fernseher, Bilderrahmen, Spiegel, Wandleuchte und eigene Möbel mit Breite, Höhe und Tiefe
+- **Mit Maus oder Finger verschieben** – rastet an Wandmitte, Rahmenmitten und Wandkanten ein (Umschalttaste hält das Einrasten an)
+- Steckdosen und Schalter 1-, 2- oder 3-fach, waagerecht oder senkrecht
+- Bilderrahmen und Spiegel in gängigen Formaten von A4 bis 100 × 140 cm, im Hoch- oder Querformat
 - Position wahlweise ab linker oder rechter Kante, Boden, Decke oder Wandmitte
-- Eigene Möbel lassen sich als Vorlage unter **Meine Möbel** merken
+- Eigene Möbel als Vorlage unter **Meine Möbel** merken
 - Hinweise, wenn eine Tür einen Rahmen schneidet, eine Steckdose auf einer Leiste liegt oder etwas über die Wand ragt
 
-### Bemaßung
-- Kettenmaße für alle Abstände und Rahmengrößen
-- Bezugsmaße ab der Ecke unten links – praktisch zum Anzeichnen mit Zollstock oder Laser
-- Person mit 1,75 m als Größenvergleich
-- Vergrößerte Ansicht mit Zoomen per Fingergeste
-- Die Wandansicht behält ihre Höhe – beim Ändern der Maße springt nichts auf der Seite
-- Beim Scrollen läuft eine kleine Vorschau der Wand mit – so siehst du jede Änderung sofort, auch weit unten in den Einstellungen
+### Bemaßung und Ansicht
+- Kettenmaße und Bezugsmaße ab der Ecke unten links
+- **Hilfslinien** für Wandmitte, Augenhöhe und Goldenen Schnitt
+- Einheiten **cm, mm oder Zoll**
+- Wandfoto mit **Perspektivkorrektur**: vier Ecken setzen, der Planer entzerrt das Bild
+- Person mit 1,75 m als Größenvergleich, vergrößerte Ansicht mit Fingerzoom
+- Beim Scrollen läuft eine kleine Vorschau mit – jede Änderung ist sofort zu sehen
 
-### Material und Kosten
-- Leistenmeter, Stückzahl inklusive Verschnitt und Anzahl der Gehrungsschnitte
-- Brüstungs-, Sockel- und Deckenleiste getrennt berechnet, Türen und Fenster werden abgezogen
-- Kosten bei eingetragenen Stückpreisen
-- Zuschnittliste mit Außen- und Innenmaßen
+### Schnittplan und Einkaufsliste
+
+<img src="docs/schnittplan.png" width="49%" align="right" alt="Schnittplan: jede Handelsleiste als Balken mit den Zuschnitten und dem Rest">
+
+- **Schnittplan** für jede Leistensorte: welche Stücke aus welcher Handelsleiste gesägt werden, mit Positionsnummern und Rest
+- Die Stückzahl ergibt sich aus dem Schnittplan statt aus einem pauschalen Verschnitt; Sägeblattbreite und Reserve sind einstellbar
+- **Einkaufsliste** mit Leisten, Rosetten, Kleber, Acryl, Wandfarbe, Grundierung und Farbe für die Leisten
+- **Anzeichenplan** mit Laserhöhen und allen Rahmenecken ab der linken unteren Wandecke, in Montage-Reihenfolge
+- Kosten bei eingetragenen Preisen – je Leistensorte und für Rosetten getrennt
+
+<br clear="right">
 
 ### PDF für die Umsetzung
 
 <p>
-  <img src="docs/pdf-seite-1.png" width="49%" alt="PDF Seite 1: fertige Wandansicht, Kennzahlen und Materialliste">
-  <img src="docs/pdf-seite-2.png" width="49%" alt="PDF Seite 2: Maßzeichnung mit Positionsnummern, Zuschnittliste und Montagepositionen">
+  <img src="docs/pdf-seite-1.png" width="49%" alt="PDF Seite 1: fertige Wandansicht, Kennzahlen und Leisten der Wand">
+  <img src="docs/pdf-seite-2.png" width="49%" alt="PDF Seite 2: Maßzeichnung mit Positionsnummern, Zuschnittliste und durchgehende Leisten">
 </p>
 
-Drei Seiten zum Ausdrucken:
-- **Seite 1:** So sieht die Wand fertig aus, dazu Kennzahlen, Material und Kosten
-- **Seite 2:** Maßzeichnung mit **Positionsnummern** an jedem Rahmen, passend zu Zuschnittliste und Montagepositionen
-- **Seite 3:** Türen, Fenster, Möbel, alle Einstellungen und Tipps zur Verarbeitung
+Für jede Wand: fertige Ansicht, Maßzeichnung mit **Positionsnummern**, Zuschnittliste, durchgehende Leisten, Anzeichenplan, Möbel und Einstellungen. Für das Projekt: Material und Kosten, Einkaufsliste, Schnittplan mit Sägebalken und Verarbeitungstipps.
 
 ### Speichern und Teilen
-- Einstellungen werden automatisch im Browser gespeichert
-- Mehrere **Varianten** unter eigenem Namen sichern und vergleichen
-- **Konfiguration** als `.json`-Datei sichern und später oder auf einem anderen Gerät wieder öffnen
-- Zuschnittliste in die Zwischenablage kopieren, Wandansicht als PNG speichern
-- Rückgängig für bis zu 80 Schritte
+- Alles wird automatisch im Browser gespeichert, Rückgängig und Wiederherstellen für bis zu 80 Schritte
+- **Teilen per Link** – die ganze Planung steckt im Link, ohne Datei und ohne Konto
+- Varianten unter eigenem Namen sichern, Projekt als `.json`-Datei sichern und wieder öffnen
+- Liste in die Zwischenablage kopieren, Wandansicht als PNG speichern
 
 ### Auch unterwegs
 
@@ -78,10 +90,9 @@ Drei Seiten zum Ausdrucken:
   <img src="docs/mobil-ergebnis.png" width="32%" alt="Planer auf dem iPhone: Materialbedarf und Zuschnittliste">
 </p>
 
-- Für Handy und Tablet optimiert, mit einblendbarer Ergebnisleiste
-- Auf dem Handy startet die Wandansicht ohne Maßketten, damit die Wand groß bleibt – ein Schalter blendet sie bei Bedarf ein
-- Tag-, Nacht- und Automatikmodus
-- Komplett auf **Deutsch oder Englisch** umschaltbar, inklusive Zahlenformat und PDF
+- **Als App installierbar** und offline nutzbar – am iPhone über *Teilen → Zum Home-Bildschirm*, in Chrome und Edge über das Installieren-Symbol in der Adressleiste
+- Für Handy und Tablet optimiert; auf dem Handy startet die Wand ohne Maßketten, damit sie groß bleibt
+- Tag-, Nacht- und Automatikmodus, komplett auf **Deutsch oder Englisch**
 - Seitenbreite am Rechner per Knopf (iPad, Laptop, Monitor, Voll) oder durch Ziehen am Rand
 
 ---
@@ -91,47 +102,32 @@ Drei Seiten zum Ausdrucken:
 | Kürzel | Aktion |
 | --- | --- |
 | `Strg` + `Z` / `Cmd` + `Z` | Rückgängig |
+| `Strg` + `Umschalt` + `Z` / `Strg` + `Y` | Wiederherstellen |
+| `Umschalt` beim Ziehen | Element ohne Einrasten verschieben |
 | Doppelklick auf einen Seitenrand | Seitenbreite zurücksetzen |
-| `←` / `→` auf einem Seitenrand | Seitenbreite in Schritten ändern |
 | `Esc` | Vergrößerte Ansicht schließen |
 
 ---
 
 ## Datenschutz
 
-Alles bleibt **auf deinem Gerät**. Eingaben, Varianten, Vorlagen und Fotos werden nur im Browser gespeichert (`localStorage`). Es gibt keinen Server, kein Konto und kein Tracking.
+Alles bleibt **auf deinem Gerät**. Eingaben, Wände, Varianten, Vorlagen und Fotos werden nur im Browser gespeichert (`localStorage`). Es gibt keinen Server, kein Konto und kein Tracking. Ein geteilter Link enthält die Planung selbst – ohne Fotos.
 
-Von außen geladen werden nur die Schrift *Inter* von Google Fonts und die PDF-Bibliothek [jsPDF](https://github.com/parallax/jsPDF) – Letztere erst beim Klick auf **PDF erstellen**.
-
-Gespeichert wird pro Browser. Wichtige Planungen deshalb zusätzlich mit **Konfiguration sichern** als Datei ablegen.
+Von außen geladen werden nur die Schrift *Inter* von Google Fonts und die PDF-Bibliothek [jsPDF](https://github.com/parallax/jsPDF), Letztere erst beim Klick auf **PDF erstellen**. Als installierte App werden beide für die Offline-Nutzung zwischengespeichert.
 
 ---
 
-## Technik
+## Dateien
 
-- Eine einzige Datei `index.html` – HTML, CSS und JavaScript ohne Framework und ohne Build-Schritt
-- Zeichnung als SVG, skaliert flüssig mit der Fensterbreite
-- PDF-Erzeugung mit jsPDF 2.5.1
-- Läuft in aktuellen Versionen von Chrome, Edge, Safari und Firefox
+| Datei | Zweck |
+| --- | --- |
+| `index.html` | Der komplette Planer – HTML, CSS und JavaScript in einer Datei |
+| `manifest.webmanifest`, `sw.js`, `icon-*.png` | Installation als App und Offline-Betrieb |
+| `docs/` | Screenshots für diese Seite |
 
-**Offline nutzen:** `index.html` herunterladen und per Doppelklick öffnen. Nur für das PDF wird einmalig eine Internetverbindung gebraucht.
+Ohne Framework und ohne Build-Schritt. Läuft in aktuellen Versionen von Chrome, Edge, Safari und Firefox. **Offline ohne Installation:** `index.html` herunterladen und per Doppelklick öffnen – nur das PDF braucht dann einmalig Internet.
 
-<details>
-<summary>Aufbau der Konfigurationsdatei</summary>
-
-```json
-{
-  "app": "wandrahmen-planer",
-  "version": 1,
-  "savedAt": "2026-11-30T21:00:00.000Z",
-  "name": "Wohnzimmer",
-  "settings": { "wW": 400, "wH": 260, "layout": "2", "cols": 3, "colsLow": 3, "obs": [] },
-  "photo": null
-}
-```
-
-Alle Maße in Zentimetern.
-</details>
+**Nach einem Update** zeigt die installierte App die neue Version beim nächsten Öffnen mit Internetverbindung.
 
 ---
 
