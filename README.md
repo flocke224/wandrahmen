@@ -12,6 +12,8 @@ Der Planer ist eine einzige HTML-Datei. Du musst nichts installieren und brauchs
 
 ## Funktionen
 
+<img width="508" height="993" alt="Bildschirmfoto 2026-11-30 um 23 04 11" src="https://github.com/user-attachments/assets/192c6628-6fc6-4b2b-9168-f1741d383874" />
+
 ### Rahmen planen
 - Wandbreite, Wandhöhe, Wandfarbe und Leistenfarbe frei einstellbar
 - **Eine Reihe** oder **zwei Reihen** mit Brüstungsleiste (Kassetten oben und unten)
@@ -20,6 +22,8 @@ Der Planer ist eine einzige HTML-Datei. Du musst nichts installieren und brauchs
 - Optional Sockelleiste und Deckenleiste
 - Vorlagen zum schnellen Start: *Kassetten oben + unten*, *Drei Felder*, *Großes Mittelfeld*, *Hohe schmale Felder*, *Ein Feld*
 
+<img width="522" height="406" alt="Bildschirmfoto 2026-11-30 um 23 06 15" src="https://github.com/user-attachments/assets/f56694e2-907d-4de8-81ae-532d2df642e3" />
+
 ### Türen, Fenster und Möbel
 - Tür, Fenster, Steckdose/Schalter, Sofa, Bett mit Kopfteil, Sideboard, Fernseher, Bild/Spiegel, Wandleuchte und eigene Möbel
 - Eigene Möbel mit Name, Breite/Länge, Höhe und Tiefe
@@ -27,12 +31,18 @@ Der Planer ist eine einzige HTML-Datei. Du musst nichts installieren und brauchs
 - Möbel mit „Merken“ als Vorlage unter **Meine Möbel** speichern
 - Hinweise, wenn Türen oder Fenster einen Rahmen schneiden, eine Steckdose auf einer Leiste liegt oder etwas über die Wand ragt
 
+<img width="534" height="376" alt="Bildschirmfoto 2026-11-30 um 23 04 51" src="https://github.com/user-attachments/assets/99784e1f-c35b-42ed-80ff-c5dba0911423" />
+
 ### Bemaßung und Ansicht
 - **Kettenmaße** links, unten und – bei unterschiedlicher Teilung – auch oben
 - **Bezugsmaße ab der Ecke unten links**: steigende Bemaßung mit Nullpunkt in der Ecke
 - Person mit 1,75 m als Größenvergleich
 - Eigenes Foto der Wand als Hintergrund, Wandfarbe stufenlos darüberlegen
 - Vergrößerte Ansicht mit Zoomen per zwei Fingern
+
+<img width="518" height="271" alt="Bildschirmfoto 2026-11-30 um 23 07 13" src="https://github.com/user-attachments/assets/359839b1-c940-4948-930c-77c01aaec291" />
+
+<img width="443" height="870" alt="Bildschirmfoto 2026-11-30 um 23 07 54" src="https://github.com/user-attachments/assets/2077e306-278f-4f2a-9999-9f175904ecf3" />
 
 ### Material, Kosten und Export
 - Leistenmeter, Anzahl der Leisten (inklusive Verschnitt) und Gehrungsschnitte
@@ -42,11 +52,15 @@ Der Planer ist eine einzige HTML-Datei. Du musst nichts installieren und brauchs
 - **PDF** mit drei Seiten: fertige Ansicht, Kennzahlen, Material und Kosten, Maßzeichnung, Zuschnittliste, Montagepositionen, Elemente, Einstellungen und Verarbeitungshinweise
 - Wandansicht als **PNG** sichern, Zuschnittliste in die Zwischenablage kopieren
 
+<img width="519" height="211" alt="Bildschirmfoto 2026-11-30 um 23 08 28" src="https://github.com/user-attachments/assets/ffd6995f-160e-4243-a57a-eadfb5c48fd2" />
+
 ### Speichern
 - Einstellungen werden automatisch im Browser gespeichert
 - Mehrere **Varianten** unter eigenem Namen sichern und laden
 - **Konfiguration sichern** als `.json`-Datei und später wieder öffnen – auch zum Weitergeben an andere Geräte oder Personen
 - Rückgängig-Funktion für bis zu 80 Schritte
+
+<img width="591" height="59" alt="Bildschirmfoto 2026-11-30 um 23 09 20" src="https://github.com/user-attachments/assets/6cd1d43b-9438-4c96-b3f2-4306a0c979e3" />
 
 ### Bedienung
 - Apple-ähnliches Design mit **Tag-, Nacht- und Automatikmodus**
