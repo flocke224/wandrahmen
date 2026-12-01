@@ -1,5 +1,14 @@
 # Änderungen
 
+## Version 2.1 – 1. Dezember 2026
+
+### Neu
+- **3D-Ansicht:** Umschalter „Zeichnung | 3D“ über der Wand. Die Wand erscheint räumlich mit Boden, Licht und Schatten: Rahmen mit abgerundetem Leistenprofil und echten Gehrungen, Doppelrahmen, Eckrosetten, Brüstungs-, Sockel- und Deckenleiste, Türen, Fenster, Steckdosen, Bilder und Möbel mit Tiefe. Drehen, verschieben, zoomen, Doppelklick setzt zurück. Ein Licht-Regler erzeugt Streiflicht von der Seite. Das Wandfoto liegt auch in 3D auf der Wand, „Bild sichern“ speichert den aktuellen Blickwinkel.
+- **Anleitung als eigener Bereich:** In der Navigationsleiste wechselst du jetzt zwischen „Planer“ und „Anleitung“ – wie im Wandpaneel-Planer. 17 Kapitel mit Kapitelleiste, Schritt-für-Schritt-Listen, häufigen Fragen, live gezeichneten Beispielen und Screenshots; komplett auf Deutsch und Englisch und direkt verlinkbar.
+
+### Verbessert
+- Die Navigationsleiste bleibt immer einzeilig; bei wenig Platz werden die Beschriftungen der Seitenbreite und des Bereichs ausgeblendet.
+
 ## Version 2.0 – 1. Dezember 2026
 
 ### Neu

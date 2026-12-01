@@ -3,7 +3,7 @@
 **Stuck- und Styroporrahmen planen, bevor gesägt wird.**
 Der Planer zeigt deine Wände mit allen Rahmen, Türen und Möbeln maßstabsgetreu, bemaßt alles und rechnet aus, welche Leisten du kaufen und wie du sie zersägen musst – bis hin zur Sägeliste und zum Anzeichenplan.
 
-**[▶ Planer öffnen](https://flocke224.github.io/wandrahmen/)** · kostenlos, ohne Anmeldung, auf Deutsch und Englisch, als App installierbar
+**[▶ Planer öffnen](https://flocke224.github.io/wandrahmen/)** · **[Anleitung](https://flocke224.github.io/wandrahmen/#anleitung)** · kostenlos, ohne Anmeldung, auf Deutsch und Englisch, als App installierbar
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/planer-dunkel.png">
@@ -17,7 +17,10 @@ Der Planer zeigt deine Wände mit allen Rahmen, Türen und Möbeln maßstabsgetr
 1. **Wände anlegen** – Breite, Höhe und Farbe, auf Wunsch mehrere Wände eines Raums. Optional ein Foto der echten Wand als Hintergrund, auch schräg fotografiert.
 2. **Rahmen anordnen** – Vorlage wählen oder Reihen, Abstände und einzelne Felder selbst festlegen.
 3. **Türen, Fenster und Möbel ergänzen** – direkt in der Zeichnung an die richtige Stelle ziehen.
-4. **Ergebnis mitnehmen** – Einkaufsliste, Schnittplan und Anzeichenplan im Planer ablesen, als PDF ausdrucken oder per Link teilen.
+4. **In 3D prüfen** – die Wand räumlich mit Licht und Schatten von allen Seiten ansehen.
+5. **Ergebnis mitnehmen** – Einkaufsliste, Schnittplan und Anzeichenplan im Planer ablesen, als PDF ausdrucken oder per Link teilen.
+
+Alles im Detail erklärt die **ausführliche Anleitung** – direkt im Planer über „Anleitung“ in der Navigationsleiste.
 
 <img src="docs/einstellungen.png" alt="Einstellungen für Wand und Rahmen links, Materialbedarf und Zuschnittliste rechts">
 
@@ -47,6 +50,21 @@ Der Planer zeigt deine Wände mit allen Rahmen, Türen und Möbeln maßstabsgetr
 - Position wahlweise ab linker oder rechter Kante, Boden, Decke oder Wandmitte
 - Eigene Möbel als Vorlage unter **Meine Möbel** merken
 - Hinweise, wenn eine Tür einen Rahmen schneidet, eine Steckdose auf einer Leiste liegt oder etwas über die Wand ragt
+
+### 3D-Ansicht
+
+<img src="anleitung/3d.jpg" alt="3D-Ansicht der Wand mit Rahmen, Brüstungsleiste und Sideboard">
+
+- Die Wand **räumlich** mit Boden, Licht und Schatten – Rahmen mit abgerundetem Leistenprofil und echten Gehrungen, Doppelrahmen, Eckrosetten, Brüstungs-, Sockel- und Deckenleiste, Türen, Fenster, Steckdosen, Bilder und Möbel mit ihrer Tiefe
+- Drehen, verschieben und zoomen mit Maus oder Fingern, Doppelklick setzt zurück
+- **Licht-Regler** für Streiflicht von der Seite – so treten die Leistenprofile deutlich hervor
+- Das Wandfoto liegt auch in 3D auf der Wand; „Bild sichern“ speichert den aktuellen Blickwinkel
+
+### Anleitung
+
+- Eigener Bereich **„Anleitung“**, umschaltbar in der Navigationsleiste – mit 17 Kapiteln von Schnellstart über alle Einstellungen bis Montage und häufige Fragen
+- Beispielbilder werden live aus dem Planer gezeichnet, dazu Screenshots von Ergebniskarte, Schnittplan, 3D-Ansicht und PDF
+- Komplett auf Deutsch und Englisch, direkt verlinkbar, z. B. `#anleitung` oder `#g-schnitt`
 
 ### Bemaßung und Ansicht
 - Kettenmaße und Bezugsmaße ab der Ecke unten links
@@ -113,7 +131,7 @@ Für jede Wand: fertige Ansicht, Maßzeichnung mit **Positionsnummern**, Zuschni
 
 Alles bleibt **auf deinem Gerät**. Eingaben, Wände, Varianten, Vorlagen und Fotos werden nur im Browser gespeichert (`localStorage`). Es gibt keinen Server, kein Konto und kein Tracking. Ein geteilter Link enthält die Planung selbst – ohne Fotos.
 
-Von außen geladen werden nur die Schrift *Inter* von Google Fonts und die PDF-Bibliothek [jsPDF](https://github.com/parallax/jsPDF), Letztere erst beim Klick auf **PDF erstellen**. Als installierte App werden beide für die Offline-Nutzung zwischengespeichert.
+Von außen geladen werden nur die Schrift *Inter* von Google Fonts, die PDF-Bibliothek [jsPDF](https://github.com/parallax/jsPDF) beim Klick auf **PDF erstellen** und die 3D-Bibliothek [three.js](https://threejs.org) beim ersten Öffnen der 3D-Ansicht. Als installierte App werden beide für die Offline-Nutzung zwischengespeichert.
 
 ---
 
@@ -123,6 +141,7 @@ Von außen geladen werden nur die Schrift *Inter* von Google Fonts und die PDF-B
 | --- | --- |
 | `index.html` | Der komplette Planer – HTML, CSS und JavaScript in einer Datei |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Installation als App und Offline-Betrieb |
+| `anleitung/` | Bilder für die Anleitung (`anleitung/en/` für die englische Fassung) |
 | `docs/` | Screenshots für diese Seite |
 
 Ohne Framework und ohne Build-Schritt. Läuft in aktuellen Versionen von Chrome, Edge, Safari und Firefox. **Offline ohne Installation:** `index.html` herunterladen und per Doppelklick öffnen – nur das PDF braucht dann einmalig Internet.

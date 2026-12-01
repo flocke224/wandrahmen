@@ -1,5 +1,5 @@
 /* Wandrahmen-Planer: offline nutzbar. Seite zuerst aus dem Netz, sonst aus dem Speicher. */
-const C='wandrahmen-v12';
+const C='wandrahmen-v13';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

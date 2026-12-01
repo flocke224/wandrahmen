@@ -29,7 +29,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
 .nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--sep)}
-.nav>div{max-width:var(--maxw);margin:0 auto;padding:8px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav>div{max-width:var(--maxw);margin:0 auto;padding:8px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:nowrap;container-type:inline-size}
+@container (max-width:1300px){.wseg span{display:none}.wseg button{padding:0 10px}}@container (max-width:860px){.pseg span{display:none}.pseg button{padding:0 9px}}
 .nav b{font-weight:600;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:9px;min-width:0;letter-spacing:-.01em}
 .logo{color:var(--acc);flex:none}.bt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav .btn{min-height:34px;border-radius:9px;background:var(--fill);color:var(--ink);font-size:14px}
@@ -185,6 +186,31 @@ body.wshow .wbadge{opacity:1}
 .obj{cursor:grab;touch-action:none}body.dragob,body.dragob .obj{cursor:grabbing}
 .banner{position:fixed;left:50%;transform:translateX(-50%);top:66px;z-index:30;display:flex;gap:10px;align-items:center;padding:10px 12px 10px 16px;border-radius:14px;background:var(--ink);color:var(--card);box-shadow:0 8px 28px rgba(0,0,0,.2);font-size:14px;max-width:calc(100vw - 24px)}
 .banner .btn{min-height:32px;background:rgba(255,255,255,.16);color:inherit}
+.pseg button{display:inline-flex;align-items:center;gap:6px}.pseg svg{flex:none}
+@media(max-width:600px){.pseg span{display:none}.pseg button{padding:0 9px}}@media(max-width:430px){#redo{display:none}}
+body.gmode .mbar,body.gmode .edge,body.gmode .wbadge{display:none!important}
+.glink{color:var(--acc);text-decoration:none;white-space:nowrap}.glink:hover{text-decoration:underline}
+.guide .gtoc{position:sticky;top:51px;z-index:5;background:var(--bg);margin:0 calc(-1*max(4vw,16px));padding:12px max(4vw,16px)}
+.guide .gtoc a{text-decoration:none;color:inherit;padding:0 16px}
+.gsec{margin:36px 0 0;scroll-margin-top:120px}.gsec h2{font-size:clamp(24px,3vw,30px);margin:0 0 12px}.gsec h3{font-size:19px;margin:26px 0 6px;font-weight:600;letter-spacing:-.01em}
+.gsec p,.gsec li{max-width:74ch}.gsec p{margin:0 0 14px}
+.gdl{display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);gap:9px 20px;margin:0 0 18px;max-width:84ch}.gdl dt{font-weight:600}.gdl dd{margin:0}
+@media(max-width:600px){.gdl{grid-template-columns:minmax(0,1fr);gap:2px}.gdl dd{margin-bottom:10px}}
+.gfaq{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:0 16px;margin:0 0 8px;max-width:84ch}.gfaq summary{cursor:pointer;font-weight:600;min-height:50px;display:flex;align-items:center;list-style:none;gap:12px}.gfaq summary::-webkit-details-marker{display:none}
+.gfaq summary::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s}.gfaq[open] summary::after{transform:rotate(-135deg)}.gfaq p{margin:0 0 14px;color:var(--mut)}
+.gnote{color:var(--mut);font-size:15px;border-left:3px solid var(--fill2);padding-left:12px}
+.gsteps,.glist{margin:0 0 14px;padding-left:22px}.gsteps li,.glist li{margin:0 0 8px}.gsteps li::marker{font-weight:700;color:var(--acc)}
+.gfig,.gimg{margin:0 0 16px;padding:12px;overflow:hidden}.gfig>div svg{display:block;width:100%;height:auto;color:var(--ink)}
+.gimg img{display:block;width:100%;height:auto;border-radius:12px}.gimg.narrow{max-width:600px}
+.gfig figcaption,.gimg figcaption{color:var(--mut);font-size:14px;margin:10px 4px 2px;line-height:1.4}
+.ggrid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ggrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ggrid2.gtop{align-items:start}
+@media(max-width:760px){.ggrid3,.ggrid2{grid-template-columns:minmax(0,1fr)}}
+.gkbd{font:600 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--fill);border-radius:6px;padding:3px 6px;white-space:nowrap}
+.v3{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--card)}.v3 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.v3 canvas:active{cursor:grabbing}
+.hint3{position:absolute;left:14px;bottom:10px;margin:0;font-size:12px;color:var(--mut);pointer-events:none}.load3{display:none;position:absolute;inset:0;margin:0;place-items:center;color:var(--mut);font-size:15px}.v3.load .load3{display:grid}
+.ex3{gap:8px!important;cursor:default}.ex3 input{width:110px}
+@media(max-width:600px){.hint3{display:none}.ex3{font-size:0!important;padding:0 10px!important}.ex3 input{width:90px}}
+.figbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .persp{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}.persp[hidden]{display:none}
 .persp header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--sep);background:var(--nav)}
 .persp header small{display:block;color:var(--mut);font-size:13px}.pbody{flex:1;position:relative;overflow:hidden;touch-action:none;background:#111}
@@ -196,16 +222,17 @@ try{const u=JSON.parse(localStorage.getItem('wandrahmen-ui')||'{}'),l=u.lang==='
 <body>
 <nav class="nav"><div>
   <b tabindex="-1"><svg class="logo" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="1.5" y="1.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="6" y="6" width="10" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="bt">Wandrahmen<span class="dt">-Planer</span></span></b>
+  <div class="seg pseg" id="pageSeg" role="group" aria-label="Bereich"><button type="button" data-p="plan" title="Planer" aria-label="Planer"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="6.5" y="6.5" width="7" height="7" rx=".8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Planer</span></button><button type="button" data-p="guide" title="Anleitung" aria-label="Anleitung"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5c2.5-1 4.8-.8 7 .8 2.2-1.6 4.5-1.8 7-.8v11c-2.5-1-4.8-.8-7 .8-2.2-1.6-4.5-1.8-7-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5.3v11" stroke="currentColor" stroke-width="1.6"/></svg><span>Anleitung</span></button></div>
   <div class="seg wseg" id="wSeg" role="group" aria-label="Seitenbreite"><button type="button" data-w="1024" title="iPad · 1024 px" aria-label="iPad · 1024 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="2.5" width="12" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="15" r=".9" fill="currentColor"/></svg><span>iPad</span></button><button type="button" data-w="1440" title="Laptop · 1440 px" aria-label="Laptop · 1440 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="8.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 15.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Laptop</span></button><button type="button" data-w="1920" title="Monitor · 1920 px" aria-label="Monitor · 1920 px"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="10" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 17h4M10 13v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Monitor</span></button><button type="button" data-w="9999" title="Volle Fensterbreite" aria-label="Volle Fensterbreite"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voll</span></button></div>
   <button type="button" class="btn lang" id="langBtn"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 10h15M10 2.5c2.2 2.2 3.2 4.7 3.2 7.5s-1 5.3-3.2 7.5M10 2.5C7.8 4.7 6.8 7.2 6.8 10s1 5.3 3.2 7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span id="langT">EN</span></button>
   <button type="button" class="btn ib" id="undo" title="Rückgängig (Strg+Z)" aria-label="Rückgängig"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4M4 9h7.5a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn ib" id="redo" title="Wiederherstellen (Strg+Umschalt+Z)" aria-label="Wiederherstellen"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 5l4 4-4 4M16 9H8.5a4.5 4.5 0 0 0 0 9H11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="seg" id="themeSeg" role="group" aria-label="Darstellung"><button type="button" data-v="auto" title="Automatisch" aria-label="Automatisch"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><button type="button" data-v="light" title="Tag" aria-label="Tag"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" data-v="dark" title="Nacht" aria-label="Nacht"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 12.3A6.6 6.6 0 0 1 7.7 4.2a6.6 6.6 0 1 0 8.1 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
 </div></nav>
 
-<main class="wrap">
-  <header class="hero"><h1>Rahmen planen, bevor gesägt wird.</h1><p>Leisten anordnen, Maße prüfen und Material berechnen – für deine Wand.</p></header>
+<main class="wrap" id="planner">
+  <header class="hero"><h1>Rahmen planen, bevor gesägt wird.</h1><p>Leisten anordnen, Maße prüfen und Material berechnen – für deine Wand. <a class="glink" href="#anleitung">Zur Anleitung</a></p></header>
   <div class="walls" id="walls" role="tablist" aria-label="Wände"></div>
-  <div class="card fig" id="fig"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wandansicht mit den geplanten Rahmen und Bemaßung"></svg><div class="figbar"><button type="button" class="btn" id="zoomBtn"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Vergrößern</button></div></div>
+  <div class="card fig" id="fig"><svg id="svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wandansicht mit den geplanten Rahmen und Bemaßung"></svg><div class="v3" id="v3" hidden><canvas aria-label="3D-Ansicht der Wand"></canvas><p class="hint3">Ziehen dreht · Umschalt+Ziehen verschiebt · Scrollen zoomt · Doppelklick setzt zurück</p><p class="load3">3D-Ansicht wird geladen …</p></div><div class="figbar"><span class="seg" id="viewSeg" role="group" aria-label="Ansicht"><button type="button" data-v="p">Zeichnung</button><button type="button" data-v="3">3D</button></span><label class="btn ex3 hide" id="ltL">Licht<input type="range" id="lt" min="0" max="1" step="0.01" value="0.3" aria-label="Lichtrichtung"></label><button type="button" class="btn" id="zoomBtn"><svg width="14" height="14" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Vergrößern</button></div></div>
   <div class="chips" id="presets"></div>
 
   <div class="grid">
@@ -305,6 +332,629 @@ try{const u=JSON.parse(localStorage.getItem('wandrahmen-ui')||'{}'),l=u.lang==='
     </div>
   </div>
 </main>
+<main class="wrap guide" id="guide" hidden>
+<div class="glang" data-lang="de">
+  <header class="hero"><h1>So funktioniert der Planer.</h1><p>Die ausführliche Anleitung zu allen Funktionen – von der leeren Wand über Rahmen, Möbel und 3D-Ansicht bis zum Schnittplan, zur Einkaufsliste und zum PDF für die Montage.</p></header>
+  <nav class="chips gtoc" aria-label="Kapitel">
+    <a class="chip" href="#g-ueberblick">Überblick</a><a class="chip" href="#g-start">Schnellstart</a><a class="chip" href="#g-ansicht">Ansichten</a><a class="chip" href="#g-waende">Mehrere Wände</a><a class="chip" href="#g-wand">Wand</a><a class="chip" href="#g-rahmen">Rahmen</a><a class="chip" href="#g-einzeln">Einzelne Rahmen</a><a class="chip" href="#g-elemente">Türen und Möbel</a>
+    <a class="chip" href="#g-bemassung">Bemaßung</a><a class="chip" href="#g-material">Material</a><a class="chip" href="#g-ergebnis">Ergebnis</a><a class="chip" href="#g-schnitt">Schnittplan</a><a class="chip" href="#g-einkauf">Einkauf und Anzeichnen</a><a class="chip" href="#g-sichern">PDF und Teilen</a><a class="chip" href="#g-app">App</a><a class="chip" href="#g-tipps">Montage</a><a class="chip" href="#g-faq">Fragen</a>
+  </nav>
+
+  <section class="gsec" id="g-ueberblick">
+    <h2>Was der Planer kann</h2>
+    <p>Der Wandrahmen-Planer hilft dir, Wandrahmen aus Stuck- oder Styroporleisten zu planen – bevor du die erste Leiste kaufst oder ansägst. Du gibst die Wand, die gewünschte Aufteilung und alles an, was an der Wand sitzt: Türen, Fenster, Steckdosen, Sofa, Sideboard, Bilder. Der Planer berechnet daraus:</p>
+    <ul class="glist">
+      <li>wie groß jeder Rahmen wird und wo er genau sitzt,</li>
+      <li>welche Leisten du in welcher Länge zuschneiden musst – mit Gehrung oder Eckrosetten,</li>
+      <li>einen Schnittplan, der zeigt, welches Stück aus welcher Handelsleiste kommt,</li>
+      <li>eine Einkaufsliste mit Leisten, Rosetten, Kleber, Acryl und Farbe samt Kosten,</li>
+      <li>einen Anzeichenplan mit allen Laserhöhen und Rahmenecken und ein PDF für die Montage.</li>
+    </ul>
+    <p>Alles wird sofort neu gezeichnet und berechnet, sobald du einen Wert änderst. Einen „Berechnen“-Knopf gibt es nicht.</p>
+    <h3>Aufbau der Seite</h3>
+    <figure class="card gimg"><img src="anleitung/ueberblick.jpg" alt="Planer mit Navigationsleiste, Überschrift, Wand-Tabs und Wandzeichnung" loading="lazy"><figcaption>Oben die Navigationsleiste, darunter die Wand-Tabs und die Wandzeichnung mit dem Umschalter für Zeichnung und 3D.</figcaption></figure>
+    <p>Die Seite hat fünf Bereiche:</p>
+    <dl class="gdl">
+      <dt>Navigationsleiste</dt><dd>Ganz oben. Von links nach rechts: der Wechsel zwischen <b>Planer</b> und <b>Anleitung</b>, die <b>Seitenbreite</b> (iPad, Laptop, Monitor, Voll – alternativ an den grauen Griffen links und rechts neben dem Inhalt ziehen, Doppelklick setzt zurück), die <b>Sprache</b> (DE/EN), <b>Rückgängig</b> und <b>Wiederherstellen</b> (auch <span class="gkbd">Strg+Z</span> und <span class="gkbd">Strg+Umschalt+Z</span> bzw. <span class="gkbd">⌘Z</span> auf dem Mac) und die <b>Darstellung</b>: Automatisch, Tag oder Nacht.</dd>
+      <dt>Wand-Tabs</dt><dd>Über der Zeichnung. Jede Wand deines Raums ist ein Tab, mit „+ Wand“ legst du weitere an.</dd>
+      <dt>Wandzeichnung</dt><dd>Die große Zeichnung zeigt die Wand maßstäblich mit Rahmen, Leisten, Türen, Möbeln und Maßen. Oben rechts wechselst du zur <b>3D-Ansicht</b> und vergrößerst die Zeichnung.</dd>
+      <dt>Vorlagen</dt><dd>Unter der Zeichnung: fertige Aufteilungen zum Antippen, etwa „Kassetten oben + unten“ oder „Drei Felder“. Die kleine Skizze auf jedem Knopf zeigt die Aufteilung.</dd>
+      <dt>Einstellungen und Ergebnis</dt><dd>Links alle Einstellungen in Gruppen, rechts die Ergebniskarte mit Materialbedarf, Zuschnittliste, Schnittplan, Einkaufsliste und Anzeichenplan. Auf dem Handy stehen sie untereinander; eine Leiste am unteren Rand zeigt dann das Wichtigste und springt mit „Ergebnis“ zur Karte.</dd>
+    </dl>
+  </section>
+
+  <section class="gsec" id="g-start">
+    <h2>Schnellstart: eine Kassettenwand in sechs Schritten</h2>
+    <p>Beim ersten Öffnen ist ein Beispiel eingetragen: eine 4 m breite und 2,60 m hohe Wand mit drei großen Rahmen oben, drei flachen Rahmen unten, einer Brüstungsleiste und einer Sockelleiste. Du kannst es Schritt für Schritt an deine Wand anpassen:</p>
+    <ol class="gsteps">
+      <li><b>Wand vermessen.</b> Unter „Wand“ Breite und Höhe eintragen. Miss an mehreren Stellen und nimm das kleinste Maß – Wände und Decken sind selten exakt gerade.</li>
+      <li><b>Aufteilung wählen.</b> Eine Vorlage antippen oder unter „Rahmen“ eine oder zwei Reihen, die Anzahl der Rahmen und die Abstände einstellen.</li>
+      <li><b>Leiste eintragen.</b> Unter „Rahmen“ die Breite deiner Rahmenleiste angeben, unter „Material und Kosten“ die Länge, in der sie im Handel verkauft wird, und den Preis.</li>
+      <li><b>Türen, Fenster und Möbel setzen.</b> Unter „Türen, Fenster, Möbel“ ein Element wählen, auf „Hinzufügen“ tippen und es in der Zeichnung an seinen Platz ziehen.</li>
+      <li><b>Prüfen.</b> Rote Hinweise in der Ergebniskarte zeigen, wo eine Tür einen Rahmen schneidet oder eine Steckdose auf einer Leiste liegt. Mit <b>3D</b> siehst du, wie die Wand wirkt.</li>
+      <li><b>Ergebnis nutzen.</b> Rechts Leisten und Kosten ablesen, Schnittplan und Einkaufsliste aufklappen und das PDF erstellen – für den Baumarkt und für die Montage.</li>
+    </ol>
+  </section>
+
+  <section class="gsec" id="g-ansicht">
+    <h2>Ansichten</h2>
+    <p>Oben rechts in der Zeichnung wechselst du zwischen <b>Zeichnung</b> und <b>3D</b>. Beide zeigen dieselbe Planung.</p>
+    <div class="ggrid2 gtop">
+      <figure class="card gfig"><div data-ex="base"></div><figcaption><b>Zeichnung</b> – die Wand von vorn, maßstäblich. Hier siehst du Maße, Hilfslinien und Positionsnummern und kannst Elemente verschieben.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/3d.jpg" alt="3D-Ansicht der Wand mit Rahmen, Brüstungsleiste und Sideboard" loading="lazy"><figcaption><b>3D</b> – die Wand räumlich mit Boden, Licht und Schatten. So siehst du, wie die Leisten im Raum wirken.</figcaption></figure>
+    </div>
+    <h3>3D-Ansicht</h3>
+    <p>Die 3D-Ansicht baut deine Wand als Modell auf: die Rahmen mit abgerundetem Leistenprofil und sauberen Gehrungen, Doppelrahmen, Eckrosetten, Brüstungs-, Sockel- und Deckenleiste, dazu Türen, Fenster, Steckdosen, Bilder und Möbel mit ihrer Tiefe. Hast du ein Foto der Wand eingefügt, liegt es auch in 3D auf der Wand. So bedienst du sie:</p>
+    <dl class="gdl">
+      <dt>Drehen</dt><dd>Mit der Maus oder einem Finger ziehen.</dd>
+      <dt>Verschieben</dt><dd>Umschalttaste gedrückt halten und ziehen oder mit der rechten Maustaste ziehen.</dd>
+      <dt>Zoomen</dt><dd>Mausrad oder mit zwei Fingern auf- und zuziehen.</dd>
+      <dt>Zurücksetzen</dt><dd>Doppelklick bzw. Doppeltipp.</dd>
+      <dt>Licht</dt><dd>Der Regler verschiebt das Licht von links nach rechts. Steht es seitlich, fällt es flach über die Wand – wie Streiflicht am Morgen. Dann treten die Leistenprofile mit ihren Schatten deutlich hervor.</dd>
+      <dt>Bild sichern</dt><dd>In der 3D-Ansicht speichert „Bild sichern“ genau den Blickwinkel, den du gerade siehst, als PNG.</dd>
+    </dl>
+    <figure class="card gimg"><img src="anleitung/3d-licht.jpg" alt="3D-Ansicht schräg von der Seite mit Streiflicht" loading="lazy"><figcaption>Schräg von der Seite und mit seitlichem Licht: So erkennst du, wie weit die Leisten aus der Wand stehen.</figcaption></figure>
+    <p class="gnote">Die 3D-Ansicht lädt beim ersten Öffnen kurz eine 3D-Bibliothek aus dem Internet. Ohne Verbindung springt sie mit einem Hinweis zurück auf die Zeichnung. Als installierte App ist sie danach auch offline verfügbar.</p>
+    <h3>Vergrößern, Vorschau und Handy</h3>
+    <p><b>Vergrößern</b> öffnet die Zeichnung bildschirmfüllend; auf dem Handy zoomst du dort mit zwei Fingern und schiebst mit einem. Scrollst du zu den Einstellungen, läuft eine kleine <b>Vorschau</b> der Wand mit – am Computer rechts über der Ergebniskarte, auf dem Handy oben. Ein Tipp darauf springt zurück zur großen Zeichnung, das Kreuz blendet sie aus.</p>
+    <p>Die Zeichnung behält ihre Höhe, wenn du Wandmaße änderst – nur die Wand darin passt sich an. So springen die Eingabefelder darunter beim Tippen nicht weg.</p>
+    <figure class="card gimg narrow"><img src="anleitung/handy.jpg" alt="Planer auf dem Handy mit Vorschau oben und Ergebnisleiste unten" loading="lazy"><figcaption>Auf dem Handy: Vorschau oben, Einstellungen in der Mitte, Ergebnisleiste unten.</figcaption></figure>
+  </section>
+
+  <section class="gsec" id="g-waende">
+    <h2>Mehrere Wände</h2>
+    <p>Ein Projekt kann bis zu zwölf Wände enthalten – zum Beispiel alle vier Wände des Wohnzimmers. Jede Wand hat eigene Maße, eigene Rahmen und eigene Türen und Möbel.</p>
+    <figure class="card gimg narrow"><img src="anleitung/waende.jpg" alt="Wand-Tabs und Einstellungsgruppe Wand" loading="lazy"><figcaption>Die Wand-Tabs über der Zeichnung und die Gruppe „Wand“.</figcaption></figure>
+    <dl class="gdl">
+      <dt>Wand hinzufügen</dt><dd>Auf „+ Wand“ tippen. Die neue Wand übernimmt Höhe, Farben, Leisten und Aufteilung der aktuellen Wand, startet aber ohne Türen und Möbel.</dd>
+      <dt>Wechseln</dt><dd>Auf einen Tab tippen. Zeichnung, 3D-Ansicht und Einstellungen zeigen dann diese Wand.</dd>
+      <dt>Name</dt><dd>Unter „Wand“ → „Name der Wand“, etwa „Fensterwand“ oder „Sofawand“. Ohne Namen heißen die Wände A, B, C …</dd>
+      <dt>Entfernen</dt><dd>Unten in der Gruppe „Wand“ auf „Wand entfernen“ und zur Sicherheit noch einmal auf „Wirklich entfernen?“ tippen.</dd>
+      <dt>Wände bilden einen Raum</dt><dd>Schalte das ein, wenn die Wände aneinanderstoßen. Brüstungs-, Sockel- und Deckenleiste laufen dann um die Ecke: Ihre Enden bekommen in Zuschnittliste und Schnittplan eine 45°-Gehrung statt eines geraden Schnitts.</dd>
+    </dl>
+    <p>Material und Preise gelten für das ganze Projekt. Die Ergebniskarte zeigt die Leisten der gerade gewählten Wand und darunter den Einkauf für alle Wände. Der Schnittplan nutzt Reste einer Wand für die nächste – die Positionsnummern tragen dann den Buchstaben der Wand, etwa <b>A3</b> oder <b>B7</b>.</p>
+  </section>
+
+  <section class="gsec" id="g-wand">
+    <h2>Wand</h2>
+    <dl class="gdl">
+      <dt>Breite und Höhe</dt><dd>Die Wandmaße in der gewählten Einheit. Bei schiefen Wänden das kleinste gemessene Maß nehmen.</dd>
+      <dt>Wandfarbe, Leistenfarbe</dt><dd>Nur für die Darstellung in Zeichnung, 3D und PDF. Probier ruhig verschiedene Farben – etwa Leisten in Wandfarbe für einen ruhigen, modernen Look.</dd>
+    </dl>
+    <h3>Foto der Wand</h3>
+    <p>Unter „Bemaßung und Ansicht“ kannst du ein Foto deiner echten Wand als Hintergrund einfügen. Es muss nicht exakt von vorn aufgenommen sein:</p>
+    <ol class="gsteps">
+      <li>Auf „Wählen“ tippen und ein Foto aussuchen.</li>
+      <li>Es öffnet sich „Foto entzerren“. Zieh die vier blauen Punkte auf die vier Ecken der Wand.</li>
+      <li>Auf „Übernehmen“ tippen. Der Planer rechnet das Foto auf eine gerade Ansicht von vorn um und legt es passend auf die Wand. „Abbrechen“ übernimmt das Foto ohne Entzerren.</li>
+    </ol>
+    <figure class="card gimg narrow"><img src="anleitung/entzerren.jpg" alt="Dialog Foto entzerren mit vier Eckpunkten" loading="lazy"><figcaption>Die vier Punkte auf die Wandecken ziehen – auch bei schräg aufgenommenen Fotos.</figcaption></figure>
+    <p>Mit „Wandfarbe über Foto“ legst du die gewählte Wandfarbe halb durchsichtig darüber – so siehst du, wie die Wand nach dem Streichen wirkt. Das Foto wird nicht gespeichert und nicht geteilt; nach dem Neuladen ist es weg.</p>
+  </section>
+
+  <section class="gsec" id="g-rahmen">
+    <h2>Rahmen</h2>
+    <p>In der Gruppe „Rahmen“ legst du fest, wie die Wand aufgeteilt wird.</p>
+    <div class="ggrid3">
+      <figure class="card gfig"><div data-ex="one"></div><figcaption><b>Eine Reihe</b> – hohe Felder über die ganze Wandhöhe.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="two"></div><figcaption><b>Zwei Reihen</b> – Kassetten oben und unten, getrennt durch die Brüstungsleiste.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="cf"></div><figcaption><b>Mittelfeld breiter</b> – bei ungerader Anzahl wird das mittlere Feld breiter, hier 1,6-fach.</figcaption></figure>
+    </div>
+    <dl class="gdl">
+      <dt>Aufteilung</dt><dd>Eine oder zwei Reihen.</dd>
+      <dt>Rahmen nebeneinander</dt><dd>Anzahl der Rahmen pro Reihe. Bei zwei Reihen gibt es dafür zwei Felder: oben und unten.</dd>
+      <dt>Mittelfeld breiter</dt><dd>Faktor für das mittlere Feld bei 3, 5 oder 7 Rahmen. 1 bedeutet: alle gleich breit.</dd>
+      <dt>Leistenbreite</dt><dd>Die sichtbare Breite deiner Rahmenleiste – also das, was auf der Wand aufliegt.</dd>
+      <dt>Abstände</dt><dd>Seitlich zur Wandkante, oben zur Decke (bzw. Deckenleiste), unten zum Boden (bzw. Sockelleiste) und zwischen den Rahmen. Die Rahmengröße ergibt sich daraus automatisch.</dd>
+      <dt>Rahmen verschieben</dt><dd>Schiebt die ganze Rahmengruppe nach links (minus) oder rechts (plus) – etwa, damit die Rahmen mittig über dem Sofa sitzen, obwohl das Sofa nicht in der Wandmitte steht.</dd>
+      <dt>Brüstungsleiste</dt><dd>Nur bei zwei Reihen: Höhe der Leistenmitte ab Boden, Breite der Leiste und Abstand zu den Rahmen darüber und darunter.</dd>
+    </dl>
+    <h3>An Türen und Fenstern aufteilen</h3>
+    <p>Liegt eine Tür oder ein Fenster in einem Rahmen, zeigt der Planer normalerweise einen roten Hinweis. Mit „An Türen und Fenstern aufteilen“ teilt er den Rahmen stattdessen: links und rechts der Tür entsteht je ein schmalerer Rahmen, mit demselben Abstand zur Tür wie zwischen den Rahmen. Zu schmale Reste lässt er weg.</p>
+    <div class="ggrid2">
+      <figure class="card gfig"><div data-ex="split0"></div><figcaption>Ohne Aufteilung: Die Tür schneidet zwei Rahmen.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="split1"></div><figcaption>Mit Aufteilung: Die Rahmen weichen der Tür aus.</figcaption></figure>
+    </div>
+    <h3>Doppelrahmen und Eckrosetten</h3>
+    <div class="ggrid3">
+      <figure class="card gfig"><div data-ex="inner"></div><figcaption><b>Doppelrahmen</b> – ein zweiter, schmalerer Rahmen innen.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="ros"></div><figcaption><b>Eckrosetten</b> – quadratische Zierstücke in den Ecken statt Gehrung.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="both"></div><figcaption><b>Beides kombiniert</b> – der klassische Altbau-Look.</figcaption></figure>
+    </div>
+    <dl class="gdl">
+      <dt>Doppelrahmen</dt><dd>Einschalten und darunter den <b>Abstand</b> zwischen den beiden Rahmen und die <b>Leistenbreite innen</b> angeben. Der Innenrahmen wird mit 45°-Gehrung gesägt und steht als eigene Leistensorte in Zuschnitt, Schnittplan und Einkaufsliste – mit eigenem Preis.</dd>
+      <dt>Eckrosetten</dt><dd>Einschalten und die <b>Größe</b> angeben. Die Rahmenleisten werden dann gerade zwischen den Rosetten gesägt – das spart alle Gehrungsschnitte und ist für Einsteiger deutlich einfacher. Die Zuschnittliste zeigt die kürzeren, geraden Längen; die Rosetten stehen mit Stückzahl in der Einkaufsliste.</dd>
+    </dl>
+    <h3>Sockel- und Deckenleiste</h3>
+    <p>Beide schaltest du unter „Bemaßung und Ansicht“ ein und gibst ihre Höhe an. Die Rahmen rücken automatisch um diese Höhe nach innen. Die Sockelleiste wird an Türen unterbrochen, die Deckenleiste läuft durch.</p>
+    <figure class="card gfig narrow"><div data-ex="sockel"></div><figcaption>Mit Sockel- und Deckenleiste.</figcaption></figure>
+  </section>
+
+  <section class="gsec" id="g-einzeln">
+    <h2>Einzelne Rahmen</h2>
+    <p>Normalerweise sind alle Rahmen einer Reihe gleich breit. In der Gruppe „Einzelne Rahmen“ steht jedes Feld mit eigenem <b>Breitenfaktor</b> und einem Schalter:</p>
+    <div class="ggrid2 gtop">
+      <figure class="card gfig"><div data-ex="fw"></div><figcaption>Oben ist das mittlere Feld 1,8-fach breit, unten ist das mittlere Feld ausgeblendet.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/einzelne-rahmen.jpg" alt="Einstellungsgruppe Einzelne Rahmen" loading="lazy"><figcaption>Die Gruppe „Einzelne Rahmen“.</figcaption></figure>
+    </div>
+    <dl class="gdl">
+      <dt>Faktor</dt><dd>1 ist die normale Breite, 2 doppelt so breit, 0,5 halb so breit. Die übrigen Rahmen der Reihe teilen sich den restlichen Platz, die Abstände bleiben gleich.</dd>
+      <dt>Schalter</dt><dd>Ausgeschaltet bleibt das Feld frei – etwa hinter einem hohen Schrank. Die anderen Rahmen behalten ihre Größe und ihren Platz.</dd>
+      <dt>Alle zurücksetzen</dt><dd>Setzt alle Faktoren auf normal und blendet alle Felder wieder ein.</dd>
+    </dl>
+  </section>
+
+  <section class="gsec" id="g-elemente">
+    <h2>Türen, Fenster und Möbel</h2>
+    <p>Alles, was an oder vor der Wand steht, trägst du in der Gruppe „Türen, Fenster, Möbel“ ein. So siehst du, ob Rahmen und Möbel zusammenpassen.</p>
+    <figure class="card gfig"><div data-ex="obs"></div><figcaption>Fenster, Sideboard, Bilderrahmen und eine Doppelsteckdose.</figcaption></figure>
+    <h3>Hinzufügen und verschieben</h3>
+    <ol class="gsteps">
+      <li>Oben in der Gruppe ein Element auswählen und auf „Hinzufügen“ tippen. Es erscheint mittig an der Wand mit üblichen Maßen.</li>
+      <li>In der Zeichnung mit Maus oder Finger an seinen Platz ziehen. Es rastet an der Wandmitte, an den Mitten der Rahmen und an den Wandkanten ein; mit gedrückter <span class="gkbd">Umschalttaste</span> schiebst du es frei.</li>
+      <li>In der Karte des Elements die genauen Maße eintragen: Position, Breite, Höhe und bei Möbeln die Tiefe.</li>
+    </ol>
+    <figure class="card gimg narrow"><img src="anleitung/karte-element.jpg" alt="Karte einer Steckdose mit Bezugspunkt, Maßen und Optionen" loading="lazy"><figcaption>Die Karte einer Steckdose: Name, Bezugspunkt, Maße und die Optionen 1- bis 3-fach.</figcaption></figure>
+    <h3>Bezugspunkt</h3>
+    <p>Die neun Punkte links in der Karte legen fest, worauf sich die Position bezieht: eine Ecke, eine Kante oder die Wandmitte. Steht der Punkt oben rechts, misst der Planer zum Beispiel ab der rechten Wandkante und ab der Decke. Bei „zur Mitte“ heißt plus nach rechts bzw. nach oben. Beim Umschalten bleibt das Element an seinem Platz – nur die Zahlen ändern sich. Darunter steht immer zusätzlich die Position ab der Ecke unten links.</p>
+    <h3>Die Elemente</h3>
+    <dl class="gdl">
+      <dt>Tür, Fenster</dt><dd>Werden bei Überschneidungen mit Rahmen gemeldet oder umgangen (siehe <a class="glink" href="#g-rahmen">An Türen und Fenstern aufteilen</a>). Sie unterbrechen Brüstungs- und Sockelleiste.</dd>
+      <dt>Steckdose/Schalter</dt><dd><b>1-, 2- oder 3-fach</b> und <b>waagerecht oder senkrecht</b>. Die Maße folgen dem üblichen Schalterprogramm: 8,1 cm, 15,2 cm und 22,3 cm. Liegt eine Steckdose auf einer Leiste, gibt es einen Hinweis.</dd>
+      <dt>Bilderrahmen, Spiegel</dt><dd>Mit Formatauswahl von A4 bis 100 × 140 cm und Umschalter für <b>Hoch- und Querformat</b>. Eigene Maße sind jederzeit möglich.</dd>
+      <dt>Sofa, Bett, Sideboard, Fernseher, Wandleuchte</dt><dd>Mit üblichen Maßen voreingestellt. Die Tiefe wirkt in der 3D-Ansicht und steht im PDF.</dd>
+      <dt>Eigenes Möbel</dt><dd>Für alles andere: Name, Breite, Höhe und Tiefe frei eintragen.</dd>
+    </dl>
+    <h3>Meine Möbel</h3>
+    <p>Mit „Merken“ speicherst du ein Element samt Name und Maßen als Vorlage. Es steht dann in der Auswahl unter „Meine Möbel“ – praktisch für dein echtes Sofa oder Sideboard, das auf mehreren Wänden vorkommt. „Vorlage löschen“ entfernt die gewählte Vorlage wieder.</p>
+  </section>
+
+  <section class="gsec" id="g-bemassung">
+    <h2>Bemaßung und Ansicht</h2>
+    <figure class="card gfig"><div data-ex="dims"></div><figcaption>Kettenmaße links und unten, Bezugsmaße ab der Ecke unten links.</figcaption></figure>
+    <dl class="gdl">
+      <dt>Kettenmaße</dt><dd>Alle Abstände und Rahmengrößen hintereinander – links für die Höhen, unten für die Breiten. Bei zwei unterschiedlichen Reihen auch oben.</dd>
+      <dt>Bezugsmaße</dt><dd>Steigende Bemaßung ab der Ecke unten links (Nullpunkt). Ideal zum Anzeichnen mit Zollstock oder Laser: Jede Zahl ist der Abstand ab der Ecke.</dd>
+      <dt>Hilfslinien</dt><dd>Blendet die Wandmitte, die Augenhöhe (160 cm) und die beiden Linien des Goldenen Schnitts ein. So prüfst du, ob Brüstung und Rahmen harmonisch sitzen.</dd>
+      <dt>Einheit</dt><dd>cm, mm oder Zoll. Gilt für alle Eingaben, die Zeichnung, die Listen und das PDF. Gerechnet wird intern immer genau – das Umschalten verändert keine Maße.</dd>
+      <dt>Person 1,75 m</dt><dd>Eine Silhouette neben der Wand als Größenvergleich, auch in 3D.</dd>
+    </dl>
+    <figure class="card gfig narrow"><div data-ex="guides"></div><figcaption>Hilfslinien: Wandmitte, Augenhöhe und Goldener Schnitt.</figcaption></figure>
+    <p class="gnote">Auf dem Handy sind die Maße beim ersten Öffnen ausgeblendet, damit die Wand groß genug bleibt. Einfach unter „Bemaßung und Ansicht“ einschalten oder „Vergrößern“ nutzen. Im PDF sind sie immer enthalten.</p>
+  </section>
+
+  <section class="gsec" id="g-material">
+    <h2>Material und Kosten</h2>
+    <dl class="gdl">
+      <dt>Leistenlänge im Handel</dt><dd>Die Länge, in der deine Leisten verkauft werden, meist 2 m. Danach richtet sich der Schnittplan.</dd>
+      <dt>Sägeschnitt</dt><dd>Die Breite des Sägeblatts, die bei jedem Schnitt verloren geht – bei einer Feinsäge etwa 0,3 cm.</dd>
+      <dt>Reserve für Fehlschnitte</dt><dd>Zusätzliche Leisten in Prozent, für verschnittene Gehrungen oder beschädigte Leisten. Der Planer rundet je Leistensorte auf.</dd>
+      <dt>Preise</dt><dd>Getrennt für Rahmenleiste, Innenrahmen-Leiste, Brüstungs-, Sockel- und Deckenleiste (je Leiste) und Eckrosetten (je Stück). Felder für Leisten, die du nicht verwendest, sind ausgeblendet.</dd>
+    </dl>
+    <h3>Einkaufsliste – Richtwerte</h3>
+    <p>In der Gruppe „Einkaufsliste“ stellst du ein, wie weit eine Kartusche Kleber und eine Kartusche Acryl reichen, wie viel Fläche ein Liter Wandfarbe deckt und wie oft du streichst. Die Voreinstellungen sind übliche Werte – die genauen Angaben stehen auf Kartusche und Farbeimer.</p>
+  </section>
+
+  <section class="gsec" id="g-ergebnis">
+    <h2>Ergebnis</h2>
+    <figure class="card gimg narrow"><img src="anleitung/ergebnis.jpg" alt="Ergebniskarte mit Rahmenleiste, Einkauf, Verschnitt und Kosten" loading="lazy"><figcaption>Die Ergebniskarte.</figcaption></figure>
+    <dl class="gdl">
+      <dt>Rahmenleiste</dt><dd>Die große Zahl oben: so viele Meter Rahmenleiste braucht die gewählte Wand. Darunter die anderen Leisten dieser Wand und die Gehrungsschnitte bzw. Eckrosetten.</dd>
+      <dt>Einkauf</dt><dd>Wie viele Handelsleisten du je Sorte kaufen musst – laut Schnittplan, inklusive Reserve, bei mehreren Wänden für alle zusammen. Dazu der Verschnitt in Prozent und die Kosten.</dd>
+      <dt>Hinweise</dt><dd>Rote Zeilen weisen auf Probleme hin: eine Tür schneidet einen Rahmen, eine Steckdose liegt auf einer Leiste, ein Element ragt über die Wand, ein Rahmen ist zu klein oder eine Rahmenseite länger als eine Handelsleiste.</dd>
+      <dt>Zuschnittliste</dt><dd>Gleiche Rahmen sind zusammengefasst, mit Außenmaß, Innenmaß und den Rahmennummern. Darunter Innenrahmen und die durchgehenden Leisten mit ihren Abschnitten zwischen Türen.</dd>
+    </dl>
+    <h3>Positionsnummern</h3>
+    <p>Jeder Rahmen hat eine Nummer, gezählt von oben links nach unten rechts. Brüstungs-, Sockel- und Deckenleiste werden danach weitergezählt. Dieselben Nummern stehen in Zuschnittliste, Schnittplan, Anzeichenplan und – als Kreis mit Hinweislinie – in der Maßzeichnung des PDFs.</p>
+    <figure class="card gfig"><div data-ex="nums"></div><figcaption>Positionsnummern wie im PDF: Rahmen 1–6, Brüstung 7, Sockel 8, Decke 9.</figcaption></figure>
+  </section>
+
+  <section class="gsec" id="g-schnitt">
+    <h2>Schnittplan</h2>
+    <p>Der Schnittplan zeigt für jede Leistensorte, welches Stück aus welcher Handelsleiste gesägt wird. Jede Zeile ist eine Leiste: die blauen Felder sind Stücke mit Gehrung, die grauen Stücke mit geradem Schnitt, die Zahl darin ist die Länge, darunter stehen die Positionsnummern und der Rest.</p>
+    <figure class="card gimg narrow"><img src="anleitung/schnittplan.jpg" alt="Schnittplan mit Leistenbalken" loading="lazy"><figcaption>Der Schnittplan in der Ergebniskarte.</figcaption></figure>
+    <ul class="glist">
+      <li>Der Planer sortiert die Stücke der Länge nach und legt jedes in die Leiste, in der am wenigsten Rest bleibt. Die Breite des Sägeblatts ist eingerechnet.</li>
+      <li>Ist ein Stück länger als eine Handelsleiste, wird es geteilt und mit „1/2“, „2/2“ gekennzeichnet – an dieser Stelle brauchst du einen Stoß.</li>
+      <li>Bei mehreren Wänden landen Stücke verschiedener Wände in derselben Leiste. Die Nummern tragen dann den Buchstaben der Wand.</li>
+    </ul>
+    <p class="gnote">Die Stückzahl aus dem Schnittplan ist oft höher als eine grobe Schätzung. Beispiel: Zwei Rahmenseiten mit 103,3 cm passen nicht zusammen in eine 2-m-Leiste, jede braucht ihre eigene. Längere Handelsleisten oder etwas schmalere Rahmen können den Verschnitt deutlich senken – probier es aus und vergleiche die Prozentzahl.</p>
+  </section>
+
+  <section class="gsec" id="g-einkauf">
+    <h2>Einkaufsliste und Anzeichenplan</h2>
+    <div class="ggrid2 gtop">
+      <figure class="card gimg"><img src="anleitung/einkauf.jpg" alt="Einkaufsliste mit Leisten, Kleber, Acryl und Farbe" loading="lazy"><figcaption>Die Einkaufsliste.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/anzeichen.jpg" alt="Anzeichenplan mit Laserlinien und Rahmenecken" loading="lazy"><figcaption>Der Anzeichenplan.</figcaption></figure>
+    </div>
+    <h3>Einkaufsliste</h3>
+    <p>Alles für das ganze Projekt: Leisten je Sorte mit Stückzahl, Eckrosetten, Montagekleber und Acryl in Kartuschen, Wandfarbe in Litern (mit Fläche und Anzahl der Anstriche) sowie Grundierung und Farbe für die Leisten. Türen und Fenster sind von der Wandfläche abgezogen.</p>
+    <h3>Anzeichenplan</h3>
+    <p>Der Anzeichenplan der gewählten Wand listet alle Linien, die du mit dem Laser oder der Wasserwaage anzeichnest – als Höhe ab Boden: Unterkante Deckenleiste, Ober- und Unterkante jeder Rahmenreihe, Ober-, Mitte- und Unterkante der Brüstungsleiste, Oberkante Sockelleiste. Darunter jeder Rahmen mit linker und rechter Kante ab der linken Wandecke sowie Unter- und Oberkante, beim Doppelrahmen auch der Innenrahmen.</p>
+    <p>Die empfohlene Reihenfolge steht oben: zuerst Decke und Sockel, dann die Brüstung, dann die Rahmen von oben links nach unten rechts.</p>
+  </section>
+
+  <section class="gsec" id="g-sichern">
+    <h2>PDF, Speichern und Teilen</h2>
+    <h3>PDF</h3>
+    <p>„PDF erstellen“ erzeugt ein Dokument zum Ausdrucken oder fürs Handy auf der Leiter. Für jede Wand gibt es die fertige Ansicht mit Kennzahlen, die Maßzeichnung mit Positionsnummern, Zuschnittliste und durchgehende Leisten, den Anzeichenplan, die Türen und Möbel und alle Einstellungen. Danach folgen für das ganze Projekt Material und Kosten, die Einkaufsliste und der Schnittplan mit Sägebalken.</p>
+    <div class="ggrid3">
+      <figure class="card gimg"><img src="anleitung/pdf-1.jpg" alt="PDF Seite 1: fertige Wand mit Kennzahlen" loading="lazy"><figcaption>Die fertige Wand.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/pdf-2.jpg" alt="PDF Seite 2: Maßzeichnung und Zuschnittliste" loading="lazy"><figcaption>Maßzeichnung und Zuschnitt.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/pdf-3.jpg" alt="PDF: Schnittplan mit Sägebalken" loading="lazy"><figcaption>Material, Einkauf und Schnittplan.</figcaption></figure>
+    </div>
+    <h3>Speichern und Teilen</h3>
+    <dl class="gdl">
+      <dt>Automatisch</dt><dd>Jede Änderung wird sofort in diesem Browser gespeichert. Rückgängig und Wiederherstellen reichen bis zu 80 Schritte zurück.</dd>
+      <dt>Link teilen</dt><dd>Packt die ganze Planung mit allen Wänden in einen Link. Wer ihn öffnet, sieht genau deine Wand – und kann mit „Meine Planung“ zur eigenen zurückkehren. Fotos sind nicht enthalten. Auf dem Handy öffnet sich das Teilen-Menü.</dd>
+      <dt>Varianten</dt><dd>Unter „Varianten“ einen Namen eintragen und sichern, etwa „Wohnzimmer schmal“ und „Wohnzimmer breit“. Mit „Laden“ wechselst du zwischen ihnen.</dd>
+      <dt>Konfiguration</dt><dd>„Konfiguration sichern“ speichert das ganze Projekt als .json-Datei – als Backup oder für ein anderes Gerät. „Konfiguration öffnen“ lädt sie wieder.</dd>
+      <dt>Liste kopieren</dt><dd>Kopiert Zuschnittliste, Schnittplan und Einkaufsliste als Text, etwa für eine Nachricht.</dd>
+      <dt>Bild sichern</dt><dd>Speichert die Wandansicht als PNG – in der 3D-Ansicht genau den aktuellen Blickwinkel.</dd>
+    </dl>
+    <p class="gnote">Einstellungen, Wände und Varianten bleiben nur in diesem Browser gespeichert. Wer die Browserdaten löscht, setzt den Planer zurück. Wichtige Planungen deshalb zusätzlich als Konfiguration sichern oder den Link aufheben.</p>
+  </section>
+
+  <section class="gsec" id="g-app">
+    <h2>Als App installieren</h2>
+    <p>Der Planer lässt sich wie eine App auf dem Home-Bildschirm ablegen und funktioniert danach auch ohne Internet – die 3D-Ansicht und das PDF eingeschlossen, sobald sie einmal geladen wurden.</p>
+    <dl class="gdl">
+      <dt>iPhone und iPad</dt><dd>In Safari auf <b>Teilen</b> tippen und <b>Zum Home-Bildschirm</b> wählen.</dd>
+      <dt>Android</dt><dd>In Chrome im Menü <b>App installieren</b> bzw. <b>Zum Startbildschirm hinzufügen</b> wählen.</dd>
+      <dt>Computer</dt><dd>In Chrome oder Edge auf das Installieren-Symbol rechts in der Adressleiste klicken.</dd>
+    </dl>
+    <p>Nach einem Update zeigt die App die neue Version, sobald du sie mit Internetverbindung öffnest.</p>
+  </section>
+
+  <section class="gsec" id="g-tipps">
+    <h2>Montage Schritt für Schritt</h2>
+    <h3>Das brauchst du</h3>
+    <ul class="glist">
+      <li>Gehrungssäge oder Schneidlade mit Feinsäge, für Styropor auch ein scharfes Cuttermesser</li>
+      <li>Linienlaser oder Wasserwaage, Zollstock, weicher Bleistift</li>
+      <li>Kartuschenpistole, lösemittelfreier Montagekleber, Acryl</li>
+      <li>Spachtel, feuchter Schwamm, feines Schleifpapier</li>
+      <li>Grundierung und Farbe, Pinsel oder kleine Rolle, Malerkrepp</li>
+    </ul>
+    <h3>So gehst du vor</h3>
+    <ol class="gsteps">
+      <li><b>Wand vorbereiten.</b> Die Wand muss sauber, trocken und tragfähig sein. Alte Tapetenreste und lose Farbe entfernen, Löcher spachteln.</li>
+      <li><b>Leisten akklimatisieren.</b> Die Leisten einen Tag im Raum lagern, damit sie Temperatur und Feuchte annehmen.</li>
+      <li><b>Anzeichnen.</b> Mit dem Anzeichenplan die Laserlinien setzen und die Rahmenecken markieren. Zuerst die durchgehenden Leisten, dann die Rahmen.</li>
+      <li><b>Zuschneiden.</b> Nach Schnittplan sägen und jedes Stück mit seiner Positionsnummer beschriften. Gehrungen immer erst an einem Reststück testen.</li>
+      <li><b>Probeanlegen.</b> Jeden Rahmen trocken an die Wand halten. Passt die Gehrung? Kleine Spalten schließt später das Acryl.</li>
+      <li><b>Kleben.</b> Kleber in einer Raupe oder in Punkten auf die Rückseite, die Gehrungsflächen ebenfalls dünn einstreichen. Leiste andrücken, austretenden Kleber sofort entfernen. Bei Bedarf mit Malerkrepp oder Stiften fixieren, bis der Kleber anzieht.</li>
+      <li><b>Fugen schließen.</b> Nach dem Trocknen die Fugen zur Wand und die Gehrungen mit Acryl schließen und mit feuchtem Finger oder Schwamm glätten.</li>
+      <li><b>Streichen.</b> Styroporleisten zuerst grundieren, dann zweimal streichen. Für einen einheitlichen Look Leisten und Wand in derselben Farbe streichen.</li>
+    </ol>
+    <p class="gnote">Styroporleisten nur mit lösemittelfreiem Kleber verarbeiten – Lösemittel lösen Styropor an. Die Angaben des Leistenherstellers in seiner Verarbeitungsanleitung haben Vorrang.</p>
+  </section>
+
+  <section class="gsec" id="g-faq">
+    <h2>Häufige Fragen</h2>
+    <details class="gfaq"><summary>Warum brauche ich laut Schnittplan mehr Leisten als gedacht?</summary><p>Weil der Schnittplan echte Stücke in echte Handelsleisten legt. Zwei Stücke mit je 103 cm passen nicht in eine 2-m-Leiste – der Rest von 97 cm bleibt oft übrig. Eine pauschale Schätzung übersieht das. Schau dir den Verschnitt in Prozent an und probier längere Leisten oder etwas andere Rahmengrößen.</p></details>
+    <details class="gfaq"><summary>Die 3D-Ansicht lädt nicht.</summary><p>Beim ersten Öffnen wird eine 3D-Bibliothek aus dem Internet geladen. Ohne Verbindung springt der Planer zurück auf die Zeichnung. Sehr alte Geräte ohne WebGL können die 3D-Ansicht nicht anzeigen – alle anderen Funktionen laufen trotzdem.</p></details>
+    <details class="gfaq"><summary>Meine Planung ist weg.</summary><p>Gespeichert wird pro Browser und pro Adresse. Am Handy siehst du nicht automatisch, was du am Rechner geplant hast, und nach dem Löschen der Browserdaten ist alles zurückgesetzt. Nutze „Link teilen“ oder „Konfiguration sichern“, um die Planung mitzunehmen.</p></details>
+    <details class="gfaq"><summary>Wie bekomme ich die Planung auf mein Handy?</summary><p>Am Rechner auf „Link teilen“ tippen und den Link an dich selbst schicken. Auf dem Handy öffnen – fertig. Ein Foto der Wand musst du dort neu einfügen.</p></details>
+    <details class="gfaq"><summary>Kann ich in Millimetern oder Zoll planen?</summary><p>Ja, unter „Bemaßung und Ansicht“ → „Einheit“. Alle Felder, Maße, Listen und das PDF wechseln mit.</p></details>
+    <details class="gfaq"><summary>Meine Wand ist nicht gerade. Was trage ich ein?</summary><p>Miss Breite und Höhe an mehreren Stellen und trage das kleinste Maß ein. Prüfe vor dem Kleben jede Linie mit dem Laser an der echten Wand – der Planer rechnet mit einer idealen, geraden Wand.</p></details>
+    <details class="gfaq"><summary>Gehrung oder Eckrosetten?</summary><p>Gehrungen wirken schlanker und sind klassisch, verlangen aber genaues Sägen. Eckrosetten verzeihen kleine Ungenauigkeiten, sparen alle Gehrungsschnitte und betonen den Altbau-Look. Im Planer schaltest du einfach hin und her und vergleichst Optik und Material.</p></details>
+    <details class="gfaq"><summary>Funktioniert der Planer offline?</summary><p>Als installierte App ja, nachdem er einmal mit Internet geöffnet wurde. Als gespeicherte Datei ebenfalls – nur die 3D-Ansicht und das PDF brauchen dann beim ersten Mal eine Verbindung.</p></details>
+    <details class="gfaq"><summary>Werden meine Daten irgendwohin geschickt?</summary><p>Nein. Alles bleibt in deinem Browser. Es gibt keinen Server, kein Konto und kein Tracking. Ein geteilter Link enthält die Planung selbst – wer ihn hat, kann sie sehen.</p></details>
+  </section>
+</div>
+<div class="glang" data-lang="en" hidden>
+  <header class="hero"><h1>How the planner works.</h1><p>The complete guide to every feature – from an empty wall through frames, furniture and the 3D view to the cutting plan, the shopping list and the PDF for installation.</p></header>
+  <nav class="chips gtoc" aria-label="Chapters">
+    <a class="chip" href="#e-ueberblick">Overview</a><a class="chip" href="#e-start">Quick start</a><a class="chip" href="#e-ansicht">Views</a><a class="chip" href="#e-waende">Several walls</a><a class="chip" href="#e-wand">Wall</a><a class="chip" href="#e-rahmen">Frames</a><a class="chip" href="#e-einzeln">Individual frames</a><a class="chip" href="#e-elemente">Doors and furniture</a>
+    <a class="chip" href="#e-bemassung">Dimensions</a><a class="chip" href="#e-material">Materials</a><a class="chip" href="#e-ergebnis">Results</a><a class="chip" href="#e-schnitt">Cutting plan</a><a class="chip" href="#e-einkauf">Shopping and marking</a><a class="chip" href="#e-sichern">PDF and sharing</a><a class="chip" href="#e-app">App</a><a class="chip" href="#e-tipps">Installation</a><a class="chip" href="#e-faq">Questions</a>
+  </nav>
+
+  <section class="gsec" id="e-ueberblick">
+    <h2>What the planner does</h2>
+    <p>The Wall Frame Planner helps you plan wall frames made of plaster or polystyrene mouldings – before you buy or cut the first strip. You enter the wall, the layout you want and everything on the wall: doors, windows, sockets, sofa, sideboard, pictures. From that the planner works out:</p>
+    <ul class="glist">
+      <li>how large each frame will be and exactly where it sits,</li>
+      <li>which mouldings to cut to which length – with mitres or corner rosettes,</li>
+      <li>a cutting plan that shows which piece comes from which shop-bought strip,</li>
+      <li>a shopping list with mouldings, rosettes, adhesive, caulk and paint including cost,</li>
+      <li>a marking plan with every laser height and frame corner, and a PDF for installation.</li>
+    </ul>
+    <p>Everything is redrawn and recalculated as soon as you change a value. There is no “Calculate” button.</p>
+    <h3>Page layout</h3>
+    <figure class="card gimg"><img src="anleitung/en/ueberblick.jpg" alt="Planner with navigation bar, heading, wall tabs and wall drawing" loading="lazy"><figcaption>The navigation bar at the top, below it the wall tabs and the drawing with the switch between drawing and 3D.</figcaption></figure>
+    <p>The page has five areas:</p>
+    <dl class="gdl">
+      <dt>Navigation bar</dt><dd>At the very top. From left to right: the switch between <b>Planner</b> and <b>Guide</b>, the <b>page width</b> (iPad, Laptop, Monitor, Full – or drag the grey handles left and right of the content, double-click resets), the <b>language</b> (DE/EN), <b>Undo</b> and <b>Redo</b> (also <span class="gkbd">Ctrl+Z</span> and <span class="gkbd">Ctrl+Shift+Z</span> or <span class="gkbd">⌘Z</span> on a Mac) and the <b>appearance</b>: automatic, light or dark.</dd>
+      <dt>Wall tabs</dt><dd>Above the drawing. Every wall of your room is a tab; “+ Wall” adds another one.</dd>
+      <dt>Wall drawing</dt><dd>The large drawing shows the wall to scale with frames, mouldings, doors, furniture and dimensions. At the top right you switch to the <b>3D view</b> and enlarge the drawing.</dd>
+      <dt>Templates</dt><dd>Below the drawing: ready-made layouts to tap, such as “Panels top + bottom” or “Three panels”. The small sketch on each button shows the layout.</dd>
+      <dt>Settings and results</dt><dd>All settings in groups on the left, the results card with materials, cut list, cutting plan, shopping list and marking plan on the right. On a phone they are stacked; a bar at the bottom then shows the key figures and “Result” jumps to the card.</dd>
+    </dl>
+  </section>
+
+  <section class="gsec" id="e-start">
+    <h2>Quick start: a panelled wall in six steps</h2>
+    <p>When you first open the planner it shows an example: a wall 4 m wide and 2.60 m high with three large frames at the top, three low frames at the bottom, a dado rail and a skirting board. Adapt it to your wall step by step:</p>
+    <ol class="gsteps">
+      <li><b>Measure the wall.</b> Enter width and height under “Wall”. Measure in several places and use the smallest value – walls and ceilings are rarely perfectly straight.</li>
+      <li><b>Choose a layout.</b> Tap a template or set one or two rows, the number of frames and the margins under “Frames”.</li>
+      <li><b>Enter the moulding.</b> Enter the width of your frame moulding under “Frames”, and the length it is sold in plus its price under “Materials and cost”.</li>
+      <li><b>Add doors, windows and furniture.</b> Under “Doors, windows, furniture” choose an item, tap “Add” and drag it into place in the drawing.</li>
+      <li><b>Check.</b> Red notes in the results card show where a door cuts a frame or a socket sits on a moulding. <b>3D</b> shows how the wall will look.</li>
+      <li><b>Use the result.</b> Read off strips and cost on the right, open the cutting plan and shopping list and create the PDF – for the DIY store and for installation.</li>
+    </ol>
+  </section>
+
+  <section class="gsec" id="e-ansicht">
+    <h2>Views</h2>
+    <p>At the top right of the drawing you switch between <b>Drawing</b> and <b>3D</b>. Both show the same plan.</p>
+    <div class="ggrid2 gtop">
+      <figure class="card gfig"><div data-ex="base"></div><figcaption><b>Drawing</b> – the wall from the front, to scale. This is where you see dimensions, guides and item numbers and can move items.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/en/3d.jpg" alt="3D view of the wall with frames, dado rail and sideboard" loading="lazy"><figcaption><b>3D</b> – the wall in space with floor, light and shadow, so you see how the mouldings look in the room.</figcaption></figure>
+    </div>
+    <h3>3D view</h3>
+    <p>The 3D view builds your wall as a model: frames with a rounded moulding profile and clean mitres, double frames, corner rosettes, dado rail, skirting and cornice, plus doors, windows, sockets, pictures and furniture with their depth. If you added a photo of the wall, it appears on the wall in 3D too. How to use it:</p>
+    <dl class="gdl">
+      <dt>Rotate</dt><dd>Drag with the mouse or one finger.</dd>
+      <dt>Pan</dt><dd>Hold Shift and drag, or drag with the right mouse button.</dd>
+      <dt>Zoom</dt><dd>Mouse wheel or pinch with two fingers.</dd>
+      <dt>Reset</dt><dd>Double-click or double-tap.</dd>
+      <dt>Light</dt><dd>The slider moves the light from left to right. From the side it falls flat across the wall, like grazing morning light, and the moulding profiles stand out clearly with their shadows.</dd>
+      <dt>Save image</dt><dd>In the 3D view, “Save image” saves exactly the angle you are looking at as a PNG.</dd>
+    </dl>
+    <figure class="card gimg"><img src="anleitung/en/3d-licht.jpg" alt="3D view at an angle from the side with grazing light" loading="lazy"><figcaption>At an angle and with light from the side you can see how far the mouldings stand out from the wall.</figcaption></figure>
+    <p class="gnote">The first time you open the 3D view it briefly loads a 3D library from the internet. Without a connection it returns to the drawing with a note. As an installed app it is available offline afterwards.</p>
+    <h3>Enlarge, preview and phone</h3>
+    <p><b>Enlarge</b> opens the drawing full screen; on a phone you zoom there with two fingers and pan with one. When you scroll down to the settings, a small <b>preview</b> of the wall follows along – on a computer above the results card, on a phone at the top. Tap it to jump back to the large drawing, the cross hides it.</p>
+    <p>The drawing keeps its height when you change the wall dimensions – only the wall inside it adapts, so the fields below do not jump while you type.</p>
+    <figure class="card gimg narrow"><img src="anleitung/en/handy.jpg" alt="Planner on a phone with preview at the top and results bar at the bottom" loading="lazy"><figcaption>On a phone: preview at the top, settings in the middle, results bar at the bottom.</figcaption></figure>
+  </section>
+
+  <section class="gsec" id="e-waende">
+    <h2>Several walls</h2>
+    <p>A project can contain up to twelve walls – for example all four walls of the living room. Each wall has its own dimensions, frames, doors and furniture.</p>
+    <figure class="card gimg narrow"><img src="anleitung/en/waende.jpg" alt="Wall tabs and the Wall settings group" loading="lazy"><figcaption>The wall tabs above the drawing and the “Wall” group.</figcaption></figure>
+    <dl class="gdl">
+      <dt>Add a wall</dt><dd>Tap “+ Wall”. The new wall takes over height, colours, mouldings and layout of the current wall but starts without doors and furniture.</dd>
+      <dt>Switch</dt><dd>Tap a tab. Drawing, 3D view and settings then show that wall.</dd>
+      <dt>Name</dt><dd>Under “Wall” → “Wall name”, for example “Window wall” or “Sofa wall”. Without a name the walls are called A, B, C …</dd>
+      <dt>Remove</dt><dd>At the bottom of the “Wall” group tap “Remove wall” and confirm with “Really remove?”.</dd>
+      <dt>Walls form one room</dt><dd>Turn this on if the walls meet. Dado rail, skirting and cornice then run round the corner: their ends get a 45° mitre in the cut list and cutting plan instead of a straight cut.</dd>
+    </dl>
+    <p>Materials and prices apply to the whole project. The results card shows the mouldings of the selected wall and below it the shopping for all walls. The cutting plan uses offcuts of one wall for the next – the item numbers then carry the wall’s letter, such as <b>A3</b> or <b>B7</b>.</p>
+  </section>
+
+  <section class="gsec" id="e-wand">
+    <h2>Wall</h2>
+    <dl class="gdl">
+      <dt>Width and height</dt><dd>The wall dimensions in the chosen unit. For uneven walls use the smallest measurement.</dd>
+      <dt>Wall colour, moulding colour</dt><dd>Only for display in drawing, 3D and PDF. Try different colours – mouldings in the wall colour, for example, give a calm, modern look.</dd>
+    </dl>
+    <h3>Photo of the wall</h3>
+    <p>Under “Dimensions and view” you can add a photo of your real wall as a background. It does not have to be taken straight on:</p>
+    <ol class="gsteps">
+      <li>Tap “Choose” and pick a photo.</li>
+      <li>“Straighten photo” opens. Drag the four blue points onto the four corners of the wall.</li>
+      <li>Tap “Apply”. The planner converts the photo to a straight front view and fits it onto the wall. “Cancel” uses the photo without straightening.</li>
+    </ol>
+    <figure class="card gimg narrow"><img src="anleitung/en/entzerren.jpg" alt="Straighten photo dialog with four corner points" loading="lazy"><figcaption>Drag the four points onto the wall corners – even for photos taken at an angle.</figcaption></figure>
+    <p>“Wall colour over photo” lays the chosen wall colour semi-transparently over it, so you see how the wall will look once painted. The photo is not saved or shared; it is gone after reloading.</p>
+  </section>
+
+  <section class="gsec" id="e-rahmen">
+    <h2>Frames</h2>
+    <p>The “Frames” group defines how the wall is divided.</p>
+    <div class="ggrid3">
+      <figure class="card gfig"><div data-ex="one"></div><figcaption><b>One row</b> – tall panels over the whole wall height.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="two"></div><figcaption><b>Two rows</b> – panels top and bottom, separated by the dado rail.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="cf"></div><figcaption><b>Wider centre panel</b> – with an odd number of frames the middle one gets wider, here 1.6×.</figcaption></figure>
+    </div>
+    <dl class="gdl">
+      <dt>Layout</dt><dd>One or two rows.</dd>
+      <dt>Frames side by side</dt><dd>Number of frames per row. With two rows there are two fields: top and bottom.</dd>
+      <dt>Wider centre panel</dt><dd>Factor for the middle panel with 3, 5 or 7 frames. 1 means all equally wide.</dd>
+      <dt>Moulding width</dt><dd>The visible width of your frame moulding – the part that lies on the wall.</dd>
+      <dt>Margins</dt><dd>At the side to the wall edge, at the top to the ceiling (or cornice), at the bottom to the floor (or skirting) and between the frames. The frame size follows automatically.</dd>
+      <dt>Shift frames</dt><dd>Moves the whole group of frames to the left (minus) or right (plus) – for example to centre the frames above a sofa that is not in the middle of the wall.</dd>
+      <dt>Dado rail</dt><dd>Only with two rows: height of the rail centre above the floor, rail width and gap to the frames above and below.</dd>
+    </dl>
+    <h3>Split around doors and windows</h3>
+    <p>If a door or window lies in a frame, the planner normally shows a red note. With “Split around doors and windows” it divides the frame instead: a narrower frame is created on each side of the door, with the same gap to the door as between frames. Remnants that are too narrow are left out.</p>
+    <div class="ggrid2">
+      <figure class="card gfig"><div data-ex="split0"></div><figcaption>Without splitting: the door cuts two frames.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="split1"></div><figcaption>With splitting: the frames make way for the door.</figcaption></figure>
+    </div>
+    <h3>Double frames and corner rosettes</h3>
+    <div class="ggrid3">
+      <figure class="card gfig"><div data-ex="inner"></div><figcaption><b>Double frame</b> – a second, narrower frame inside.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="ros"></div><figcaption><b>Corner rosettes</b> – square ornaments in the corners instead of mitres.</figcaption></figure>
+      <figure class="card gfig"><div data-ex="both"></div><figcaption><b>Both combined</b> – the classic period look.</figcaption></figure>
+    </div>
+    <dl class="gdl">
+      <dt>Double frame</dt><dd>Turn it on and set the <b>gap</b> between the two frames and the <b>inner moulding width</b> below. The inner frame is cut with 45° mitres and appears as its own moulding type in cut list, cutting plan and shopping list – with its own price.</dd>
+      <dt>Corner rosettes</dt><dd>Turn it on and set the <b>size</b>. The frame mouldings are then cut straight between the rosettes – no mitre cuts at all, which is much easier for beginners. The cut list shows the shorter straight lengths; the rosettes appear with their quantity in the shopping list.</dd>
+    </dl>
+    <h3>Skirting and cornice</h3>
+    <p>Turn both on under “Dimensions and view” and enter their height. The frames move inwards by that height automatically. The skirting is interrupted at doors, the cornice runs through.</p>
+    <figure class="card gfig narrow"><div data-ex="sockel"></div><figcaption>With skirting board and cornice.</figcaption></figure>
+  </section>
+
+  <section class="gsec" id="e-einzeln">
+    <h2>Individual frames</h2>
+    <p>Normally all frames in a row are equally wide. The “Individual frames” group lists every panel with its own <b>width factor</b> and a switch:</p>
+    <div class="ggrid2 gtop">
+      <figure class="card gfig"><div data-ex="fw"></div><figcaption>At the top the middle panel is 1.8× wide, at the bottom the middle panel is hidden.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/en/einzelne-rahmen.jpg" alt="The Individual frames settings group" loading="lazy"><figcaption>The “Individual frames” group.</figcaption></figure>
+    </div>
+    <dl class="gdl">
+      <dt>Factor</dt><dd>1 is the normal width, 2 twice as wide, 0.5 half as wide. The other frames of the row share the remaining space, the gaps stay the same.</dd>
+      <dt>Switch</dt><dd>Switched off, the panel stays empty – behind a tall cupboard, for example. The other frames keep their size and position.</dd>
+      <dt>Reset all</dt><dd>Sets all factors back to normal and shows all panels again.</dd>
+    </dl>
+  </section>
+
+  <section class="gsec" id="e-elemente">
+    <h2>Doors, windows and furniture</h2>
+    <p>Everything on or in front of the wall goes into the “Doors, windows, furniture” group, so you can see whether frames and furniture work together.</p>
+    <figure class="card gfig"><div data-ex="obs"></div><figcaption>Window, sideboard, picture frame and a double socket.</figcaption></figure>
+    <h3>Adding and moving</h3>
+    <ol class="gsteps">
+      <li>Choose an item at the top of the group and tap “Add”. It appears in the middle of the wall with typical dimensions.</li>
+      <li>Drag it into place in the drawing with the mouse or a finger. It snaps to the wall centre, the frame centres and the wall edges; hold <span class="gkbd">Shift</span> to move it freely.</li>
+      <li>Enter the exact values in the item’s card: position, width, height and, for furniture, depth.</li>
+    </ol>
+    <figure class="card gimg narrow"><img src="anleitung/en/karte-element.jpg" alt="Card of a socket with reference point, dimensions and options" loading="lazy"><figcaption>The card of a socket: name, reference point, dimensions and the 1- to 3-gang options.</figcaption></figure>
+    <h3>Reference point</h3>
+    <p>The nine dots on the left of the card set what the position refers to: a corner, an edge or the wall centre. With the dot at the top right, for example, the planner measures from the right wall edge and from the ceiling. With “to centre”, plus means to the right or upwards. When you switch, the item stays where it is – only the numbers change. Below, the position from the bottom-left corner is always shown as well.</p>
+    <h3>The items</h3>
+    <dl class="gdl">
+      <dt>Door, window</dt><dd>Overlaps with frames are reported or avoided (see <a class="glink" href="#e-rahmen">Split around doors and windows</a>). They interrupt the dado rail and skirting.</dd>
+      <dt>Socket/switch</dt><dd><b>1-, 2- or 3-gang</b> and <b>horizontal or vertical</b>. The sizes follow common switch ranges: 8.1 cm, 15.2 cm and 22.3 cm. If a socket sits on a moulding, you get a note.</dd>
+      <dt>Picture frame, mirror</dt><dd>With sizes from A4 to 100 × 140 cm and a switch for <b>portrait and landscape</b>. Custom dimensions are always possible.</dd>
+      <dt>Sofa, bed, sideboard, TV, wall light</dt><dd>Preset with typical dimensions. The depth is used in the 3D view and listed in the PDF.</dd>
+      <dt>Custom furniture</dt><dd>For everything else: enter name, width, height and depth freely.</dd>
+    </dl>
+    <h3>My furniture</h3>
+    <p>“Save” stores an item with its name and dimensions as a template. It then appears in the selection under “My furniture” – handy for your real sofa or sideboard that appears on several walls. “Delete template” removes the selected template again.</p>
+  </section>
+
+  <section class="gsec" id="e-bemassung">
+    <h2>Dimensions and view</h2>
+    <figure class="card gfig"><div data-ex="dims"></div><figcaption>Chain dimensions on the left and at the bottom, baseline dimensions from the bottom-left corner.</figcaption></figure>
+    <dl class="gdl">
+      <dt>Chain dimensions</dt><dd>All gaps and frame sizes one after another – heights on the left, widths at the bottom. With two different rows also at the top.</dd>
+      <dt>Baseline dimensions</dt><dd>Running dimensions from the bottom-left corner (zero point). Ideal for marking with a folding rule or laser: every number is the distance from the corner.</dd>
+      <dt>Guides</dt><dd>Shows the wall centre, eye level (160 cm) and the two golden-ratio lines, so you can check whether rail and frames sit harmoniously.</dd>
+      <dt>Unit</dt><dd>cm, mm or inches. Applies to all inputs, the drawing, the lists and the PDF. Internally the planner always calculates precisely – switching does not change any dimensions.</dd>
+      <dt>1.75 m person</dt><dd>A silhouette next to the wall for scale, also in 3D.</dd>
+    </dl>
+    <figure class="card gfig narrow"><div data-ex="guides"></div><figcaption>Guides: wall centre, eye level and golden ratio.</figcaption></figure>
+    <p class="gnote">On a phone the dimensions are hidden when you first open the planner, so the wall stays large enough. Turn them on under “Dimensions and view” or use “Enlarge”. The PDF always includes them.</p>
+  </section>
+
+  <section class="gsec" id="e-material">
+    <h2>Materials and cost</h2>
+    <dl class="gdl">
+      <dt>Strip length in stores</dt><dd>The length your mouldings are sold in, usually 2 m. The cutting plan is based on it.</dd>
+      <dt>Saw kerf</dt><dd>The blade width lost with every cut – about 0.3 cm with a fine saw.</dd>
+      <dt>Spare for miscuts</dt><dd>Extra strips in percent, for spoiled mitres or damaged mouldings. The planner rounds up per moulding type.</dd>
+      <dt>Prices</dt><dd>Separately for frame moulding, inner frame moulding, dado rail, skirting and cornice (per strip) and corner rosettes (each). Fields for mouldings you do not use are hidden.</dd>
+    </dl>
+    <h3>Shopping list – guide values</h3>
+    <p>In the “Shopping list” group you set how far a cartridge of adhesive and of caulk goes, how much area a litre of wall paint covers and how many coats you apply. The defaults are typical values – the exact figures are on the cartridge and paint tin.</p>
+  </section>
+
+  <section class="gsec" id="e-ergebnis">
+    <h2>Results</h2>
+    <figure class="card gimg narrow"><img src="anleitung/en/ergebnis.jpg" alt="Results card with frame moulding, shopping, waste and cost" loading="lazy"><figcaption>The results card.</figcaption></figure>
+    <dl class="gdl">
+      <dt>Frame moulding</dt><dd>The large number at the top: how many metres of frame moulding the selected wall needs. Below it the other mouldings of this wall and the mitre cuts or corner rosettes.</dd>
+      <dt>Shopping</dt><dd>How many strips of each type to buy – from the cutting plan, including spare, and for all walls together. Plus the waste in percent and the cost.</dd>
+      <dt>Notes</dt><dd>Red lines point out problems: a door cuts a frame, a socket sits on a moulding, an item extends beyond the wall, a frame is too small or a frame side is longer than one strip.</dd>
+      <dt>Cut list</dt><dd>Identical frames are grouped, with outer size, inner size and frame numbers. Below are inner frames and the continuous mouldings with their sections between doors.</dd>
+    </dl>
+    <h3>Item numbers</h3>
+    <p>Each frame has a number, counted from top left to bottom right. Dado rail, skirting and cornice continue the count. The same numbers appear in the cut list, cutting plan, marking plan and – as a circle with a leader line – in the PDF’s dimensioned drawing.</p>
+    <figure class="card gfig"><div data-ex="nums"></div><figcaption>Item numbers as in the PDF: frames 1–6, dado rail 7, skirting 8, cornice 9.</figcaption></figure>
+  </section>
+
+  <section class="gsec" id="e-schnitt">
+    <h2>Cutting plan</h2>
+    <p>For every moulding type the cutting plan shows which piece is cut from which strip. Each row is one strip: blue boxes are mitred pieces, grey ones have straight cuts, the number inside is the length, below it the item numbers and the offcut.</p>
+    <figure class="card gimg narrow"><img src="anleitung/en/schnittplan.jpg" alt="Cutting plan with strip bars" loading="lazy"><figcaption>The cutting plan in the results card.</figcaption></figure>
+    <ul class="glist">
+      <li>The planner sorts the pieces by length and puts each into the strip that leaves the smallest offcut. The saw kerf is included.</li>
+      <li>If a piece is longer than one strip, it is divided and marked “1/2”, “2/2” – you need a joint there.</li>
+      <li>With several walls, pieces from different walls end up in the same strip. The numbers then carry the wall’s letter.</li>
+    </ul>
+    <p class="gnote">The count from the cutting plan is often higher than a rough estimate. Example: two frame sides of 103.3 cm do not fit into one 2 m strip together, each needs its own. Longer strips or slightly narrower frames can cut the waste considerably – try it and compare the percentage.</p>
+  </section>
+
+  <section class="gsec" id="e-einkauf">
+    <h2>Shopping list and marking plan</h2>
+    <div class="ggrid2 gtop">
+      <figure class="card gimg"><img src="anleitung/en/einkauf.jpg" alt="Shopping list with mouldings, adhesive, caulk and paint" loading="lazy"><figcaption>The shopping list.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/en/anzeichen.jpg" alt="Marking plan with laser lines and frame corners" loading="lazy"><figcaption>The marking plan.</figcaption></figure>
+    </div>
+    <h3>Shopping list</h3>
+    <p>Everything for the whole project: strips per type with quantity, corner rosettes, mounting adhesive and caulk in cartridges, wall paint in litres (with area and number of coats) and primer and paint for the mouldings. Doors and windows are deducted from the wall area.</p>
+    <h3>Marking plan</h3>
+    <p>The marking plan of the selected wall lists every line you mark with a laser or spirit level – as height above the floor: bottom edge of the cornice, top and bottom edge of each frame row, top, centre and bottom of the dado rail, top of the skirting. Below, every frame with its left and right edge from the left wall corner plus bottom and top edge, and for double frames the inner frame too.</p>
+    <p>The recommended order is shown at the top: cornice and skirting first, then the dado rail, then the frames from top left to bottom right.</p>
+  </section>
+
+  <section class="gsec" id="e-sichern">
+    <h2>PDF, saving and sharing</h2>
+    <h3>PDF</h3>
+    <p>“Create PDF” produces a document to print or to read on your phone up the ladder. For every wall there is the finished view with key figures, the dimensioned drawing with item numbers, cut list and continuous mouldings, the marking plan, the doors and furniture and all settings. Then, for the whole project, materials and cost, the shopping list and the cutting plan with saw bars.</p>
+    <div class="ggrid3">
+      <figure class="card gimg"><img src="anleitung/en/pdf-1.jpg" alt="PDF page 1: finished wall with key figures" loading="lazy"><figcaption>The finished wall.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/en/pdf-2.jpg" alt="PDF page 2: dimensioned drawing and cut list" loading="lazy"><figcaption>Dimensioned drawing and cut list.</figcaption></figure>
+      <figure class="card gimg"><img src="anleitung/en/pdf-3.jpg" alt="PDF: cutting plan with saw bars" loading="lazy"><figcaption>Materials, shopping and cutting plan.</figcaption></figure>
+    </div>
+    <h3>Saving and sharing</h3>
+    <dl class="gdl">
+      <dt>Automatic</dt><dd>Every change is saved in this browser immediately. Undo and Redo go back up to 80 steps.</dd>
+      <dt>Share link</dt><dd>Packs the whole plan with all walls into a link. Whoever opens it sees exactly your wall – and can return to their own with “My plan”. Photos are not included. On a phone the share menu opens.</dd>
+      <dt>Variants</dt><dd>Enter a name under “Variants” and save, for example “Living room narrow” and “Living room wide”. “Load” switches between them.</dd>
+      <dt>Configuration</dt><dd>“Save configuration” stores the whole project as a .json file – as a backup or for another device. “Open configuration” loads it again.</dd>
+      <dt>Copy list</dt><dd>Copies cut list, cutting plan and shopping list as text, for a message for example.</dd>
+      <dt>Save image</dt><dd>Saves the wall view as a PNG – in the 3D view exactly the current angle.</dd>
+    </dl>
+    <p class="gnote">Settings, walls and variants are only stored in this browser. Clearing the browser data resets the planner. Save important plans as a configuration as well or keep the link.</p>
+  </section>
+
+  <section class="gsec" id="e-app">
+    <h2>Install as an app</h2>
+    <p>You can put the planner on your home screen like an app, and it then works without internet – including the 3D view and the PDF once they have been loaded.</p>
+    <dl class="gdl">
+      <dt>iPhone and iPad</dt><dd>In Safari tap <b>Share</b> and choose <b>Add to Home Screen</b>.</dd>
+      <dt>Android</dt><dd>In Chrome choose <b>Install app</b> or <b>Add to Home screen</b> from the menu.</dd>
+      <dt>Computer</dt><dd>In Chrome or Edge click the install icon on the right of the address bar.</dd>
+    </dl>
+    <p>After an update the app shows the new version the next time you open it with an internet connection.</p>
+  </section>
+
+  <section class="gsec" id="e-tipps">
+    <h2>Installation step by step</h2>
+    <h3>What you need</h3>
+    <ul class="glist">
+      <li>Mitre saw or mitre box with a fine saw, for polystyrene also a sharp utility knife</li>
+      <li>Line laser or spirit level, folding rule, soft pencil</li>
+      <li>Caulking gun, solvent-free mounting adhesive, acrylic caulk</li>
+      <li>Filling knife, damp sponge, fine sandpaper</li>
+      <li>Primer and paint, brush or small roller, masking tape</li>
+    </ul>
+    <h3>How to proceed</h3>
+    <ol class="gsteps">
+      <li><b>Prepare the wall.</b> The wall must be clean, dry and sound. Remove old wallpaper and loose paint, fill holes.</li>
+      <li><b>Let the mouldings acclimatise.</b> Store them in the room for a day so they adjust to temperature and humidity.</li>
+      <li><b>Mark out.</b> Use the marking plan to set the laser lines and mark the frame corners. Continuous mouldings first, then the frames.</li>
+      <li><b>Cut.</b> Saw according to the cutting plan and label every piece with its item number. Always test mitres on an offcut first.</li>
+      <li><b>Dry fit.</b> Hold each frame against the wall without adhesive. Does the mitre fit? Small gaps will be closed by the caulk later.</li>
+      <li><b>Glue.</b> Apply adhesive in a bead or dots to the back and thinly to the mitre faces. Press the moulding on and remove squeezed-out adhesive immediately. If needed, hold it with masking tape or pins until the adhesive grabs.</li>
+      <li><b>Close the joints.</b> Once dry, fill the joints to the wall and the mitres with caulk and smooth with a damp finger or sponge.</li>
+      <li><b>Paint.</b> Prime polystyrene mouldings first, then apply two coats. For a uniform look paint mouldings and wall in the same colour.</li>
+    </ol>
+    <p class="gnote">Only use solvent-free adhesive on polystyrene mouldings – solvents dissolve polystyrene. The manufacturer’s instructions take precedence.</p>
+  </section>
+
+  <section class="gsec" id="e-faq">
+    <h2>Frequently asked questions</h2>
+    <details class="gfaq"><summary>Why does the cutting plan need more strips than expected?</summary><p>Because it places real pieces into real strips. Two pieces of 103 cm do not fit into one 2 m strip – the 97 cm remainder is often left over. A flat estimate misses that. Look at the waste percentage and try longer strips or slightly different frame sizes.</p></details>
+    <details class="gfaq"><summary>The 3D view does not load.</summary><p>The first time, a 3D library is loaded from the internet. Without a connection the planner returns to the drawing. Very old devices without WebGL cannot show the 3D view – all other features still work.</p></details>
+    <details class="gfaq"><summary>My plan is gone.</summary><p>Plans are saved per browser and per address. Your phone does not automatically show what you planned on your computer, and clearing the browser data resets everything. Use “Share link” or “Save configuration” to take your plan with you.</p></details>
+    <details class="gfaq"><summary>How do I get my plan onto my phone?</summary><p>On the computer tap “Share link” and send the link to yourself. Open it on the phone – done. You need to add a wall photo again there.</p></details>
+    <details class="gfaq"><summary>Can I plan in millimetres or inches?</summary><p>Yes, under “Dimensions and view” → “Unit”. All fields, dimensions, lists and the PDF switch along.</p></details>
+    <details class="gfaq"><summary>My wall is not straight. What do I enter?</summary><p>Measure width and height in several places and enter the smallest value. Check every line with the laser on the real wall before gluing – the planner assumes an ideal, straight wall.</p></details>
+    <details class="gfaq"><summary>Mitres or corner rosettes?</summary><p>Mitres look slimmer and classic but need precise sawing. Corner rosettes forgive small inaccuracies, save all mitre cuts and emphasise the period look. Simply switch back and forth in the planner and compare look and materials.</p></details>
+    <details class="gfaq"><summary>Does the planner work offline?</summary><p>As an installed app, yes, after it has been opened once with internet. As a saved file too – only the 3D view and the PDF need a connection the first time.</p></details>
+    <details class="gfaq"><summary>Is my data sent anywhere?</summary><p>No. Everything stays in your browser. There is no server, no account and no tracking. A shared link contains the plan itself – anyone who has it can see it.</p></details>
+  </section>
+</div>
+
+</main>
 <div class="edge" id="edgeL" role="separator" aria-orientation="vertical" aria-label="Seitenbreite: ziehen oder Pfeiltasten" tabindex="0" title="Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück"></div>
 <div class="edge" id="edgeR" role="separator" aria-orientation="vertical" aria-label="Seitenbreite: ziehen oder Pfeiltasten" tabindex="0" title="Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück"></div>
 <div class="wbadge" id="wbadge" aria-hidden="true"></div>
@@ -321,7 +971,7 @@ const tr=(de,en)=>LANG==='en'?en:de, LOC=()=>LANG==='en'?'en-GB':'de-DE';
 const D={wW:400,wH:260,wallC:'#5e6f7f',moldC:'#f4f2ee',layout:'2',cols:3,colsLow:3,cf:1,prof:4,side:25,top:30,bot:15,gap:20,railH:95,railGap:15,
  sockel:true,sockelH:8,decke:false,deckeH:6,dims:true,ord:true,person:false,ov:0.35,strip:200,waste:5,priceF:0,theme:'auto',
  name:'',shift:0,split:false,inner:false,innerGap:6,innerProf:3,ros:false,rosS:8,railW:4.8,guides:false,kerf:0.3,
- priceI:0,priceR:0,priceS:0,priceD:0,priceRos:0,glueM:12,caulkM:25,paintCov:8,coats:2,fw:{},fh:[],
+ view:'p',priceI:0,priceR:0,priceS:0,priceD:0,priceRos:0,glueM:12,caulkM:25,paintCov:8,coats:2,fw:{},fh:[],
  obs:[]};
 /* Handy: Maße ab Werk ausgeblendet, damit die Wand groß genug bleibt */
 if(matchMedia('(max-width: 600px)').matches){D.dims=false;D.ord=false}
@@ -496,6 +1146,7 @@ function draw(){
  /* feste Höhe der Bühne: hängt nur von der Fensterbreite ab, nicht von den Wandmaßen – so springt nichts darunter */
  RCW=cw;const ch=Math.round(Math.max(K.minH,Math.min(K.maxH,cw*(nar?(S.dims||S.ord?.9:.78):.6)))),r=render(cw,ch);
  fig.style.aspectRatio=`${cw} / ${ch}`;svg.setAttribute('viewBox',`0 0 ${cw} ${ch}`);svg.innerHTML=r.o;VIEW={ox:r.ox,oy:r.oy,sc:r.sc,cw};drawMini();
+ const is3=S.view==='3';$('v3').hidden=!is3;if(is3)draw3(cw,ch);
 }
 function render(cw,chFix){
  const {frames,railY}=layout(), g=geo(frames,railY), W=S.wW, H=S.wH, p=S.prof;
@@ -697,6 +1348,7 @@ function sync(){
  document.querySelectorAll('.ri').forEach(e=>e.classList.toggle('hide',!S.inner));document.querySelectorAll('.rr').forEach(e=>e.classList.toggle('hide',!S.ros));
  document.querySelectorAll('.rs').forEach(e=>e.classList.toggle('hide',!S.sockel));document.querySelectorAll('.rd').forEach(e=>e.classList.toggle('hide',!S.decke));
  document.querySelectorAll('.rm').forEach(e=>e.classList.toggle('hide',PR.walls.length<2));
+ document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.view==='3'?'3':'p')));$('ltL').classList.toggle('hide',S.view!=='3');$('zoomBtn').classList.toggle('hide',S.view==='3');
  document.querySelectorAll('#unitSeg button').forEach(b=>b.classList.toggle('on',b.dataset.u===(UI.unit||'cm')));
 }
 function commit(){const j=JSON.stringify({...S,theme:undefined});if(hist[hist.length-1]!==j){hist.push(j);fut=[];if(hist.length>80)hist.shift()}}
@@ -885,6 +1537,123 @@ $('pOk').addEventListener('click',()=>{const W=S.wW,H=S.wH,ow=Math.round(Math.mi
   dst[di]=src[si];dst[di+1]=src[si+1];dst[di+2]=src[si+2];dst[di+3]=255}}
  ox.putImageData(od,0,0);photo=o.toDataURL('image/jpeg',.86);perspClose();refresh(false)});
 window.addEventListener('resize',()=>{if(PS)perspLayout()});
+/* ---------- 3D-Ansicht (three.js, eigene Kamera-Steuerung wie im Wandpaneel-Planer) ---------- */
+let threeP=null,T3=null;
+function load3(){if(window.THREE)return Promise.resolve();return threeP||(threeP=new Promise((res,rej)=>{const sc=document.createElement('script');
+ sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=()=>window.THREE?res():rej(new Error('lib'));sc.onerror=()=>{threeP=null;rej(new Error('net'))};document.head.appendChild(sc)}))}
+function init3(){const box=$('v3'),cv=box.querySelector('canvas');
+ const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.outputEncoding=THREE.sRGBEncoding;
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,20000);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x8a8070,.5));
+ const sun=new THREE.DirectionalLight(0xffffff,1.05);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0005;sun.shadow.normalBias=.4;sc.add(sun);sc.add(sun.target);
+ T3={r,sc,cam,sun,root:new THREE.Group(),az:-.42,el:.16,dist:0,tgt:new THREE.Vector3(),pan:new THREE.Vector3(),key:'',fit:1};sc.add(T3.root);
+ const pts=new Map();let last=null;
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});last=null});
+ cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(last)T3.dist*=Math.min(1.2,Math.max(.8,last/d));last=d}
+  else if(e.shiftKey||e.buttons===2){const k=T3.dist/cv.clientHeight*.8,right=new THREE.Vector3().setFromMatrixColumn(T3.cam.matrix,0),up=new THREE.Vector3().setFromMatrixColumn(T3.cam.matrix,1);
+   T3.pan.addScaledVector(right,-dx*k).addScaledVector(up,dy*k)}
+  else{T3.az=Math.max(-1.45,Math.min(1.45,T3.az-dx*.006));T3.el=Math.max(-.08,Math.min(1.3,T3.el+dy*.006))}
+  render3()});
+ const up=e=>{pts.delete(e.pointerId);last=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();T3.dist*=Math.exp(e.deltaY*.0012);render3()},{passive:false});
+ cv.addEventListener('dblclick',()=>{T3.az=-.42;T3.el=.16;T3.pan.set(0,0,0);T3.dist=T3.fit;render3()})}
+function render3(){if(!T3)return;T3.dist=Math.max(40,Math.min(T3.fit*4,T3.dist));
+ const t=T3.tgt.clone().add(T3.pan),c=T3.cam;c.position.set(t.x+T3.dist*Math.cos(T3.el)*Math.sin(T3.az),t.y+T3.dist*Math.sin(T3.el),t.z+T3.dist*Math.cos(T3.el)*Math.cos(T3.az));c.lookAt(t);
+ T3.r.render(T3.sc,c)}
+function sun3(){if(!T3)return;const W=S.wW,H=S.wH,span=Math.max(W,H),a=(+$('lt').value-.5)*2.4;
+ T3.sun.position.set(W/2+Math.sin(a)*span*1.4,H*.85+span*.45,span*.32+Math.cos(a)*span*.3);T3.sun.target.position.set(W/2,H/2,0);
+ const sc=T3.sun.shadow.camera;sc.left=-span;sc.right=span;sc.top=span;sc.bottom=-span;sc.near=1;sc.far=span*5;sc.updateProjectionMatrix()}
+function build3(){const W=S.wW,H=S.wH,{frames,railY}=layout(),p=S.prof,root=T3.root;
+ root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(o.material.map)o.material.map.dispose();o.material.dispose()}});root.clear();
+ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:o.r??.8,metalness:o.m??0,...(o.map?{map:o.map}:{}),...(o.t?{transparent:true,opacity:o.t}:{})});
+ const add=(g,m,cast=true)=>{const me=new THREE.Mesh(g,m);me.castShadow=cast;me.receiveShadow=true;root.add(me);return me};
+ const boxAt=(x0,x1,y0,y1,z0,z1,m,cast=true)=>{const me=add(new THREE.BoxGeometry(Math.max(.05,x1-x0),Math.max(.05,y1-y0),Math.max(.05,z1-z0)),m,cast);me.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);return me};
+ const cyl=(x,y,z0,z1,rad,m)=>{const me=add(new THREE.CylinderGeometry(rad,rad,Math.max(.05,z1-z0),24),m);me.rotation.x=Math.PI/2;me.position.set(x,y,(z0+z1)/2);return me};
+ const ivs=b=>{let s=[[0,W]];b.forEach(([a,c])=>{a=Math.max(0,a);c=Math.min(W,c);if(c<=a)return;s=s.flatMap(([x,y])=>c<=x||a>=y?[[x,y]]:[...(a>x?[[x,a]]:[]),...(c<y?[[c,y]]:[])])});return s.filter(([a,b])=>b-a>.5)};
+ const doorIv=pred=>S.obs.filter(pred).map(o=>{const a=absPos(o);return [a.x,a.x+o.w]});
+ /* Raum */
+ const wm=mat(S.wallC,{r:.95});
+ boxAt(-300,W+300,-1,0,-40,340,mat('#cbbfae',{r:.9}),false);
+ boxAt(0,W,0,H,-14,0,wm,false);boxAt(-240,0,0,H,-14-4,-14,wm,false);boxAt(W,W+240,0,H,-14-4,-14,wm,false);
+ if(photo){const tx=new THREE.TextureLoader().load(photo,()=>render3());tx.encoding=THREE.sRGBEncoding;const pl=add(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:tx,roughness:.95,transparent:true,opacity:1-Math.min(.9,+S.ov||0)*.6}),false);pl.position.set(W/2,H/2,.02);pl.castShadow=false}
+ /* Leisten */
+ const mm=mat(S.moldC,{r:.5});
+ const md=Math.max(1.4,Math.min(4,p*.55));
+ /* Rahmen: Fläche mit Loch, abgefaste Kanten ergeben echte Gehrungen */
+ const frame=(x,yT,w,h,pp,dep,m)=>{const bs=Math.min(pp*.3,dep*.5),bt=dep*.38,dd=Math.max(.05,dep-2*bt),Y0=H-yT-h,Y1=H-yT;
+  if(w<=2*pp+.5||h<=2*pp+.5)return;const sh=new THREE.Shape();sh.moveTo(x+bs,Y0+bs);sh.lineTo(x+w-bs,Y0+bs);sh.lineTo(x+w-bs,Y1-bs);sh.lineTo(x+bs,Y1-bs);sh.closePath();
+  const ho=new THREE.Path();ho.moveTo(x+pp-bs,Y0+pp-bs);ho.lineTo(x+pp-bs,Y1-pp+bs);ho.lineTo(x+w-pp+bs,Y1-pp+bs);ho.lineTo(x+w-pp+bs,Y0+pp-bs);ho.closePath();sh.holes.push(ho);
+  const me=add(new THREE.ExtrudeGeometry(sh,{depth:dd,bevelEnabled:true,bevelThickness:bt,bevelSize:bs,bevelSegments:3,curveSegments:1}),m);me.position.z=bt};
+ /* Profil entlang der Wand (Brüstung, Sockel, Decke): Querschnitt in (Tiefe, Höhe), extrudiert über die Breite */
+ const run=(pts,x0,x1,m)=>{if(x1-x0<.5)return;const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(q=>q.length===4?sh.quadraticCurveTo(q[0],q[1],q[2],q[3]):sh.lineTo(q[0],q[1]));sh.closePath();
+  const g=new THREE.ExtrudeGeometry(sh,{depth:x1-x0,bevelEnabled:false,curveSegments:8});g.rotateY(-Math.PI/2);const me=add(g,m);me.position.x=x1};
+ frames.forEach(f=>{frame(f.x,f.y,f.w,f.h,p,md,mm);
+  if(S.inner){const io=p+S.innerGap,ip=S.innerProf;if(f.w-2*io>2*ip+2&&f.h-2*io>2*ip+2)frame(f.x+io,f.y+io,f.w-2*io,f.h-2*io,ip,md*.8,mm)}
+  if(S.ros){const rs=Math.min(S.rosS,f.w/2,f.h/2),rd=md*1.15;[[f.x,f.y],[f.x+f.w-rs,f.y],[f.x,f.y+f.h-rs],[f.x+f.w-rs,f.y+f.h-rs]].forEach(([a,b])=>{
+   const Y0=H-b-rs,bs=rs*.12,sh=new THREE.Shape();sh.moveTo(a+bs,Y0+bs);sh.lineTo(a+rs-bs,Y0+bs);sh.lineTo(a+rs-bs,Y0+rs-bs);sh.lineTo(a+bs,Y0+rs-bs);sh.closePath();
+   const me=add(new THREE.ExtrudeGeometry(sh,{depth:rd*.5,bevelEnabled:true,bevelThickness:rd*.25,bevelSize:bs,bevelSegments:2,curveSegments:1}),mm);me.position.z=rd*.25;
+   cyl(a+rs/2,Y0+rs/2,rd,rd+rs*.12,rs*.26,mm)})}});
+ const rw=S.railW||p*1.2,rd=Math.max(1.6,Math.min(4.5,rw*.55));
+ if(S.layout==='2'){const y0=S.railH-rw/2,y1=S.railH+rw/2,ym=S.railH;
+  ivs(doorIv(o=>{if(o.t!=='tuer'&&o.t!=='fenster')return false;const y=absPos(o).y;return y<y1&&y+o.h>y0})).forEach(([a,b])=>run([[0,y0],[rd*.55,y0],[rd,ym-rw*.15,rd,ym],[rd,ym+rw*.15,rd*.55,y1],[0,y1]],a,b,mm))}
+ if(S.sockel){const sh=S.sockelH,sd=Math.max(1.2,Math.min(2.2,sh*.18));ivs(doorIv(o=>o.t==='tuer'&&absPos(o).y<sh)).forEach(([a,b])=>run([[0,0],[sd,0],[sd,sh*.72],[sd,sh,sd*.35,sh],[0,sh]],a,b,mm))}
+ if(S.decke){const dh=S.deckeH,dd=dh*.9;run([[0,H-dh],[0,H],[dd,H],[dd*.18,H-dh*.18,0,H-dh]],0,W,mm)}
+ /* Türen, Fenster, Möbel */
+ S.obs.forEach(o=>{const a=absPos(o),x0=a.x,x1=a.x+o.w,y0=a.y,y1=a.y+o.h,d=+o.d||0;
+  if(o.t==='tuer'){const lf=mat('#e8e3da',{r:.7});boxAt(x0,x1,y0,y1,0,.5,lf);boxAt(x0+8,x1-8,y0+12,y0+o.h*.45,.5,.8,lf);boxAt(x0+8,x1-8,y0+o.h*.52,y1-12,.5,.8,lf);const tr=mat('#f4f1ec',{r:.6});boxAt(x0-6,x0,y0,y1+6,0,1.6,tr);boxAt(x1,x1+6,y0,y1+6,0,1.6,tr);boxAt(x0-6,x1+6,y1,y1+6,0,1.6,tr);
+   boxAt(x1-11,x1-4,y0+102,y0+104,.5,5,mat('#8a8a8a',{m:.7,r:.35}))}
+  else if(o.t==='fenster'){const fr=mat('#f4f4f2',{r:.5});boxAt(x0,x1,y0,y1,0,.3,mat('#b9d3ea',{r:.08,m:.1}),false);boxAt(x0,x1,y1-6,y1,0,1.4,fr);boxAt(x0,x0+6,y0,y1,0,1.4,fr);boxAt(x1-6,x1,y0,y1,0,1.4,fr);boxAt(x0,x1,y0,y0+6,0,1.4,fr);boxAt(x0+o.w/2-3,x0+o.w/2+3,y0,y1,0,1.4,fr);boxAt(x0-4,x1+4,y0-3,y0,0,16,mat('#e9e6e0'))}
+  else if(o.t==='dose'){const n=o.n||1,v=o.ori==='v',g=Math.min(o.w,o.h);boxAt(x0,x1,y0,y1,0,1,mat('#f6f6f4',{r:.45}));
+   for(let i=0;i<n;i++){const t=n>1?i/(n-1):.5,cx=v?x0+o.w/2:x0+g/2+t*(o.w-g),cy=v?y0+g/2+t*(o.h-g):y0+o.h/2;cyl(cx,cy,1,1.5,g*.26,mat('#ecece8',{r:.45}))}}
+  else if(o.t==='tv'){const td=Math.max(2,d||5);boxAt(x0,x1,y0,y1,4,4+td,mat('#121417',{r:.4}));boxAt(x0+1,x1-1,y0+1,y1-1,4+td,4+td+.1,mat('#1e2430',{r:.15,m:.3}),false)}
+  else if(o.t==='sofa'){const D3=d||90,leg=Math.min(o.h*.1,8),b=o.h-leg,arm=Math.min(o.w*.12,22),c=mat('#b9b2a7',{r:.9});
+   boxAt(x0+arm*.5,x1-arm*.5,y0+leg,y0+leg+b,0,D3*.3,c);boxAt(x0+arm,x1-arm,y0+leg,y0+leg+b*.48,D3*.3,D3,c);boxAt(x0,x0+arm,y0+leg,y0+leg+b*.7,0,D3,c);boxAt(x1-arm,x1,y0+leg,y0+leg+b*.7,0,D3,c);
+   [[x0+4,8],[x1-7,8],[x0+4,D3-10],[x1-7,D3-10]].forEach(([lx,lz])=>boxAt(lx,lx+3,y0,y0+leg,lz,lz+3,mat('#555',{m:.5,r:.4})))}
+  else if(o.t==='bett'){const D3=d||200,c=mat('#c9c1b4',{r:.9});boxAt(x0,x1,y0,y1,0,8,c);boxAt(x0,x1,y0+8,y0+Math.min(o.h*.45,50),8,D3,mat('#eeeae4',{r:.95}));boxAt(x0+o.w*.08,x0+o.w*.46,y0+Math.min(o.h*.45,50),y0+Math.min(o.h*.45,50)+12,10,40,mat('#f6f4f0'));boxAt(x0+o.w*.54,x1-o.w*.08,y0+Math.min(o.h*.45,50),y0+Math.min(o.h*.45,50)+12,10,40,mat('#f6f4f0'))}
+  else if(o.t==='sideboard'||o.t==='eigen'){const D3=d||(o.t==='eigen'?40:42),leg=o.t==='sideboard'?Math.min(o.h*.18,14):0,c=mat('#efece6',{r:.6});boxAt(x0,x1,y0+leg,y1,0,D3,c);
+   if(leg)[[x0+4,4],[x1-7,4],[x0+4,D3-7],[x1-7,D3-7]].forEach(([lx,lz])=>boxAt(lx,lx+2.5,y0,y0+leg,lz,lz+2.5,mat('#555',{m:.5,r:.4})));
+   if(o.t==='sideboard')[1,2,3].forEach(i=>boxAt(x0+o.w*i/4-.15,x0+o.w*i/4+.15,y0+leg+1,y1-1,D3,D3+.1,mat('#bbb5ab'),false))}
+  else if(o.t==='bild'){const fw=Math.min(3,Math.min(o.w,o.h)*.06);boxAt(x0,x1,y0,y1,0,2.6,mat('#2b2622',{r:.6}));boxAt(x0+fw,x1-fw,y0+fw,y1-fw,2.6,2.65,mat('#f7f5f0'),false);
+   const m=Math.min(o.w,o.h)*.11;boxAt(x0+fw+m,x1-fw-m,y0+fw+m,y1-fw-m,2.65,2.7,mat('#8ea596',{r:.8}),false)}
+  else if(o.t==='spiegel'){boxAt(x0,x1,y0,y1,0,2.4,mat('#bfb6a3',{r:.5}));boxAt(x0+3,x1-3,y0+3,y1-3,2.4,2.5,mat('#dfe8ee',{r:.05,m:.85}),false)}
+  else if(o.t==='lampe'){boxAt(x0+o.w*.35,x1-o.w*.35,y0,y0+o.h*.5,0,8,mat('#2b2b2b'));boxAt(x0,x1,y0+o.h*.4,y1,6,16,mat('#efe6d2',{r:.5}))}});
+ if(S.person){const c=mat('#9aa3ad',{r:.8}),px=-45;boxAt(px-18,px+18,0,90,8,32,c);boxAt(px-21,px+21,90,150,8,32,c);const hd=add(new THREE.SphereGeometry(11,20,16),c);hd.position.set(px,163,20)}
+ /* Licht und Kamera */
+ sun3();T3.tgt.set(W/2,H*.48,0);
+ const fov=T3.cam.fov*Math.PI/180,fit=Math.max(H*.62,W*.62/T3.cam.aspect)/Math.tan(fov/2)*1.05,key=`${PR.active}|${W}|${H}|${T3.cam.aspect.toFixed(2)}`;
+ if(T3.key!==key){T3.key=key;T3.fit=fit;T3.dist=fit;T3.pan.set(0,0,0)}T3.fit=fit}
+function draw3(cw,ch){$('v3').classList.add('load');load3().then(()=>{if(!T3)init3();$('v3').classList.remove('load');T3.r.setPixelRatio(Math.min(2,devicePixelRatio||1));T3.r.setSize(cw,ch,false);T3.cam.aspect=cw/ch;T3.cam.updateProjectionMatrix();build3();render3()})
+ .catch(()=>{$('v3').classList.remove('load');flash(tr('Für die 3D-Ansicht wird kurz eine Internetverbindung gebraucht.','The 3D view briefly needs an internet connection.'));S.view='p';save();sync();draw()})}
+$('viewSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.view=b.dataset.v;save();sync();draw()});
+$('lt').addEventListener('input',()=>{UI.lt=+$('lt').value;storeW();if(T3&&S.view==='3'){sun3();render3()}});
+/* ---------- Anleitung: Beispielbilder live aus dem Planer ---------- */
+const reid=(o,pre)=>o.replace(/id="(sh|wc)"/g,`id="${pre}$1"`).replace(/url\(#(sh|wc)\)/g,`url(#${pre}$1)`);
+const EXS={
+ base:{},dims:{wide:1,dims:true,ord:true},one:{layout:'1',cols:3,top:30,bot:30},two:{layout:'2'},cf:{layout:'1',cols:3,cf:1.6},
+ pres:{layout:'2',nums:true},inner:{inner:true},ros:{ros:true},both:{inner:true,ros:true},
+ fw:{fw:{'oben:1':1.8},fh:['unten:1']},shift:{shift:-40,obs:[{t:'sofa',x:-40,y:0,w:220,h:85,hr:'c',vr:'b'}]},
+ split0:{obs:[{t:'tuer',x:0,y:0,w:88,h:201,hr:'c',vr:'b'}]},split1:{split:true,obs:[{t:'tuer',x:0,y:0,w:88,h:201,hr:'c',vr:'b'}]},
+ guides:{guides:true},nums:{wide:1,dims:true,nums:true,decke:true},
+ obs:{wide:1,split:true,obs:[{t:'fenster',x:-110,y:90,w:120,h:135,hr:'c',vr:'b'},{t:'sideboard',x:60,y:0,w:160,h:75,hr:'c',vr:'b'},{t:'bild',x:60,y:120,w:50,h:70,hr:'c',vr:'b'},{t:'dose',x:150,y:30,w:15.2,h:8.1,n:2,ori:'h',hr:'c',vr:'b'}]},
+ sockel:{decke:true,sockel:true},person:{person:true}};
+function exSvg(key,el){const ex=EXS[key];if(!ex)return;const w=Math.max(240,el.clientWidth||300),h=Math.round(w*(ex.wide?.52:.66));
+ const s0=S,k0=K,r0=RCW,p0=photo;let r;const pt={...ex};delete pt.wide;
+ S={...structuredClone(D),dims:false,ord:false,nums:false,guides:false,person:false,theme:s0.theme,wallC:s0.wallC,moldC:s0.moldC,...structuredClone(pt)};photo=null;
+ K=S.dims?{chW:w<560?54:76,odW:w<560?52:70,chH:w<560?34:44,odH:w<560?52:62,fs:w<560?11:12,minH:0,maxH:4000,pt:14,off:w<560?24:32}:{chW:0,odW:0,chH:0,odH:0,fs:11,minH:0,maxH:4000,pt:10,off:20};RCW=w;
+ try{r=render(w,h)}finally{S=s0;K=k0;RCW=r0;photo=p0}
+ el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-hidden="true">${reid(r.o,'g'+key)}</svg>`}
+function renderGuide(){document.querySelectorAll('#guide .glang').forEach(g=>g.hidden=g.dataset.lang!==LANG);document.querySelectorAll(`#guide .glang[data-lang="${LANG}"] [data-ex]`).forEach(el=>exSvg(el.dataset.ex,el))}
+function showPage(g,anchor){$('guide').hidden=!g;$('planner').hidden=g;document.body.classList.toggle('gmode',g);
+ document.querySelectorAll('#pageSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.p==='guide')===g));
+ if(g){renderGuide();const t=anchor&&gfind(anchor);if(t)t.scrollIntoView();else window.scrollTo(0,0)}else{window.scrollTo(0,0);draw();results()}}
+const gfind=id=>document.getElementById(id.replace(/^[ge]-/,LANG==='en'?'e-':'g-'))||document.getElementById(id);
+const route=()=>{const h=location.hash.slice(1);if(h.startsWith('p='))return;if(h==='anleitung'||h==='guide'||/^[ge]-/.test(h))showPage(true,/^[ge]-/.test(h)?h:null);else if(h==='planer'||!h)showPage(false)};
+$('pageSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.p==='guide';history.replaceState(null,'',location.href.split('#')[0]+(g?'#anleitung':''));showPage(g)});
+window.addEventListener('hashchange',route);
+$('guide').addEventListener('click',e=>{const a=e.target.closest('a[href^="#g-"],a[href^="#e-"]');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1),t=gfind(id);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'',location.href.split('#')[0]+'#'+id)}});
+let gT=0;window.addEventListener('resize',()=>{if($('guide').hidden)return;clearTimeout(gT);gT=setTimeout(renderGuide,180)});
 /* Bilder für Druck und Export */
 function printSvg(flags,cw){flags={guides:false,...flags};const sv={dims:S.dims,ord:S.ord,person:S.person,nums:S.nums,guides:S.guides},k0=K,r0=RCW;let r;
  Object.assign(S,flags);K={chW:96,odW:94,chH:56,odH:80,fs:16,minH:0,maxH:4000,off:42};RCW=cw;
@@ -894,7 +1663,7 @@ function svgPng(p,scale=2){return new Promise((res,rej)=>{const url=URL.createOb
  img.onload=()=>{const cv=document.createElement('canvas');cv.width=Math.round(p.w*scale);cv.height=Math.round(p.h*scale);const x=cv.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.scale(scale,scale);x.drawImage(img,0,0);URL.revokeObjectURL(url);res({url:cv.toDataURL('image/png'),cv,w:p.w,h:p.h})};
  img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('img'))};img.src=url})}
-$('png').addEventListener('click',async()=>{try{const r=await svgPng(printSvg({dims:S.dims,ord:S.ord,person:S.person},1400));
+$('png').addEventListener('click',async()=>{if(S.view==='3'&&T3){render3();T3.r.domElement.toBlob(b=>b?saveFile(fname()+'-3d.png',b):flash(tr('Bild konnte nicht erstellt werden.','Image could not be created.')));return}try{const r=await svgPng(printSvg({dims:S.dims,ord:S.ord,person:S.person},1400));
  r.cv.toBlob(b=>b?saveFile(fname()+'.png',b):flash(tr('Bild konnte nicht erstellt werden.','Image could not be created.')))}catch(e){flash(tr('Bild konnte nicht erstellt werden.','Image could not be created.'))}});
 
 /* PDF */
@@ -1094,7 +1863,8 @@ const DICT={'Wandrahmen':'Wall Frame','-Planer':' Planner','Seitenbreite':'Page 
  'Die Konfiguration ist eine .json-Datei. Öffne sie hier wieder, um weiterzuarbeiten – oder gib sie Claude zum Anpassen.':'The configuration is a .json file. Open it here again to keep working – or give it to Claude to adjust.',
  'Seitenbreite: ziehen oder Pfeiltasten':'Page width: drag or use arrow keys','Ziehen, um die Seitenbreite zu ändern – Doppelklick setzt zurück':'Drag to change the page width – double-click to reset',
  'Wandansicht vergrößert':'Enlarged wall view','Wandansicht':'Wall view','Zum Zoomen mit zwei Fingern aufziehen, zum Verschieben wischen':'Pinch with two fingers to zoom, swipe to pan',
- 'Fertig':'Done','Name der Wand':'Wall name','Wände bilden einen Raum':'Walls form one room','Durchgehende Leisten an den Ecken mit 45° Gehrung':'Continuous mouldings mitred at 45° in the corners',
+ 'Fertig':'Done','Planer':'Planner','Anleitung':'Guide','Bereich':'Section','Zur Anleitung':'Go to the guide','Zeichnung':'Drawing','Ansicht':'View','Licht':'Light','Lichtrichtung':'Light direction','3D-Ansicht der Wand':'3D view of the wall',
+ 'Ziehen dreht · Umschalt+Ziehen verschiebt · Scrollen zoomt · Doppelklick setzt zurück':'Drag to rotate · Shift+drag to pan · scroll to zoom · double-click to reset','3D-Ansicht wird geladen …':'Loading 3D view …','Name der Wand':'Wall name','Wände bilden einen Raum':'Walls form one room','Durchgehende Leisten an den Ecken mit 45° Gehrung':'Continuous mouldings mitred at 45° in the corners',
  'Diese Wand aus dem Projekt entfernen':'Remove this wall from the project','Rahmen verschieben':'Shift frames','Plus nach rechts, minus nach links':'Plus to the right, minus to the left',
  'An Türen und Fenstern aufteilen':'Split around doors and windows','Rahmen werden um Türen und Fenster herum geteilt':'Frames are divided around doors and windows','Doppelrahmen':'Double frame',
  'Zweiter, schmalerer Rahmen innen':'Second, narrower frame inside','Abstand Innenrahmen':'Inner frame gap','Leistenbreite innen':'Inner moulding width','Eckrosetten':'Corner rosettes',
@@ -1108,7 +1878,7 @@ const DICT={'Wandrahmen':'Wall Frame','-Planer':' Planner','Seitenbreite':'Page 
  'Schnittplan':'Cutting plan','Anzeichenplan':'Marking plan','Link teilen':'Share link','Foto entzerren':'Straighten photo','Ziehe die vier Punkte auf die Ecken der Wand':'Drag the four points onto the corners of the wall',
  'Abbrechen':'Cancel','Übernehmen':'Apply','Wiederherstellen (Strg+Umschalt+Z)':'Redo (Ctrl+Shift+Z)','Wiederherstellen':'Redo','Wände':'Walls',
  'Auch schräg fotografiert – du setzt danach die vier Ecken':'Taken at an angle? You set the four corners afterwards','Zur großen Wandansicht':'Go to the large wall view','Vorschau ausblenden':'Hide preview','Ergebnis':'Result','Nach oben scrollen':'Scroll to top','Nach oben':'Back to top'};
-const SKIPT='#out,#cuts,#plan,#planSum,#shop,#mark,#fl,#walls,#wDel,#obs,#presets,#obType,#vList,#mbV,#mbS,#msg,#zbody,#colsT,#wbadge,#langBtn,script,style,svg', SKIPA='#obs,#presets,#zbody,#langBtn,#fl,#walls';
+const SKIPT='#guide,#out,#cuts,#plan,#planSum,#shop,#mark,#fl,#walls,#wDel,#obs,#presets,#obType,#vList,#mbV,#mbS,#msg,#zbody,#colsT,#wbadge,#langBtn,script,style,svg', SKIPA='#guide,#obs,#presets,#zbody,#langBtn,#fl,#walls';
 const ORIG=new WeakMap(), ORIGA=new WeakMap();
 function i18n(){
  root.lang=LANG;document.title=tr('Wandrahmen-Planer','Wall Frame Planner');
@@ -1119,10 +1889,10 @@ function i18n(){
  $('obType').setAttribute('aria-label',tr('Element','Item'));$('walls').setAttribute('aria-label',tr('Wände','Walls'));
  const lb=$('langBtn'),t=LANG==='en'?'Auf Deutsch umstellen':'Switch to English';$('langT').textContent=LANG==='en'?'DE':'EN';lb.setAttribute('aria-label',t);lb.title=t;lb.lang=LANG==='en'?'de':'en';
 }
-$('langBtn').addEventListener('click',()=>{LANG=LANG==='en'?'de':'en';UI.lang=LANG;storeW();i18n();renderPresets();fillTypes($('obType').value);renderObs();renderFL(true);listV($('vList').value);$('wDel').textContent=tr('Wand entfernen','Remove wall');
+$('langBtn').addEventListener('click',()=>{LANG=LANG==='en'?'de':'en';UI.lang=LANG;storeW();i18n();renderPresets();fillTypes($('obType').value);renderObs();renderFL(true);listV($('vList').value);$('wDel').textContent=tr('Wand entfernen','Remove wall');if(!$('guide').hidden)renderGuide();
  $('msg').textContent='';refresh(false);placeEdges();if(!$('zoom').hidden)zoomRender()});
 if('serviceWorker' in navigator&&!framed&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-i18n();document.querySelectorAll('em.u').forEach(e=>e.textContent=UN());applyTheme();toForm();renderObs();renderFL(true);listV();refresh();openShared();
+i18n();document.querySelectorAll('em.u').forEach(e=>e.textContent=UN());applyTheme();toForm();renderObs();renderFL(true);listV();if(UI.lt!=null)$('lt').value=UI.lt;refresh();openShared();if(/^#(anleitung|guide|g-|e-)/.test(location.hash))route();else document.querySelector('#pageSeg [data-p=plan]').classList.add('on');
 }
 </script>
 </body>
